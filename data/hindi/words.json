@@ -1,0 +1,1202 @@
+{
+  "_note": "Every list needs a native Hindi speaker's review before sheets made from it can be published. art = picture key in public/art (theme/file); null = needs art.",
+  "byLetter": {
+    "reviewed": false,
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "items": {
+      "अ": [
+        {
+          "word": "अनानास",
+          "meaning": "pineapple",
+          "art": "fruits/pineapple"
+        },
+        {
+          "word": "अखरोट",
+          "meaning": "walnut",
+          "art": "nature/nut"
+        },
+        {
+          "word": "अनार",
+          "meaning": "pomegranate",
+          "art": null
+        }
+      ],
+      "आ": [
+        {
+          "word": "आलू",
+          "meaning": "potato",
+          "art": "vegetables/potato"
+        },
+        {
+          "word": "आइसक्रीम",
+          "meaning": "ice cream",
+          "art": "festivals/ice-cream"
+        },
+        {
+          "word": "आम",
+          "meaning": "mango",
+          "art": null
+        }
+      ],
+      "इ": [
+        {
+          "word": "इंद्रधनुष",
+          "meaning": "rainbow",
+          "art": "nature/rainbow"
+        },
+        {
+          "word": "इमली",
+          "meaning": "tamarind",
+          "art": null
+        }
+      ],
+      "ई": [
+        {
+          "word": "ईख",
+          "meaning": "sugarcane",
+          "art": null
+        },
+        {
+          "word": "ईंट",
+          "meaning": "brick",
+          "art": null
+        }
+      ],
+      "उ": [
+        {
+          "word": "उल्लू",
+          "meaning": "owl",
+          "art": "animals/owl"
+        },
+        {
+          "word": "उँगली",
+          "meaning": "finger",
+          "art": null
+        }
+      ],
+      "ऊ": [
+        {
+          "word": "ऊन",
+          "meaning": "wool",
+          "art": "home/yarn"
+        },
+        {
+          "word": "ऊँट",
+          "meaning": "camel",
+          "art": null
+        }
+      ],
+      "ऋ": [
+        {
+          "word": "ऋषि",
+          "meaning": "sage",
+          "art": null
+        }
+      ],
+      "ए": [
+        {
+          "word": "एड़ी",
+          "meaning": "heel",
+          "art": null
+        },
+        {
+          "word": "एक",
+          "meaning": "one",
+          "art": null
+        }
+      ],
+      "ऐ": [
+        {
+          "word": "ऐनक",
+          "meaning": "spectacles",
+          "art": null
+        }
+      ],
+      "ओ": [
+        {
+          "word": "ओखली",
+          "meaning": "mortar",
+          "art": null
+        },
+        {
+          "word": "ओस",
+          "meaning": "dew",
+          "art": null
+        }
+      ],
+      "औ": [
+        {
+          "word": "औज़ार",
+          "meaning": "tools",
+          "art": null
+        }
+      ],
+      "अं": [
+        {
+          "word": "अंगूर",
+          "meaning": "grapes",
+          "art": "fruits/grapes"
+        },
+        {
+          "word": "अंडा",
+          "meaning": "egg",
+          "art": "festivals/egg"
+        }
+      ],
+      "क": [
+        {
+          "word": "कछुआ",
+          "meaning": "turtle",
+          "art": "animals/turtle"
+        },
+        {
+          "word": "केला",
+          "meaning": "banana",
+          "art": "fruits/banana"
+        },
+        {
+          "word": "कप",
+          "meaning": "cup",
+          "art": "home/cup"
+        },
+        {
+          "word": "किताब",
+          "meaning": "book",
+          "art": "school/book"
+        },
+        {
+          "word": "कबूतर",
+          "meaning": "pigeon",
+          "art": null
+        }
+      ],
+      "ख": [
+        {
+          "word": "खरगोश",
+          "meaning": "rabbit",
+          "art": "animals/rabbit"
+        },
+        {
+          "word": "खिलौना",
+          "meaning": "toy",
+          "art": null
+        }
+      ],
+      "ग": [
+        {
+          "word": "गाजर",
+          "meaning": "carrot",
+          "art": "vegetables/carrot"
+        },
+        {
+          "word": "गेंद",
+          "meaning": "ball",
+          "art": "school/ball"
+        },
+        {
+          "word": "गुब्बारा",
+          "meaning": "balloon",
+          "art": "festivals/balloon"
+        }
+      ],
+      "घ": [
+        {
+          "word": "घर",
+          "meaning": "house",
+          "art": "home/house"
+        },
+        {
+          "word": "घोंसला",
+          "meaning": "nest",
+          "art": "nature/nest"
+        },
+        {
+          "word": "घड़ी",
+          "meaning": "clock",
+          "art": null
+        }
+      ],
+      "च": [
+        {
+          "word": "चाँद",
+          "meaning": "moon",
+          "art": "nature/moon"
+        },
+        {
+          "word": "चूहा",
+          "meaning": "mouse",
+          "art": "animals/mouse"
+        },
+        {
+          "word": "चींटी",
+          "meaning": "ant",
+          "art": "animals/ant"
+        },
+        {
+          "word": "चाबी",
+          "meaning": "key",
+          "art": "home/key"
+        }
+      ],
+      "छ": [
+        {
+          "word": "छाता",
+          "meaning": "umbrella",
+          "art": "home/umbrella"
+        },
+        {
+          "word": "छत",
+          "meaning": "roof",
+          "art": null
+        }
+      ],
+      "ज": [
+        {
+          "word": "जहाज़",
+          "meaning": "ship",
+          "art": "vehicles/boat"
+        },
+        {
+          "word": "जग",
+          "meaning": "jug",
+          "art": "home/jug"
+        }
+      ],
+      "झ": [
+        {
+          "word": "झंडा",
+          "meaning": "flag",
+          "art": null
+        },
+        {
+          "word": "झूला",
+          "meaning": "swing",
+          "art": null
+        }
+      ],
+      "ट": [
+        {
+          "word": "टमाटर",
+          "meaning": "tomato",
+          "art": "vegetables/tomato"
+        },
+        {
+          "word": "टोपी",
+          "meaning": "cap",
+          "art": "home/hat"
+        },
+        {
+          "word": "ट्रक",
+          "meaning": "truck",
+          "art": "vehicles/truck"
+        }
+      ],
+      "ठ": [
+        {
+          "word": "ठठेरा",
+          "meaning": "metalsmith",
+          "art": null
+        }
+      ],
+      "ड": [
+        {
+          "word": "डमरू",
+          "meaning": "small drum",
+          "art": null
+        },
+        {
+          "word": "डिब्बा",
+          "meaning": "box",
+          "art": null
+        }
+      ],
+      "ढ": [
+        {
+          "word": "ढोल",
+          "meaning": "drum",
+          "art": "school/drum"
+        },
+        {
+          "word": "ढक्कन",
+          "meaning": "lid",
+          "art": null
+        }
+      ],
+      "त": [
+        {
+          "word": "तरबूज़",
+          "meaning": "watermelon",
+          "art": "fruits/watermelon"
+        },
+        {
+          "word": "तितली",
+          "meaning": "butterfly",
+          "art": "animals/butterfly"
+        },
+        {
+          "word": "तारा",
+          "meaning": "star",
+          "art": "nature/star"
+        }
+      ],
+      "थ": [
+        {
+          "word": "थैला",
+          "meaning": "bag",
+          "art": null
+        },
+        {
+          "word": "थाली",
+          "meaning": "plate",
+          "art": null
+        }
+      ],
+      "द": [
+        {
+          "word": "दीया",
+          "meaning": "oil lamp",
+          "art": "festivals/diya"
+        },
+        {
+          "word": "दवात",
+          "meaning": "inkpot",
+          "art": null
+        }
+      ],
+      "ध": [
+        {
+          "word": "धनुष",
+          "meaning": "bow",
+          "art": null
+        },
+        {
+          "word": "धूप",
+          "meaning": "sunshine",
+          "art": "nature/sun"
+        }
+      ],
+      "न": [
+        {
+          "word": "नाव",
+          "meaning": "boat",
+          "art": "vehicles/boat"
+        },
+        {
+          "word": "नाशपाती",
+          "meaning": "pear",
+          "art": "fruits/pear"
+        },
+        {
+          "word": "नल",
+          "meaning": "tap",
+          "art": null
+        }
+      ],
+      "प": [
+        {
+          "word": "पतंग",
+          "meaning": "kite",
+          "art": "school/kite"
+        },
+        {
+          "word": "पत्ता",
+          "meaning": "leaf",
+          "art": "nature/leaf"
+        },
+        {
+          "word": "पेड़",
+          "meaning": "tree",
+          "art": "nature/tree"
+        },
+        {
+          "word": "पेंसिल",
+          "meaning": "pencil",
+          "art": "school/pencil"
+        }
+      ],
+      "फ": [
+        {
+          "word": "फूल",
+          "meaning": "flower",
+          "art": "nature/flower"
+        },
+        {
+          "word": "फल",
+          "meaning": "fruit",
+          "art": null
+        }
+      ],
+      "ब": [
+        {
+          "word": "बतख",
+          "meaning": "duck",
+          "art": "animals/duck"
+        },
+        {
+          "word": "बस",
+          "meaning": "bus",
+          "art": "vehicles/bus"
+        },
+        {
+          "word": "बादल",
+          "meaning": "cloud",
+          "art": "nature/cloud"
+        },
+        {
+          "word": "बिल्ली",
+          "meaning": "cat",
+          "art": "animals/cat"
+        }
+      ],
+      "भ": [
+        {
+          "word": "भालू",
+          "meaning": "bear",
+          "art": null
+        },
+        {
+          "word": "भिंडी",
+          "meaning": "okra",
+          "art": null
+        }
+      ],
+      "म": [
+        {
+          "word": "मछली",
+          "meaning": "fish",
+          "art": "animals/fish"
+        },
+        {
+          "word": "मुकुट",
+          "meaning": "crown",
+          "art": "festivals/crown"
+        },
+        {
+          "word": "मोमबत्ती",
+          "meaning": "candle",
+          "art": "festivals/candle"
+        },
+        {
+          "word": "मेंढक",
+          "meaning": "frog",
+          "art": "animals/frog"
+        }
+      ],
+      "य": [
+        {
+          "word": "यज्ञ",
+          "meaning": "sacred fire ritual",
+          "art": null
+        }
+      ],
+      "र": [
+        {
+          "word": "रॉकेट",
+          "meaning": "rocket",
+          "art": "vehicles/rocket"
+        },
+        {
+          "word": "रानी",
+          "meaning": "queen",
+          "art": "festivals/queen"
+        },
+        {
+          "word": "रथ",
+          "meaning": "chariot",
+          "art": null
+        }
+      ],
+      "ल": [
+        {
+          "word": "लालटेन",
+          "meaning": "lantern",
+          "art": "festivals/lantern"
+        },
+        {
+          "word": "लट्टू",
+          "meaning": "spinning top",
+          "art": null
+        }
+      ],
+      "व": [
+        {
+          "word": "वन",
+          "meaning": "forest",
+          "art": null
+        },
+        {
+          "word": "वीणा",
+          "meaning": "veena",
+          "art": null
+        }
+      ],
+      "श": [
+        {
+          "word": "शेर",
+          "meaning": "lion",
+          "art": "animals/lion"
+        },
+        {
+          "word": "शलगम",
+          "meaning": "turnip",
+          "art": null
+        }
+      ],
+      "ष": [
+        {
+          "word": "षट्कोण",
+          "meaning": "hexagon",
+          "art": null
+        }
+      ],
+      "स": [
+        {
+          "word": "सेब",
+          "meaning": "apple",
+          "art": "fruits/apple"
+        },
+        {
+          "word": "सूरज",
+          "meaning": "sun",
+          "art": "nature/sun"
+        },
+        {
+          "word": "साँप",
+          "meaning": "snake",
+          "art": "animals/snake"
+        },
+        {
+          "word": "संतरा",
+          "meaning": "orange",
+          "art": "fruits/orange"
+        }
+      ],
+      "ह": [
+        {
+          "word": "हाथी",
+          "meaning": "elephant",
+          "art": "animals/elephant"
+        },
+        {
+          "word": "हवाई जहाज़",
+          "meaning": "aeroplane",
+          "art": "vehicles/airplane"
+        },
+        {
+          "word": "हिरन",
+          "meaning": "deer",
+          "art": null
+        }
+      ],
+      "क्ष": [
+        {
+          "word": "क्षत्रिय",
+          "meaning": "warrior",
+          "art": null
+        }
+      ],
+      "त्र": [
+        {
+          "word": "त्रिशूल",
+          "meaning": "trident",
+          "art": null
+        },
+        {
+          "word": "त्रिभुज",
+          "meaning": "triangle",
+          "art": null
+        }
+      ],
+      "ज्ञ": [
+        {
+          "word": "ज्ञानी",
+          "meaning": "wise person",
+          "art": null
+        }
+      ],
+      "श्र": [
+        {
+          "word": "श्रमिक",
+          "meaning": "worker",
+          "art": null
+        }
+      ]
+    }
+  },
+  "noMatra2": {
+    "reviewed": false,
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "items": [
+      {
+        "word": "घर",
+        "meaning": "house",
+        "art": "home/house"
+      },
+      {
+        "word": "जल",
+        "meaning": "water",
+        "art": null
+      },
+      {
+        "word": "फल",
+        "meaning": "fruit",
+        "art": null
+      },
+      {
+        "word": "नल",
+        "meaning": "tap",
+        "art": null
+      },
+      {
+        "word": "बस",
+        "meaning": "bus",
+        "art": "vehicles/bus"
+      },
+      {
+        "word": "कप",
+        "meaning": "cup",
+        "art": "home/cup"
+      },
+      {
+        "word": "हल",
+        "meaning": "plough",
+        "art": null
+      },
+      {
+        "word": "वन",
+        "meaning": "forest",
+        "art": null
+      },
+      {
+        "word": "रथ",
+        "meaning": "chariot",
+        "art": null
+      },
+      {
+        "word": "कल",
+        "meaning": "tomorrow",
+        "art": null
+      },
+      {
+        "word": "हम",
+        "meaning": "we",
+        "art": null
+      },
+      {
+        "word": "तन",
+        "meaning": "body",
+        "art": null
+      },
+      {
+        "word": "धन",
+        "meaning": "wealth",
+        "art": null
+      },
+      {
+        "word": "बल",
+        "meaning": "strength",
+        "art": null
+      },
+      {
+        "word": "मन",
+        "meaning": "mind",
+        "art": null
+      },
+      {
+        "word": "जग",
+        "meaning": "jug",
+        "art": "home/jug"
+      },
+      {
+        "word": "नभ",
+        "meaning": "sky",
+        "art": null
+      },
+      {
+        "word": "पर",
+        "meaning": "feather",
+        "art": null
+      },
+      {
+        "word": "सब",
+        "meaning": "all",
+        "art": null
+      },
+      {
+        "word": "अब",
+        "meaning": "now",
+        "art": null
+      }
+    ]
+  },
+  "noMatra3": {
+    "reviewed": false,
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "items": [
+      {
+        "word": "कमल",
+        "meaning": "lotus",
+        "art": "nature/flower"
+      },
+      {
+        "word": "नमक",
+        "meaning": "salt",
+        "art": null
+      },
+      {
+        "word": "कलम",
+        "meaning": "pen",
+        "art": null
+      },
+      {
+        "word": "महल",
+        "meaning": "palace",
+        "art": null
+      },
+      {
+        "word": "शहर",
+        "meaning": "city",
+        "art": null
+      },
+      {
+        "word": "बतख",
+        "meaning": "duck",
+        "art": "animals/duck"
+      },
+      {
+        "word": "मटर",
+        "meaning": "peas",
+        "art": "vegetables/peas"
+      },
+      {
+        "word": "मगर",
+        "meaning": "crocodile",
+        "art": null
+      },
+      {
+        "word": "गगन",
+        "meaning": "sky",
+        "art": null
+      },
+      {
+        "word": "पलक",
+        "meaning": "eyelid",
+        "art": null
+      },
+      {
+        "word": "नयन",
+        "meaning": "eye",
+        "art": null
+      },
+      {
+        "word": "फसल",
+        "meaning": "crop",
+        "art": null
+      },
+      {
+        "word": "नहर",
+        "meaning": "canal",
+        "art": null
+      },
+      {
+        "word": "पवन",
+        "meaning": "wind",
+        "art": null
+      },
+      {
+        "word": "कमर",
+        "meaning": "waist",
+        "art": null
+      },
+      {
+        "word": "चमक",
+        "meaning": "shine",
+        "art": "nature/star"
+      },
+      {
+        "word": "सरल",
+        "meaning": "simple",
+        "art": null
+      },
+      {
+        "word": "समय",
+        "meaning": "time",
+        "art": null
+      },
+      {
+        "word": "कसम",
+        "meaning": "promise",
+        "art": null
+      },
+      {
+        "word": "जगत",
+        "meaning": "world",
+        "art": null
+      }
+    ]
+  },
+  "byMatra": {
+    "reviewed": false,
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "items": {
+      "ा": [
+        {
+          "word": "नाक",
+          "meaning": "nose",
+          "art": null
+        },
+        {
+          "word": "कान",
+          "meaning": "ear",
+          "art": null
+        },
+        {
+          "word": "नाव",
+          "meaning": "boat",
+          "art": "vehicles/boat"
+        },
+        {
+          "word": "गाजर",
+          "meaning": "carrot",
+          "art": "vegetables/carrot"
+        },
+        {
+          "word": "तारा",
+          "meaning": "star",
+          "art": "nature/star"
+        },
+        {
+          "word": "बादल",
+          "meaning": "cloud",
+          "art": "nature/cloud"
+        }
+      ],
+      "ि": [
+        {
+          "word": "दिन",
+          "meaning": "day",
+          "art": "nature/sun"
+        },
+        {
+          "word": "तिल",
+          "meaning": "sesame",
+          "art": null
+        },
+        {
+          "word": "सिर",
+          "meaning": "head",
+          "art": null
+        },
+        {
+          "word": "किला",
+          "meaning": "fort",
+          "art": null
+        },
+        {
+          "word": "तितली",
+          "meaning": "butterfly",
+          "art": "animals/butterfly"
+        },
+        {
+          "word": "किताब",
+          "meaning": "book",
+          "art": "school/book"
+        }
+      ],
+      "ी": [
+        {
+          "word": "खीर",
+          "meaning": "rice pudding",
+          "art": null
+        },
+        {
+          "word": "तीर",
+          "meaning": "arrow",
+          "art": null
+        },
+        {
+          "word": "सीटी",
+          "meaning": "whistle",
+          "art": null
+        },
+        {
+          "word": "चीता",
+          "meaning": "cheetah",
+          "art": null
+        },
+        {
+          "word": "चींटी",
+          "meaning": "ant",
+          "art": "animals/ant"
+        },
+        {
+          "word": "मछली",
+          "meaning": "fish",
+          "art": "animals/fish"
+        }
+      ],
+      "ु": [
+        {
+          "word": "मुकुट",
+          "meaning": "crown",
+          "art": "festivals/crown"
+        },
+        {
+          "word": "गुलाब",
+          "meaning": "rose",
+          "art": "nature/flower"
+        },
+        {
+          "word": "चुप",
+          "meaning": "quiet",
+          "art": null
+        },
+        {
+          "word": "तुम",
+          "meaning": "you",
+          "art": null
+        },
+        {
+          "word": "कुत्ता",
+          "meaning": "dog",
+          "art": "animals/dog"
+        }
+      ],
+      "ू": [
+        {
+          "word": "फूल",
+          "meaning": "flower",
+          "art": "nature/flower"
+        },
+        {
+          "word": "धूप",
+          "meaning": "sunshine",
+          "art": "nature/sun"
+        },
+        {
+          "word": "सूप",
+          "meaning": "soup",
+          "art": "home/cup"
+        },
+        {
+          "word": "झूला",
+          "meaning": "swing",
+          "art": null
+        },
+        {
+          "word": "दूध",
+          "meaning": "milk",
+          "art": null
+        },
+        {
+          "word": "आलू",
+          "meaning": "potato",
+          "art": "vegetables/potato"
+        }
+      ],
+      "ृ": [
+        {
+          "word": "मृग",
+          "meaning": "deer",
+          "art": null
+        },
+        {
+          "word": "गृह",
+          "meaning": "home",
+          "art": "home/house"
+        },
+        {
+          "word": "कृपा",
+          "meaning": "kindness",
+          "art": null
+        },
+        {
+          "word": "तृण",
+          "meaning": "blade of grass",
+          "art": null
+        }
+      ],
+      "े": [
+        {
+          "word": "सेब",
+          "meaning": "apple",
+          "art": "fruits/apple"
+        },
+        {
+          "word": "खेत",
+          "meaning": "field",
+          "art": null
+        },
+        {
+          "word": "रेल",
+          "meaning": "train",
+          "art": "vehicles/train"
+        },
+        {
+          "word": "बेर",
+          "meaning": "berry",
+          "art": "fruits/cherry"
+        },
+        {
+          "word": "शेर",
+          "meaning": "lion",
+          "art": "animals/lion"
+        },
+        {
+          "word": "केला",
+          "meaning": "banana",
+          "art": "fruits/banana"
+        }
+      ],
+      "ै": [
+        {
+          "word": "पैर",
+          "meaning": "foot",
+          "art": null
+        },
+        {
+          "word": "बैल",
+          "meaning": "ox",
+          "art": null
+        },
+        {
+          "word": "थैला",
+          "meaning": "bag",
+          "art": null
+        },
+        {
+          "word": "मैदान",
+          "meaning": "ground",
+          "art": null
+        },
+        {
+          "word": "तैर",
+          "meaning": "swim",
+          "art": null
+        },
+        {
+          "word": "सैर",
+          "meaning": "walk",
+          "art": null
+        }
+      ],
+      "ो": [
+        {
+          "word": "मोर",
+          "meaning": "peacock",
+          "art": null
+        },
+        {
+          "word": "ढोल",
+          "meaning": "drum",
+          "art": "school/drum"
+        },
+        {
+          "word": "गोल",
+          "meaning": "round",
+          "art": null
+        },
+        {
+          "word": "तोता",
+          "meaning": "parrot",
+          "art": "animals/bird"
+        },
+        {
+          "word": "मोती",
+          "meaning": "pearl",
+          "art": null
+        },
+        {
+          "word": "टोपी",
+          "meaning": "cap",
+          "art": "home/hat"
+        }
+      ],
+      "ौ": [
+        {
+          "word": "कौआ",
+          "meaning": "crow",
+          "art": "animals/bird"
+        },
+        {
+          "word": "नौका",
+          "meaning": "boat",
+          "art": "vehicles/boat"
+        },
+        {
+          "word": "मौसम",
+          "meaning": "weather",
+          "art": "nature/cloud"
+        },
+        {
+          "word": "चौकी",
+          "meaning": "low stool",
+          "art": null
+        },
+        {
+          "word": "लौकी",
+          "meaning": "bottle gourd",
+          "art": null
+        }
+      ],
+      "ं": [
+        {
+          "word": "पंख",
+          "meaning": "feather",
+          "art": null
+        },
+        {
+          "word": "बंदर",
+          "meaning": "monkey",
+          "art": null
+        },
+        {
+          "word": "पतंग",
+          "meaning": "kite",
+          "art": "school/kite"
+        },
+        {
+          "word": "संतरा",
+          "meaning": "orange",
+          "art": "fruits/orange"
+        },
+        {
+          "word": "अंगूर",
+          "meaning": "grapes",
+          "art": "fruits/grapes"
+        },
+        {
+          "word": "कंघा",
+          "meaning": "comb",
+          "art": null
+        }
+      ],
+      "ः": [
+        {
+          "word": "दुःख",
+          "meaning": "sorrow",
+          "art": null
+        },
+        {
+          "word": "अतः",
+          "meaning": "therefore",
+          "art": null
+        },
+        {
+          "word": "प्रातः",
+          "meaning": "morning",
+          "art": "nature/sun"
+        },
+        {
+          "word": "पुनः",
+          "meaning": "again",
+          "art": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a bird</title>
+  <g id="step-1">
+    <path d="M150 118 A55 38 0 1 1 40 118 A55 38 0 1 1 150 118 Z" data-color="blue"/>
+  </g>
+  <g id="step-2">
+    <path d="M171 78 A25 25 0 1 1 121 78 A25 25 0 1 1 171 78 Z" data-color="blue"/>
+  </g>
+  <g id="step-3">
+    <path d="M169 70 L192 79 L169 88 Z" data-color="orange"/>
+    <path d="M155.5 72 A4.5 4.5 0 1 1 146.5 72 A4.5 4.5 0 1 1 155.5 72 Z" fill="#1D2939" stroke="none"/>
+  </g>
+  <g id="step-4">
+    <path d="M70 108 Q100 152 132 112 Q100 122 70 108 Z"/>
+    <path d="M41 112 L12 92 L16 134 Z"/>
+  </g>
+</svg>

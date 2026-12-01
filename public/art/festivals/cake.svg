@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>cake</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="14" y="56" width="72" height="34" rx="4" data-color="pink"/>
+  <rect x="26" y="32" width="48" height="24" rx="4" data-color="yellow"/>
+  <path d="M14 66 C22 72 30 60 38 66 C46 72 54 60 62 66 C70 72 78 60 86 66" fill="none"/>
+  <rect x="46" y="14" width="8" height="18" rx="2" data-color="blue"/>
+  <path d="M50 4 C46 8 46 12 50 14 C54 12 54 8 50 4 Z" data-color="orange"/>
+</g>
+</svg>

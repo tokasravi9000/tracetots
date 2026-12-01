@@ -1,0 +1,1085 @@
+{
+  "_readme": "One entry per picture in public/art. Add 'license' and 'source' for every new file. 'word' is used for 'A for apple' and titles; 'plural' for counting sheets. Fill regions can carry data-color=\"red\" etc. for colour-by-number.",
+  "items": [
+    {
+      "file": "fruits/apple.svg",
+      "name": "apple",
+      "theme": "fruits",
+      "word": "apple",
+      "plural": "apples",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "fruits/banana.svg",
+      "name": "banana",
+      "theme": "fruits",
+      "word": "banana",
+      "plural": "bananas",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "fruits/cherry.svg",
+      "name": "cherry",
+      "theme": "fruits",
+      "word": "cherry",
+      "plural": "cherries",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "fruits/grapes.svg",
+      "name": "grapes",
+      "theme": "fruits",
+      "word": "grapes",
+      "plural": "bunches of grapes",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "fruits/lemon.svg",
+      "name": "lemon",
+      "theme": "fruits",
+      "word": "lemon",
+      "plural": "lemons",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "fruits/orange.svg",
+      "name": "orange",
+      "theme": "fruits",
+      "word": "orange",
+      "plural": "oranges",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "fruits/pear.svg",
+      "name": "pear",
+      "theme": "fruits",
+      "word": "pear",
+      "plural": "pears",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "fruits/pineapple.svg",
+      "name": "pineapple",
+      "theme": "fruits",
+      "word": "pineapple",
+      "plural": "pineapples",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "fruits/strawberry.svg",
+      "name": "strawberry",
+      "theme": "fruits",
+      "word": "strawberry",
+      "plural": "strawberries",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "fruits/watermelon.svg",
+      "name": "watermelon",
+      "theme": "fruits",
+      "word": "watermelon",
+      "plural": "watermelons",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vegetables/broccoli.svg",
+      "name": "broccoli",
+      "theme": "vegetables",
+      "word": "broccoli",
+      "plural": "broccolis",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vegetables/carrot.svg",
+      "name": "carrot",
+      "theme": "vegetables",
+      "word": "carrot",
+      "plural": "carrots",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vegetables/corn.svg",
+      "name": "corn",
+      "theme": "vegetables",
+      "word": "corn",
+      "plural": "corns",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vegetables/mushroom.svg",
+      "name": "mushroom",
+      "theme": "vegetables",
+      "word": "mushroom",
+      "plural": "mushrooms",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vegetables/onion.svg",
+      "name": "onion",
+      "theme": "vegetables",
+      "word": "onion",
+      "plural": "onions",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vegetables/peas.svg",
+      "name": "peas",
+      "theme": "vegetables",
+      "word": "peas",
+      "plural": "peas",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vegetables/potato.svg",
+      "name": "potato",
+      "theme": "vegetables",
+      "word": "potato",
+      "plural": "potatoes",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vegetables/tomato.svg",
+      "name": "tomato",
+      "theme": "vegetables",
+      "word": "tomato",
+      "plural": "tomatoes",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vegetables/zucchini.svg",
+      "name": "zucchini",
+      "theme": "vegetables",
+      "word": "zucchini",
+      "plural": "zucchinis",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vegetables/pumpkin.svg",
+      "name": "pumpkin",
+      "theme": "vegetables",
+      "word": "pumpkin",
+      "plural": "pumpkins",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/ant.svg",
+      "name": "ant",
+      "theme": "animals",
+      "word": "ant",
+      "plural": "ants",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/bee.svg",
+      "name": "bee",
+      "theme": "animals",
+      "word": "bee",
+      "plural": "bees",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/bird.svg",
+      "name": "bird",
+      "theme": "animals",
+      "word": "bird",
+      "plural": "birds",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/butterfly.svg",
+      "name": "butterfly",
+      "theme": "animals",
+      "word": "butterfly",
+      "plural": "butterflies",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/cat.svg",
+      "name": "cat",
+      "theme": "animals",
+      "word": "cat",
+      "plural": "cats",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/dog.svg",
+      "name": "dog",
+      "theme": "animals",
+      "word": "dog",
+      "plural": "dogs",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/duck.svg",
+      "name": "duck",
+      "theme": "animals",
+      "word": "duck",
+      "plural": "ducks",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/elephant.svg",
+      "name": "elephant",
+      "theme": "animals",
+      "word": "elephant",
+      "plural": "elephants",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/fish.svg",
+      "name": "fish",
+      "theme": "animals",
+      "word": "fish",
+      "plural": "fish",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/frog.svg",
+      "name": "frog",
+      "theme": "animals",
+      "word": "frog",
+      "plural": "frogs",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/hen.svg",
+      "name": "hen",
+      "theme": "animals",
+      "word": "hen",
+      "plural": "hens",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/insect.svg",
+      "name": "insect",
+      "theme": "animals",
+      "word": "insect",
+      "plural": "insects",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/jellyfish.svg",
+      "name": "jellyfish",
+      "theme": "animals",
+      "word": "jellyfish",
+      "plural": "jellyfish",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/ladybug.svg",
+      "name": "ladybug",
+      "theme": "animals",
+      "word": "ladybug",
+      "plural": "ladybugs",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/lion.svg",
+      "name": "lion",
+      "theme": "animals",
+      "word": "lion",
+      "plural": "lions",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/mouse.svg",
+      "name": "mouse",
+      "theme": "animals",
+      "word": "mouse",
+      "plural": "mice",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/octopus.svg",
+      "name": "octopus",
+      "theme": "animals",
+      "word": "octopus",
+      "plural": "octopuses",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/owl.svg",
+      "name": "owl",
+      "theme": "animals",
+      "word": "owl",
+      "plural": "owls",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/pig.svg",
+      "name": "pig",
+      "theme": "animals",
+      "word": "pig",
+      "plural": "pigs",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/rabbit.svg",
+      "name": "rabbit",
+      "theme": "animals",
+      "word": "rabbit",
+      "plural": "rabbits",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/snail.svg",
+      "name": "snail",
+      "theme": "animals",
+      "word": "snail",
+      "plural": "snails",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/snake.svg",
+      "name": "snake",
+      "theme": "animals",
+      "word": "snake",
+      "plural": "snakes",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/turtle.svg",
+      "name": "turtle",
+      "theme": "animals",
+      "word": "turtle",
+      "plural": "turtles",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/whale.svg",
+      "name": "whale",
+      "theme": "animals",
+      "word": "whale",
+      "plural": "whales",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/worm.svg",
+      "name": "worm",
+      "theme": "animals",
+      "word": "worm",
+      "plural": "worms",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "animals/zebra.svg",
+      "name": "zebra",
+      "theme": "animals",
+      "word": "zebra",
+      "plural": "zebras",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vehicles/airplane.svg",
+      "name": "airplane",
+      "theme": "vehicles",
+      "word": "airplane",
+      "plural": "airplanes",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vehicles/boat.svg",
+      "name": "boat",
+      "theme": "vehicles",
+      "word": "boat",
+      "plural": "boats",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vehicles/bus.svg",
+      "name": "bus",
+      "theme": "vehicles",
+      "word": "bus",
+      "plural": "buses",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vehicles/car.svg",
+      "name": "car",
+      "theme": "vehicles",
+      "word": "car",
+      "plural": "cars",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vehicles/rocket.svg",
+      "name": "rocket",
+      "theme": "vehicles",
+      "word": "rocket",
+      "plural": "rockets",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vehicles/train.svg",
+      "name": "train",
+      "theme": "vehicles",
+      "word": "train",
+      "plural": "trains",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vehicles/truck.svg",
+      "name": "truck",
+      "theme": "vehicles",
+      "word": "truck",
+      "plural": "trucks",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vehicles/van.svg",
+      "name": "van",
+      "theme": "vehicles",
+      "word": "van",
+      "plural": "vans",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "vehicles/yacht.svg",
+      "name": "yacht",
+      "theme": "vehicles",
+      "word": "yacht",
+      "plural": "yachts",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "nature/acorn.svg",
+      "name": "acorn",
+      "theme": "nature",
+      "word": "acorn",
+      "plural": "acorns",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "nature/cloud.svg",
+      "name": "cloud",
+      "theme": "nature",
+      "word": "cloud",
+      "plural": "clouds",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "nature/flower.svg",
+      "name": "flower",
+      "theme": "nature",
+      "word": "flower",
+      "plural": "flowers",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "nature/leaf.svg",
+      "name": "leaf",
+      "theme": "nature",
+      "word": "leaf",
+      "plural": "leafs",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "nature/moon.svg",
+      "name": "moon",
+      "theme": "nature",
+      "word": "moon",
+      "plural": "moons",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "nature/nest.svg",
+      "name": "nest",
+      "theme": "nature",
+      "word": "nest",
+      "plural": "nests",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "nature/rainbow.svg",
+      "name": "rainbow",
+      "theme": "nature",
+      "word": "rainbow",
+      "plural": "rainbows",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "nature/star.svg",
+      "name": "star",
+      "theme": "nature",
+      "word": "star",
+      "plural": "stars",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "nature/sun.svg",
+      "name": "sun",
+      "theme": "nature",
+      "word": "sun",
+      "plural": "suns",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "nature/tree.svg",
+      "name": "tree",
+      "theme": "nature",
+      "word": "tree",
+      "plural": "trees",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "nature/volcano.svg",
+      "name": "volcano",
+      "theme": "nature",
+      "word": "volcano",
+      "plural": "volcanos",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "nature/nut.svg",
+      "name": "nut",
+      "theme": "nature",
+      "word": "nut",
+      "plural": "nuts",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/bed.svg",
+      "name": "bed",
+      "theme": "home",
+      "word": "bed",
+      "plural": "beds",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/cup.svg",
+      "name": "cup",
+      "theme": "home",
+      "word": "cup",
+      "plural": "cups",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/envelope.svg",
+      "name": "envelope",
+      "theme": "home",
+      "word": "envelope",
+      "plural": "envelopes",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/hat.svg",
+      "name": "hat",
+      "theme": "home",
+      "word": "hat",
+      "plural": "hats",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/house.svg",
+      "name": "house",
+      "theme": "home",
+      "word": "house",
+      "plural": "houses",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/igloo.svg",
+      "name": "igloo",
+      "theme": "home",
+      "word": "igloo",
+      "plural": "igloos",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/jar.svg",
+      "name": "jar",
+      "theme": "home",
+      "word": "jar",
+      "plural": "jars",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/jug.svg",
+      "name": "jug",
+      "theme": "home",
+      "word": "jug",
+      "plural": "jugs",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/kettle.svg",
+      "name": "kettle",
+      "theme": "home",
+      "word": "kettle",
+      "plural": "kettles",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/key.svg",
+      "name": "key",
+      "theme": "home",
+      "word": "key",
+      "plural": "keys",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/lamp.svg",
+      "name": "lamp",
+      "theme": "home",
+      "word": "lamp",
+      "plural": "lamps",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/quilt.svg",
+      "name": "quilt",
+      "theme": "home",
+      "word": "quilt",
+      "plural": "quilts",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/sock.svg",
+      "name": "sock",
+      "theme": "home",
+      "word": "sock",
+      "plural": "socks",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/teapot.svg",
+      "name": "teapot",
+      "theme": "home",
+      "word": "teapot",
+      "plural": "teapots",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/umbrella.svg",
+      "name": "umbrella",
+      "theme": "home",
+      "word": "umbrella",
+      "plural": "umbrellas",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/vase.svg",
+      "name": "vase",
+      "theme": "home",
+      "word": "vase",
+      "plural": "vases",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/yarn.svg",
+      "name": "yarn",
+      "theme": "home",
+      "word": "yarn",
+      "plural": "yarns",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/yogurt.svg",
+      "name": "yogurt",
+      "theme": "home",
+      "word": "yogurt",
+      "plural": "yogurts",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/zip.svg",
+      "name": "zip",
+      "theme": "home",
+      "word": "zip",
+      "plural": "zips",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "home/net.svg",
+      "name": "net",
+      "theme": "home",
+      "word": "net",
+      "plural": "nets",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "school/ball.svg",
+      "name": "ball",
+      "theme": "school",
+      "word": "ball",
+      "plural": "balls",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "school/book.svg",
+      "name": "book",
+      "theme": "school",
+      "word": "book",
+      "plural": "books",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "school/crayon.svg",
+      "name": "crayon",
+      "theme": "school",
+      "word": "crayon",
+      "plural": "crayons",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "school/drum.svg",
+      "name": "drum",
+      "theme": "school",
+      "word": "drum",
+      "plural": "drums",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "school/globe.svg",
+      "name": "globe",
+      "theme": "school",
+      "word": "globe",
+      "plural": "globes",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "school/kite.svg",
+      "name": "kite",
+      "theme": "school",
+      "word": "kite",
+      "plural": "kites",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "school/pencil.svg",
+      "name": "pencil",
+      "theme": "school",
+      "word": "pencil",
+      "plural": "pencils",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "school/xylophone.svg",
+      "name": "xylophone",
+      "theme": "school",
+      "word": "xylophone",
+      "plural": "xylophones",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "school/ukulele.svg",
+      "name": "ukulele",
+      "theme": "school",
+      "word": "ukulele",
+      "plural": "ukuleles",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "school/uniform.svg",
+      "name": "uniform",
+      "theme": "school",
+      "word": "uniform",
+      "plural": "uniforms",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "school/yo-yo.svg",
+      "name": "yo-yo",
+      "theme": "school",
+      "word": "yo-yo",
+      "plural": "yo-yos",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "festivals/balloon.svg",
+      "name": "balloon",
+      "theme": "festivals",
+      "word": "balloon",
+      "plural": "balloons",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "festivals/cake.svg",
+      "name": "cake",
+      "theme": "festivals",
+      "word": "cake",
+      "plural": "cakes",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "festivals/candle.svg",
+      "name": "candle",
+      "theme": "festivals",
+      "word": "candle",
+      "plural": "candles",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "festivals/crown.svg",
+      "name": "crown",
+      "theme": "festivals",
+      "word": "crown",
+      "plural": "crowns",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "festivals/diya.svg",
+      "name": "diya",
+      "theme": "festivals",
+      "word": "diya",
+      "plural": "diyas",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "festivals/egg.svg",
+      "name": "egg",
+      "theme": "festivals",
+      "word": "egg",
+      "plural": "eggs",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "festivals/gift.svg",
+      "name": "gift",
+      "theme": "festivals",
+      "word": "gift",
+      "plural": "gifts",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "festivals/ice-cream.svg",
+      "name": "ice-cream",
+      "theme": "festivals",
+      "word": "ice cream",
+      "plural": "ice creams",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "festivals/lantern.svg",
+      "name": "lantern",
+      "theme": "festivals",
+      "word": "lantern",
+      "plural": "lanterns",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    },
+    {
+      "file": "festivals/queen.svg",
+      "name": "queen",
+      "theme": "festivals",
+      "word": "queen",
+      "plural": "queens",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-11-18"
+    }
+  ]
+}

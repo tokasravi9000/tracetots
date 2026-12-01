@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a snail</title>
+  <g id="step-1">
+    <path d="M140 104 A44 44 0 1 1 52 104 A44 44 0 1 1 140 104 Z" data-color="orange"/>
+  </g>
+  <g id="step-2">
+    <path d="M96 104 Q108 98 104 88 Q96 76 82 86 Q68 100 80 118 Q96 136 118 124 Q140 108 128 84"/>
+  </g>
+  <g id="step-3">
+    <path d="M40 150 L160 150 Q180 150 176 128 Q172 112 156 116" data-color="yellow"/>
+    <path d="M164 116 L160 92 M172 118 L180 96" data-color="yellow"/>
+    <path d="M164 92 A4 4 0 1 1 156 92 A4 4 0 1 1 164 92 Z" fill="#1D2939" stroke="none"/>
+    <path d="M184 96 A4 4 0 1 1 176 96 A4 4 0 1 1 184 96 Z" fill="#1D2939" stroke="none"/>
+  </g>
+</svg>

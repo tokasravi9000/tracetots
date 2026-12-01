@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>dog</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="50" cy="52" r="28" data-color="brown"/>
+  <path d="M24 36 C10 40 10 66 20 72 C28 66 28 48 26 40 Z" data-color="brown"/>
+  <path d="M76 36 C90 40 90 66 80 72 C72 66 72 48 74 40 Z" data-color="brown"/>
+  <ellipse cx="50" cy="64" rx="14" ry="10"/>
+  <ellipse cx="50" cy="58" rx="6" ry="4"/>
+  <circle cx="40" cy="44" r="3.5" fill="#000" stroke="none"/>
+  <circle cx="60" cy="44" r="3.5" fill="#000" stroke="none"/>
+  <path d="M50 62 L50 70 M44 70 C47 74 53 74 56 70" fill="none"/>
+</g>
+</svg>

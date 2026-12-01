@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>lamp</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="46" y="50" width="8" height="30" data-color="grey"/>
+  <ellipse cx="50" cy="84" rx="26" ry="8" data-color="brown"/>
+  <path d="M34 14 L66 14 L80 50 L20 50 Z" data-color="yellow"/>
+</g>
+</svg>

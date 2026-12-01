@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>apple</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 30 C38 18 10 20 10 50 C10 78 30 94 50 86 C70 94 90 78 90 50 C90 20 62 18 50 30 Z" data-color="red"/>
+  <path d="M50 30 C50 22 52 14 56 8" fill="none"/>
+  <path d="M54 20 C60 8 76 6 82 12 C76 22 62 24 54 20 Z" data-color="green"/>
+</g>
+</svg>

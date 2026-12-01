@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>onion</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 14 C44 24 20 36 20 60 C20 80 34 90 50 90 C66 90 80 80 80 60 C80 36 56 24 50 14 Z" data-color="purple"/>
+  <path d="M50 18 C40 40 40 70 50 90 M50 18 C60 40 60 70 50 90 M44 90 L42 96 M50 90 L50 97 M56 90 L58 96" fill="none"/>
+</g>
+</svg>

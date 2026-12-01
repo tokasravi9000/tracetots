@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a christmas tree</title>
+  <g id="step-1">
+    <path d="M100 26 L136 76 L64 76 Z" data-color="green"/>
+  </g>
+  <g id="step-2">
+    <path d="M78 76 L50 122 L150 122 L122 76" data-color="green"/>
+  </g>
+  <g id="step-3">
+    <path d="M64 122 L32 170 L168 170 L136 122" data-color="green"/>
+  </g>
+  <g id="step-4">
+    <path d="M88 170 L112 170 L112 192 L88 192 Z" data-color="brown"/>
+  </g>
+  <g id="step-5">
+    <path d="M100 6 L104 18 L116 18 L106 26 L110 38 L100 30 L90 38 L94 26 L84 18 L96 18 Z"/>
+    <path d="M90 104 A6 6 0 1 1 78 104 A6 6 0 1 1 90 104 Z"/>
+    <path d="M124 96 A6 6 0 1 1 112 96 A6 6 0 1 1 124 96 Z"/>
+    <path d="M76 152 A6 6 0 1 1 64 152 A6 6 0 1 1 76 152 Z"/>
+    <path d="M136 150 A6 6 0 1 1 124 150 A6 6 0 1 1 136 150 Z"/>
+  </g>
+</svg>

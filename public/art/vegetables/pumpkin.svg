@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>pumpkin</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 30 C20 26 8 44 10 62 C12 82 34 90 50 86 C66 90 88 82 90 62 C92 44 80 26 50 30 Z" data-color="orange"/>
+  <path d="M50 30 C40 46 40 72 50 86 M50 30 C60 46 60 72 50 86" fill="none"/>
+  <path d="M45 31 L45 16 L56 14 L56 31 Z" data-color="brown"/>
+</g>
+</svg>

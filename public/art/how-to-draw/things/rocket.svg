@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a rocket</title>
+  <g id="step-1">
+    <path d="M84 60 L116 60 Q124 60 124 68 L124 148 Q124 156 116 156 L84 156 Q76 156 76 148 L76 68 Q76 60 84 60 Z" data-color="grey"/>
+  </g>
+  <g id="step-2">
+    <path d="M76 62 Q100 10 124 62" data-color="red"/>
+  </g>
+  <g id="step-3">
+    <path d="M76 120 L52 162 L76 150" data-color="red"/>
+    <path d="M124 120 L148 162 L124 150" data-color="red"/>
+  </g>
+  <g id="step-4">
+    <path d="M113 92 A13 13 0 1 1 87 92 A13 13 0 1 1 113 92 Z"/>
+  </g>
+  <g id="step-5">
+    <path d="M84 158 Q88 186 100 196 Q112 186 116 158" data-color="orange"/>
+  </g>
+</svg>

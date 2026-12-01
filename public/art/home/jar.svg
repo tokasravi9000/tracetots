@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>jar</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M28 26 L72 26 C82 36 84 50 84 62 C84 82 74 92 50 92 C26 92 16 82 16 62 C16 50 18 36 28 26 Z" data-color="orange"/>
+  <rect x="26" y="12" width="48" height="14" rx="3" data-color="red"/>
+  <rect x="30" y="48" width="40" height="24" rx="3" data-color="yellow"/>
+</g>
+</svg>

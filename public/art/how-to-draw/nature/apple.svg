@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a apple</title>
+  <g id="step-1">
+    <path d="M100 58 C76 38 30 46 30 98 C30 146 66 178 100 166 C134 178 170 146 170 98 C170 46 124 38 100 58 Z" data-color="red"/>
+  </g>
+  <g id="step-2">
+    <path d="M100 58 Q100 40 108 28"/>
+  </g>
+  <g id="step-3">
+    <path d="M104 40 Q124 20 144 30 Q126 50 104 40" data-color="green"/>
+  </g>
+</svg>

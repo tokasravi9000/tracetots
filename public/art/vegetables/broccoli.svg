@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>broccoli</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M42 60 L38 92 L62 92 L58 60 Z" data-color="green"/>
+  <path d="M30 62 C12 62 12 40 26 36 C24 18 46 12 54 24 C64 10 88 18 82 38 C96 44 90 64 72 62 Z" data-color="green"/>
+</g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>ukulele</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 54 L82 14 L88 20 L56 60 Z" data-color="brown"/>
+  <path d="M22 70 C14 82 24 96 40 94 C52 92 56 82 54 74 C62 70 64 58 54 52 C46 48 38 52 36 58 C26 56 22 62 22 70 Z" data-color="orange"/>
+  <circle cx="40" cy="74" r="6" data-color="black"/>
+  <path d="M44 76 L84 18" fill="none"/>
+</g>
+</svg>

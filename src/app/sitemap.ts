@@ -1,0 +1,52 @@
+import type { MetadataRoute } from "next";
+import { getPublishedSlugs, getTaxonomy } from "@/lib/worksheets/queries";
+import { HINDI_GRADES, HINDI_PAGES } from "@/config/hindi-seo";
+import { REGION_CODES } from "@/config/regions";
+import { SKILL_SECTIONS } from "@/lib/generators";
+import { getPublicDrawings } from "@/lib/drawings/queries";
+
+const base = process.env.APP_URL ?? "http://localhost:3000";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [{ grades, categories, sections }, sheets, drawings] = await Promise.all([getTaxonomy(), getPublishedSlugs(), getPublicDrawings()]);
+  const page = (path: string, priority: number, changeFrequency: "daily" | "weekly" | "monthly" = "weekly") => ({
+    url: `${base}${path}`,
+    changeFrequency,
+    priority,
+  });
+  return [
+    page("/", 1, "daily"),
+    page("/worksheets", 0.9, "daily"),
+    page("/new", 0.8, "daily"),
+    // Region landing pages (hreflang alternates of each other).
+    ...REGION_CODES.map((c) => page(`/${c}`, 0.8)),
+    page("/make/name-tracing", 0.9, "monthly"),
+    page("/make/counting", 0.8, "monthly"),
+    ...categories.map((c) => page(`/worksheets/${c.slug}`, 0.8)),
+    ...sections.filter((s) => s.language === "en" && s.categorySlug !== "skills").map((s) => page(`/worksheets/${s.categorySlug}/${s.slug}`, 0.8)),
+    // Fine motor skills and workbooks
+    page("/skills/fine-motor", 0.9),
+    ...SKILL_SECTIONS.map((s) => page(`/skills/${s}`, 0.8)),
+    page("/workbooks", 0.9),
+    page("/how-to-draw", 0.9),
+    ...drawings.map((d) => page(`/how-to-draw/${d.slug}`, 0.8)),
+    // Hindi landing pages (their titles carry the Hindi + English keywords; sitemaps have no keyword field).
+    page("/hindi", 0.9, "daily"),
+    ...Object.keys(HINDI_GRADES).map((g) => page(`/hindi/${g}`, 0.8)),
+    ...Object.keys(HINDI_PAGES).map((s) => page(`/hindi/${s}`, 0.8)),
+    ...Object.keys(HINDI_PAGES).flatMap((s) => Object.keys(HINDI_GRADES).map((g) => page(`/hindi/${s}/${g}`, 0.6))),
+    ...grades.map((g) => page(`/age/${g.slug}`, 0.8)),
+    page("/about", 0.4, "monthly"),
+    page("/faq", 0.5, "monthly"),
+    page("/contact", 0.3, "monthly"),
+    page("/privacy", 0.2, "monthly"),
+    page("/terms", 0.2, "monthly"),
+    page("/cookies", 0.1, "monthly"),
+    ...sheets.map((s) => ({
+      url: `${base}/worksheet/${s.slug}`,
+      lastModified: s.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
+}

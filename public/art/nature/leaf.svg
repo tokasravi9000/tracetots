@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>leaf</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 86 C14 46 40 14 88 12 C88 60 58 86 14 86 Z" data-color="green"/>
+  <path d="M14 86 L66 34 M34 66 L34 50 M46 54 L62 56 M50 50 L50 38" fill="none"/>
+</g>
+</svg>

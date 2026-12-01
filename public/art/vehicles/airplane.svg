@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>airplane</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 44 L8 26 L18 26 L26 42 Z" data-color="red"/>
+  <path d="M44 42 L58 42 L44 20 L36 20 Z" data-color="blue"/>
+  <path d="M8 52 C8 44 20 42 30 42 L80 42 C92 42 96 48 96 52 C96 56 92 60 80 60 L30 60 C20 60 8 58 8 52 Z" data-color="white"/>
+  <path d="M40 52 L56 52 L36 82 L26 82 Z" data-color="blue"/>
+  <circle cx="64" cy="50" r="3"/>
+  <circle cx="74" cy="50" r="3"/>
+  <circle cx="84" cy="50" r="3"/>
+</g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>quilt</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="10" y="10" width="40" height="40" data-color="red"/>
+  <rect x="50" y="10" width="40" height="40" data-color="blue"/>
+  <rect x="10" y="50" width="40" height="40" data-color="blue"/>
+  <rect x="50" y="50" width="40" height="40" data-color="red"/>
+</g>
+</svg>

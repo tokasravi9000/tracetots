@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a balloon</title>
+  <g id="step-1">
+    <path d="M146 78 A46 56 0 1 1 54 78 A46 56 0 1 1 146 78 Z" data-color="red"/>
+  </g>
+  <g id="step-2">
+    <path d="M94 140 L106 140 L100 132 Z"/>
+  </g>
+  <g id="step-3">
+    <path d="M100 140 Q88 156 100 170 Q112 184 100 196"/>
+  </g>
+</svg>

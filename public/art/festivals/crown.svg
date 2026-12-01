@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>crown</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 78 L12 30 L32 52 L50 20 L68 52 L88 30 L88 78 Z" data-color="yellow"/>
+  <circle cx="30" cy="66" r="6" data-color="red"/>
+  <circle cx="50" cy="64" r="6" data-color="blue"/>
+  <circle cx="70" cy="66" r="6" data-color="red"/>
+</g>
+</svg>

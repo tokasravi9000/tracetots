@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a kite</title>
+  <g id="step-1">
+    <path d="M100 14 L150 70 L100 140 L50 70 Z" data-color="red"/>
+  </g>
+  <g id="step-2">
+    <path d="M100 14 L100 140"/>
+    <path d="M50 70 L150 70"/>
+  </g>
+  <g id="step-3">
+    <path d="M100 140 Q86 156 100 168 Q114 180 100 196"/>
+  </g>
+  <g id="step-4">
+    <path d="M88 150 L100 156 L88 162 Z M112 150 L100 156 L112 162 Z"/>
+    <path d="M88 178 L100 184 L88 190 Z M112 178 L100 184 L112 190 Z"/>
+  </g>
+</svg>

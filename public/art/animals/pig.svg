@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>pig</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M26 30 L22 10 L42 22 Z" data-color="pink"/>
+  <path d="M74 30 L78 10 L58 22 Z" data-color="pink"/>
+  <circle cx="50" cy="54" r="32" data-color="pink"/>
+  <ellipse cx="50" cy="64" rx="14" ry="10" data-color="pink"/>
+  <circle cx="45" cy="64" r="2.5" fill="#000" stroke="none"/>
+  <circle cx="55" cy="64" r="2.5" fill="#000" stroke="none"/>
+  <circle cx="38" cy="44" r="3.5" fill="#000" stroke="none"/>
+  <circle cx="62" cy="44" r="3.5" fill="#000" stroke="none"/>
+</g>
+</svg>

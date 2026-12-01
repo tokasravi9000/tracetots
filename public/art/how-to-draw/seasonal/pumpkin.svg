@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a pumpkin</title>
+  <g id="step-1">
+    <path d="M130 118 A30 54 0 1 1 70 118 A30 54 0 1 1 130 118 Z" data-color="orange"/>
+  </g>
+  <g id="step-2">
+    <path d="M96 66 Q34 64 30 118 Q34 170 96 170" data-color="orange"/>
+    <path d="M104 66 Q166 64 170 118 Q166 170 104 170" data-color="orange"/>
+  </g>
+  <g id="step-3">
+    <path d="M97 44 L103 44 Q106 44 106 47 L106 63 Q106 66 103 66 L97 66 Q94 66 94 63 L94 47 Q94 44 97 44 Z" data-color="green"/>
+    <path d="M106 54 Q130 36 140 52" data-color="green"/>
+  </g>
+</svg>

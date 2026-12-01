@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>turtle</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="30" cy="66" rx="8" ry="6" data-color="green"/>
+  <ellipse cx="70" cy="66" rx="8" ry="6" data-color="green"/>
+  <circle cx="88" cy="56" r="9" data-color="green"/>
+  <path d="M18 62 C18 36 34 24 50 24 C66 24 82 36 82 62 Z" data-color="brown"/>
+  <path d="M38 32 L44 48 L56 48 L62 32 M44 48 L38 62 M56 48 L62 62 M18 60 L10 64" fill="none"/>
+  <circle cx="91" cy="53" r="2" fill="#000" stroke="none"/>
+</g>
+</svg>

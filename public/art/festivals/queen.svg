@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>queen</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="50" cy="60" r="24" data-color="pink"/>
+  <path d="M24 60 C22 38 34 30 50 30 C66 30 78 38 76 60 C72 48 62 42 50 42 C38 42 28 48 24 60 Z" data-color="brown"/>
+  <path d="M30 36 L30 14 L40 24 L50 8 L60 24 L70 14 L70 36 Z" data-color="yellow"/>
+  <circle cx="42" cy="58" r="3" fill="#000" stroke="none"/>
+  <circle cx="58" cy="58" r="3" fill="#000" stroke="none"/>
+  <path d="M42 68 C46 72 54 72 58 68" fill="none"/>
+</g>
+</svg>

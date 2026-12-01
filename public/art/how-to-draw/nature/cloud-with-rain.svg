@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a cloud with rain</title>
+  <g id="step-1">
+    <path d="M40 110 Q20 110 22 90 Q24 70 48 72 Q52 40 86 44 Q104 24 128 40 Q160 36 162 66 Q184 70 180 92 Q178 110 156 110 Z" data-color="grey"/>
+  </g>
+  <g id="step-2">
+    <path d="M54 130 L48 150 M84 128 L78 148 M114 130 L108 150 M144 128 L138 148 M70 160 L64 180 M128 160 L122 180" data-color="blue"/>
+  </g>
+  <g id="step-3">
+    <path d="M88.5 80 A4.5 4.5 0 1 1 79.5 80 A4.5 4.5 0 1 1 88.5 80 Z" fill="#1D2939" stroke="none"/>
+    <path d="M122.5 80 A4.5 4.5 0 1 1 113.5 80 A4.5 4.5 0 1 1 122.5 80 Z" fill="#1D2939" stroke="none"/>
+    <path d="M88 94 Q101 104 114 94"/>
+  </g>
+</svg>

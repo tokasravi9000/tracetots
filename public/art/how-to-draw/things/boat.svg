@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a boat</title>
+  <g id="step-1">
+    <path d="M24 120 L176 120 L150 160 L50 160 Z" data-color="brown"/>
+  </g>
+  <g id="step-2">
+    <path d="M100 120 L100 30" data-color="red"/>
+    <path d="M104 34 L160 108 L104 108 Z" data-color="red"/>
+  </g>
+  <g id="step-3">
+    <path d="M10 176 Q30 164 50 176 Q70 188 90 176 Q110 164 130 176 Q150 188 170 176 Q186 166 196 172"/>
+  </g>
+</svg>

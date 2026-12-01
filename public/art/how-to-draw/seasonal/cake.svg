@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a cake</title>
+  <g id="step-1">
+    <path d="M30 132 L170 132 L170 182 L30 182 Z" data-color="pink"/>
+  </g>
+  <g id="step-2">
+    <path d="M50 92 L150 92 L150 132 L50 132 Z" data-color="pink"/>
+  </g>
+  <g id="step-3">
+    <path d="M50 104 Q62 116 75 104 Q88 116 100 104 Q112 116 125 104 Q138 116 150 104" data-color="white"/>
+  </g>
+  <g id="step-4">
+    <path d="M68 62 L78 62 L78 92 L68 92 Z" data-color="blue"/>
+    <path d="M95 62 L105 62 L105 92 L95 92 Z" data-color="blue"/>
+    <path d="M122 62 L132 62 L132 92 L122 92 Z" data-color="blue"/>
+  </g>
+  <g id="step-5">
+    <path d="M73 60 Q66 48 73 38 Q80 48 73 60 Z" data-color="orange"/>
+    <path d="M100 60 Q93 48 100 38 Q107 48 100 60 Z" data-color="orange"/>
+    <path d="M127 60 Q120 48 127 38 Q134 48 127 60 Z" data-color="orange"/>
+  </g>
+</svg>

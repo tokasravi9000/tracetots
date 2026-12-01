@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>strawberry</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 26 C30 22 14 30 16 46 C18 66 40 88 50 92 C60 88 82 66 84 46 C86 30 70 22 50 26 Z" data-color="red"/>
+  <path d="M30 26 L42 18 L50 8 L58 18 L70 26 L58 28 L50 22 L42 28 Z" data-color="green"/>
+  <circle cx="36" cy="44" r="1.8" fill="#000" stroke="none"/>
+  <circle cx="50" cy="40" r="1.8" fill="#000" stroke="none"/>
+  <circle cx="64" cy="44" r="1.8" fill="#000" stroke="none"/>
+  <circle cx="42" cy="58" r="1.8" fill="#000" stroke="none"/>
+  <circle cx="58" cy="58" r="1.8" fill="#000" stroke="none"/>
+  <circle cx="50" cy="72" r="1.8" fill="#000" stroke="none"/>
+</g>
+</svg>

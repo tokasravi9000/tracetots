@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a teddy bear</title>
+  <g id="step-1">
+    <path d="M138 66 A38 38 0 1 1 62 66 A38 38 0 1 1 138 66 Z" data-color="brown"/>
+  </g>
+  <g id="step-2">
+    <path d="M80 36 A14 14 0 1 1 52 36 A14 14 0 1 1 80 36 Z" data-color="brown"/>
+    <path d="M148 36 A14 14 0 1 1 120 36 A14 14 0 1 1 148 36 Z" data-color="brown"/>
+  </g>
+  <g id="step-3">
+    <path d="M142 146 A42 42 0 1 1 58 146 A42 42 0 1 1 142 146 Z" data-color="brown"/>
+  </g>
+  <g id="step-4">
+    <path d="M59 136 A11 22 0 1 1 37 136 A11 22 0 1 1 59 136 Z" data-color="brown"/>
+    <path d="M163 136 A11 22 0 1 1 141 136 A11 22 0 1 1 163 136 Z" data-color="brown"/>
+  </g>
+  <g id="step-5">
+    <path d="M86 190 A10 10 0 1 1 66 190 A10 10 0 1 1 86 190 Z" data-color="brown"/>
+    <path d="M134 190 A10 10 0 1 1 114 190 A10 10 0 1 1 134 190 Z" data-color="brown"/>
+  </g>
+  <g id="step-6">
+    <path d="M115 80 A15 11 0 1 1 85 80 A15 11 0 1 1 115 80 Z"/>
+    <path d="M104 76 A4 4 0 1 1 96 76 A4 4 0 1 1 104 76 Z" fill="#1D2939" stroke="none"/>
+    <path d="M90.5 58 A4.5 4.5 0 1 1 81.5 58 A4.5 4.5 0 1 1 90.5 58 Z" fill="#1D2939" stroke="none"/>
+    <path d="M118.5 58 A4.5 4.5 0 1 1 109.5 58 A4.5 4.5 0 1 1 118.5 58 Z" fill="#1D2939" stroke="none"/>
+    <path d="M94 86 Q100 92 106 86"/>
+  </g>
+</svg>

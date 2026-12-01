@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>hen</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M24 56 L10 40 L14 58 L8 64 L24 66 Z" data-color="red"/>
+  <path d="M24 56 C24 36 40 30 56 34 C60 20 76 18 80 30 L90 34 L80 40 C84 64 70 84 50 84 C34 84 24 72 24 56 Z" data-color="yellow"/>
+  <path d="M62 22 C62 12 68 12 70 18 C72 10 78 12 76 22 Z" data-color="red"/>
+  <path d="M36 54 C46 46 60 50 62 60 C52 68 40 66 36 54 Z" data-color="yellow"/>
+  <circle cx="72" cy="30" r="2.5" fill="#000" stroke="none"/>
+  <path d="M44 84 L42 94 M58 84 L60 94" fill="none"/>
+</g>
+</svg>

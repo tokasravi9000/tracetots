@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>balloon</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 8 C30 8 18 24 18 42 C18 62 36 76 50 78 C64 76 82 62 82 42 C82 24 70 8 50 8 Z" data-color="red"/>
+  <path d="M46 82 L50 78 L54 82 Z" data-color="red"/>
+  <path d="M50 82 C44 88 56 92 50 98" fill="none"/>
+</g>
+</svg>

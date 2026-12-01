@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a sun</title>
+  <g id="step-1">
+    <path d="M144 100 A44 44 0 1 1 56 100 A44 44 0 1 1 144 100 Z" data-color="yellow"/>
+  </g>
+  <g id="step-2">
+    <path d="M156 100 L184 100 M145.3 132.9 L168 149.4 M117.3 153.3 L126 179.9 M82.7 153.3 L74 179.9 M54.7 132.9 L32 149.4 M44 100 L16 100 M54.7 67.1 L32 50.6 M82.7 46.7 L74 20.1 M117.3 46.7 L126 20.1 M145.3 67.1 L168 50.6" data-color="orange"/>
+  </g>
+  <g id="step-3">
+    <path d="M90.5 92 A4.5 4.5 0 1 1 81.5 92 A4.5 4.5 0 1 1 90.5 92 Z" fill="#1D2939" stroke="none"/>
+    <path d="M118.5 92 A4.5 4.5 0 1 1 109.5 92 A4.5 4.5 0 1 1 118.5 92 Z" fill="#1D2939" stroke="none"/>
+    <path d="M82 110 Q100 126 118 110"/>
+  </g>
+</svg>

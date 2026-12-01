@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>rocket</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M40 70 C40 84 50 94 50 94 C50 94 60 84 60 70 Z" data-color="orange"/>
+  <path d="M36 52 L20 74 L36 70 Z" data-color="red"/>
+  <path d="M64 52 L80 74 L64 70 Z" data-color="red"/>
+  <path d="M50 6 C64 18 68 40 64 70 L36 70 C32 40 36 18 50 6 Z" data-color="white"/>
+  <circle cx="50" cy="36" r="8" data-color="blue"/>
+</g>
+</svg>

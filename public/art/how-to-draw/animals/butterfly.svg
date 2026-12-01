@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a butterfly</title>
+  <g id="step-1">
+    <path d="M108 104 A8 48 0 1 1 92 104 A8 48 0 1 1 108 104 Z"/>
+  </g>
+  <g id="step-2">
+    <path d="M92 84 C70 30 18 30 22 76 C24 104 66 106 92 98" data-color="purple"/>
+  </g>
+  <g id="step-3">
+    <path d="M108 84 C130 30 182 30 178 76 C176 104 134 106 108 98" data-color="purple"/>
+  </g>
+  <g id="step-4">
+    <path d="M92 112 C60 112 40 148 64 160 C80 168 92 140 94 126" data-color="pink"/>
+    <path d="M108 112 C140 112 160 148 136 160 C120 168 108 140 106 126" data-color="pink"/>
+  </g>
+  <g id="step-5">
+    <path d="M96 58 Q88 36 78 30"/>
+    <path d="M104 58 Q112 36 122 30"/>
+    <path d="M82 30 A4 4 0 1 1 74 30 A4 4 0 1 1 82 30 Z" fill="#1D2939" stroke="none"/>
+    <path d="M126 30 A4 4 0 1 1 118 30 A4 4 0 1 1 126 30 Z" fill="#1D2939" stroke="none"/>
+  </g>
+  <g id="step-6">
+    <path d="M62 70 A10 10 0 1 1 42 70 A10 10 0 1 1 62 70 Z"/>
+    <path d="M158 70 A10 10 0 1 1 138 70 A10 10 0 1 1 158 70 Z"/>
+    <path d="M76 140 A6 6 0 1 1 64 140 A6 6 0 1 1 76 140 Z"/>
+    <path d="M136 140 A6 6 0 1 1 124 140 A6 6 0 1 1 136 140 Z"/>
+  </g>
+</svg>

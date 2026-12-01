@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>bus</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="26" width="84" height="50" rx="8" data-color="yellow"/>
+  <rect x="16" y="34" width="16" height="16" rx="2" data-color="blue"/>
+  <rect x="36" y="34" width="16" height="16" rx="2" data-color="blue"/>
+  <rect x="56" y="34" width="14" height="16" rx="2" data-color="blue"/>
+  <rect x="76" y="34" width="10" height="34" rx="2" data-color="blue"/>
+  <circle cx="28" cy="78" r="10" data-color="grey"/>
+  <circle cx="72" cy="78" r="10" data-color="grey"/>
+  <circle cx="28" cy="78" r="3.5"/>
+  <circle cx="72" cy="78" r="3.5"/>
+</g>
+</svg>

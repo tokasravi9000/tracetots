@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>yogurt</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M22 34 L78 34 L70 90 L30 90 Z" data-color="pink"/>
+  <path d="M18 24 L82 24 L82 34 L18 34 Z" data-color="blue"/>
+  <path d="M58 24 L72 4 L78 8 L66 24 Z" data-color="grey"/>
+  <path d="M26 56 L74 56" fill="none"/>
+</g>
+</svg>

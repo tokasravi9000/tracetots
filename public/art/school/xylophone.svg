@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>xylophone</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 54 L94 54 M8 66 L94 66 M82 10 L62 30" fill="none"/>
+  <rect x="12" y="28" width="12" height="50" rx="2" data-color="red"/>
+  <rect x="28" y="32" width="12" height="42" rx="2" data-color="orange"/>
+  <rect x="44" y="36" width="12" height="34" rx="2" data-color="yellow"/>
+  <rect x="60" y="40" width="12" height="26" rx="2" data-color="green"/>
+  <rect x="76" y="44" width="12" height="18" rx="2" data-color="blue"/>
+  <circle cx="84" cy="8" r="5" data-color="red"/>
+</g>
+</svg>

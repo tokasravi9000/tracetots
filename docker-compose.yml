@@ -1,0 +1,15 @@
+# Optional: run PostgreSQL in Docker instead of a local install.
+#   docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tracetots
+      POSTGRES_PASSWORD: tracetots
+      POSTGRES_DB: tracetots
+    ports:
+      - "5432:5432"
+    volumes:
+      - tracetots-db:/var/lib/postgresql/data
+volumes:
+  tracetots-db:

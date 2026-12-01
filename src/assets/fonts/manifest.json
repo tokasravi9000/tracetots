@@ -1,0 +1,12 @@
+{
+  "_note": "Every font bundled with TraceTots. All are SIL Open Font License 1.1 (free to bundle and use in PDFs). Licence texts sit next to the files.",
+  "fonts": [
+    { "file": "Andika-Regular.ttf", "family": "Andika", "use": "Latin text and labels on sheets", "license": "OFL-1.1", "licenseFile": "OFL.txt", "source": "https://software.sil.org/andika/" },
+    { "file": "Andika-Bold.ttf", "family": "Andika", "use": "Latin headings on sheets", "license": "OFL-1.1", "licenseFile": "OFL.txt", "source": "https://software.sil.org/andika/" },
+    { "file": "devanagari/NotoSansDevanagari.ttf", "family": "Noto Sans Devanagari (variable, wght 400/700 used)", "use": "Hindi text on sheets (titles, words, instructions)", "license": "OFL-1.1", "licenseFile": "devanagari/OFL-NotoSansDevanagari.txt", "source": "https://github.com/notofonts/devanagari" },
+    { "file": "devanagari/Hind-Medium.ttf", "family": "Hind", "use": "Hindi tracing letters (school-style shapes)", "license": "OFL-1.1", "licenseFile": "devanagari/OFL-Hind.txt", "source": "https://github.com/itfoundry/hind" },
+    { "file": "devanagari/Hind-SemiBold.ttf", "family": "Hind", "use": "Hindi model letters", "license": "OFL-1.1", "licenseFile": "devanagari/OFL-Hind.txt", "source": "https://github.com/itfoundry/hind" },
+    { "file": "devanagari/Hind-Regular.ttf", "family": "Hind", "use": "spare weight", "license": "OFL-1.1", "licenseFile": "devanagari/OFL-Hind.txt", "source": "https://github.com/itfoundry/hind" },
+    { "file": "devanagari/Hind-Bold.ttf", "family": "Hind", "use": "spare weight", "license": "OFL-1.1", "licenseFile": "devanagari/OFL-Hind.txt", "source": "https://github.com/itfoundry/hind" }
+  ]
+}

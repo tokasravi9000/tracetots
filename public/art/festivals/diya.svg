@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>diya</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 14 C40 28 42 44 50 50 C58 44 60 28 50 14 Z" data-color="yellow"/>
+  <path d="M50 30 C46 36 46 42 50 46 C54 42 54 36 50 30 Z" data-color="red"/>
+  <path d="M10 56 C14 80 40 88 50 88 C60 88 86 80 90 56 Z" data-color="orange"/>
+  <circle cx="30" cy="68" r="2.5" fill="#000" stroke="none"/>
+  <circle cx="50" cy="74" r="2.5" fill="#000" stroke="none"/>
+  <circle cx="70" cy="68" r="2.5" fill="#000" stroke="none"/>
+</g>
+</svg>

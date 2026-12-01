@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>umbrella</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 50 L50 84 C50 92 40 92 40 84 M50 10 L50 4" fill="none"/>
+  <path d="M8 50 C8 24 30 10 50 10 C70 10 92 24 92 50 C86 44 78 44 72 50 C66 44 56 44 50 50 C44 44 34 44 28 50 C22 44 14 44 8 50 Z" data-color="red"/>
+</g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>fish</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M80 50 L97 32 L97 68 Z" data-color="orange"/>
+  <path d="M8 50 C28 18 66 18 80 50 C66 82 28 82 8 50 Z" data-color="orange"/>
+  <circle cx="26" cy="45" r="4" fill="#000" stroke="none"/>
+  <path d="M48 30 C54 42 54 58 48 70" fill="none"/>
+</g>
+</svg>

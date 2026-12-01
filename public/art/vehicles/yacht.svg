@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>yacht</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M48 50 L48 8 M6 92 C14 88 22 96 30 92 C38 88 46 96 54 92 C62 88 70 96 78 92 C86 88 94 96 98 92" fill="none"/>
+  <path d="M50 10 L50 46 L80 46 Z" data-color="red"/>
+  <path d="M48 8 L36 12 L48 16 Z" data-color="yellow"/>
+  <path d="M8 64 L92 64 C86 78 76 84 64 84 L28 84 C18 84 12 76 8 64 Z" data-color="blue"/>
+  <rect x="30" y="50" width="34" height="14" rx="3"/>
+</g>
+</svg>

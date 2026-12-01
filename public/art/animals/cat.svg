@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>cat</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M24 38 L22 8 L44 26 Z" data-color="orange"/>
+  <path d="M76 38 L78 8 L56 26 Z" data-color="orange"/>
+  <circle cx="50" cy="56" r="32" data-color="orange"/>
+  <circle cx="38" cy="50" r="3.5" fill="#000" stroke="none"/>
+  <circle cx="62" cy="50" r="3.5" fill="#000" stroke="none"/>
+  <path d="M50 62 L45 57 L55 57 Z"/>
+  <path d="M50 62 L50 68 M50 68 C46 73 40 73 37 69 M50 68 C54 73 60 73 63 69 M10 56 L30 60 M10 68 L30 65 M90 56 L70 60 M90 68 L70 65" fill="none"/>
+</g>
+</svg>

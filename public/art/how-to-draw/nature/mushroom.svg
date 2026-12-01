@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a mushroom</title>
+  <g id="step-1">
+    <path d="M30 104 Q30 30 100 30 Q170 30 170 104 Z" data-color="red"/>
+  </g>
+  <g id="step-2">
+    <path d="M78 104 L74 170 Q100 180 126 170 L122 104" data-color="yellow"/>
+  </g>
+  <g id="step-3">
+    <path d="M80 76 A10 10 0 1 1 60 76 A10 10 0 1 1 80 76 Z"/>
+    <path d="M113 54 A9 9 0 1 1 95 54 A9 9 0 1 1 113 54 Z"/>
+    <path d="M146 80 A10 10 0 1 1 126 80 A10 10 0 1 1 146 80 Z"/>
+  </g>
+</svg>

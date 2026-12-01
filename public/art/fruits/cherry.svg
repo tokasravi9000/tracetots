@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>cherry</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M30 56 C34 36 44 20 58 12 M66 60 C64 40 60 24 58 12" fill="none"/>
+  <circle cx="30" cy="72" r="16" data-color="red"/>
+  <circle cx="66" cy="76" r="16" data-color="red"/>
+  <path d="M58 12 C66 6 80 8 86 16 C78 22 64 20 58 12 Z" data-color="green"/>
+</g>
+</svg>

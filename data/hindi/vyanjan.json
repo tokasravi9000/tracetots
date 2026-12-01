@@ -1,0 +1,159 @@
+{
+  "reviewed": false,
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "items": [
+    {
+      "letter": "क",
+      "roman": "ka"
+    },
+    {
+      "letter": "ख",
+      "roman": "kha"
+    },
+    {
+      "letter": "ग",
+      "roman": "ga"
+    },
+    {
+      "letter": "घ",
+      "roman": "gha"
+    },
+    {
+      "letter": "ङ",
+      "roman": "nga"
+    },
+    {
+      "letter": "च",
+      "roman": "cha"
+    },
+    {
+      "letter": "छ",
+      "roman": "chha"
+    },
+    {
+      "letter": "ज",
+      "roman": "ja"
+    },
+    {
+      "letter": "झ",
+      "roman": "jha"
+    },
+    {
+      "letter": "ञ",
+      "roman": "nya"
+    },
+    {
+      "letter": "ट",
+      "roman": "Ta"
+    },
+    {
+      "letter": "ठ",
+      "roman": "Tha"
+    },
+    {
+      "letter": "ड",
+      "roman": "Da"
+    },
+    {
+      "letter": "ढ",
+      "roman": "Dha"
+    },
+    {
+      "letter": "ण",
+      "roman": "Na"
+    },
+    {
+      "letter": "त",
+      "roman": "ta"
+    },
+    {
+      "letter": "थ",
+      "roman": "tha"
+    },
+    {
+      "letter": "द",
+      "roman": "da"
+    },
+    {
+      "letter": "ध",
+      "roman": "dha"
+    },
+    {
+      "letter": "न",
+      "roman": "na"
+    },
+    {
+      "letter": "प",
+      "roman": "pa"
+    },
+    {
+      "letter": "फ",
+      "roman": "pha"
+    },
+    {
+      "letter": "ब",
+      "roman": "ba"
+    },
+    {
+      "letter": "भ",
+      "roman": "bha"
+    },
+    {
+      "letter": "म",
+      "roman": "ma"
+    },
+    {
+      "letter": "य",
+      "roman": "ya"
+    },
+    {
+      "letter": "र",
+      "roman": "ra"
+    },
+    {
+      "letter": "ल",
+      "roman": "la"
+    },
+    {
+      "letter": "व",
+      "roman": "va"
+    },
+    {
+      "letter": "श",
+      "roman": "sha"
+    },
+    {
+      "letter": "ष",
+      "roman": "Sha"
+    },
+    {
+      "letter": "स",
+      "roman": "sa"
+    },
+    {
+      "letter": "ह",
+      "roman": "ha"
+    },
+    {
+      "letter": "क्ष",
+      "roman": "ksha",
+      "flag": "conjunct"
+    },
+    {
+      "letter": "त्र",
+      "roman": "tra",
+      "flag": "conjunct"
+    },
+    {
+      "letter": "ज्ञ",
+      "roman": "gya",
+      "flag": "conjunct"
+    },
+    {
+      "letter": "श्र",
+      "roman": "shra",
+      "flag": "conjunct"
+    }
+  ]
+}

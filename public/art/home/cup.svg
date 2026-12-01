@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>cup</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 30 L72 30 L66 84 C64 88 60 90 56 90 L36 90 C32 90 28 88 26 84 Z" data-color="red"/>
+  <path d="M71 42 C90 40 92 66 68 70 M38 22 C34 16 42 12 38 6 M54 22 C50 16 58 12 54 6" fill="none"/>
+</g>
+</svg>

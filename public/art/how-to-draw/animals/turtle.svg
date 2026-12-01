@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a turtle</title>
+  <g id="step-1">
+    <path d="M36 140 Q100 30 164 140 Z" data-color="green"/>
+  </g>
+  <g id="step-2">
+    <path d="M193 126 A15 15 0 1 1 163 126 A15 15 0 1 1 193 126 Z" data-color="green"/>
+  </g>
+  <g id="step-3">
+    <path d="M66 150 A10 13 0 1 1 46 150 A10 13 0 1 1 66 150 Z" data-color="green"/>
+    <path d="M96 152 A10 12 0 1 1 76 152 A10 12 0 1 1 96 152 Z" data-color="green"/>
+    <path d="M126 152 A10 12 0 1 1 106 152 A10 12 0 1 1 126 152 Z" data-color="green"/>
+    <path d="M156 150 A10 13 0 1 1 136 150 A10 13 0 1 1 156 150 Z" data-color="green"/>
+  </g>
+  <g id="step-4">
+    <path d="M70 110 L130 110"/>
+    <path d="M100 70 L100 140"/>
+    <path d="M70 110 L60 140"/>
+    <path d="M130 110 L140 140"/>
+  </g>
+  <g id="step-5">
+    <path d="M185.5 122 A3.5 3.5 0 1 1 178.5 122 A3.5 3.5 0 1 1 185.5 122 Z" fill="#1D2939" stroke="none"/>
+    <path d="M36 140 L22 146"/>
+  </g>
+</svg>

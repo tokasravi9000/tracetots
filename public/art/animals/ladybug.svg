@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>ladybug</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="50" cy="56" r="32" data-color="red"/>
+  <path d="M30 30 C34 14 66 14 70 30 Z" data-color="black"/>
+  <path d="M50 26 L50 88 M40 18 L32 8 M60 18 L68 8" fill="none"/>
+  <circle cx="36" cy="48" r="5" fill="#000" stroke="none"/>
+  <circle cx="64" cy="48" r="5" fill="#000" stroke="none"/>
+  <circle cx="34" cy="68" r="5" fill="#000" stroke="none"/>
+  <circle cx="66" cy="68" r="5" fill="#000" stroke="none"/>
+</g>
+</svg>

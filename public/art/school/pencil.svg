@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>pencil</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M24 76 L68 32 L80 44 L36 88 Z" data-color="yellow"/>
+  <path d="M24 76 L36 88 L14 96 Z" data-color="brown"/>
+  <path d="M68 32 L76 24 C80 20 84 20 88 24 C92 28 92 32 88 36 L80 44 Z" data-color="pink"/>
+</g>
+</svg>

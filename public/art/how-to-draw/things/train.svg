@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a train</title>
+  <g id="step-1">
+    <path d="M110 60 L170 60 L170 148 L110 148 Z" data-color="blue"/>
+  </g>
+  <g id="step-2">
+    <path d="M30 100 L110 100 L110 148 L30 148 Z" data-color="red"/>
+  </g>
+  <g id="step-3">
+    <path d="M46 74 L64 74 L64 100 L46 100 Z" data-color="black"/>
+  </g>
+  <g id="step-4">
+    <path d="M70 160 A14 14 0 1 1 42 160 A14 14 0 1 1 70 160 Z" data-color="black"/>
+    <path d="M114 160 A14 14 0 1 1 86 160 A14 14 0 1 1 114 160 Z" data-color="black"/>
+    <path d="M158 160 A14 14 0 1 1 130 160 A14 14 0 1 1 158 160 Z" data-color="black"/>
+  </g>
+  <g id="step-5">
+    <path d="M124 74 L156 74 L156 100 L124 100 Z"/>
+  </g>
+  <g id="step-6">
+    <path d="M67 58 A9 9 0 1 1 49 58 A9 9 0 1 1 67 58 Z"/>
+    <path d="M87 42 A11 11 0 1 1 65 42 A11 11 0 1 1 87 42 Z"/>
+    <path d="M111 30 A13 13 0 1 1 85 30 A13 13 0 1 1 111 30 Z"/>
+  </g>
+  <g id="step-7">
+    <path d="M14 176 L190 176"/>
+  </g>
+</svg>

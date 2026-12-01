@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>net</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M38 50 L42 54 L14 92 L10 88 Z" data-color="brown"/>
+  <ellipse cx="60" cy="36" rx="26" ry="22"/>
+  <path d="M36 30 L84 30 M36 42 L84 42 M46 18 L46 54 M60 14 L60 58 M74 18 L74 54" fill="none"/>
+</g>
+</svg>

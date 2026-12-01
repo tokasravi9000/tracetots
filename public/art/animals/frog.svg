@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>frog</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="34" cy="38" r="12" data-color="green"/>
+  <circle cx="66" cy="38" r="12" data-color="green"/>
+  <ellipse cx="50" cy="64" rx="34" ry="24" data-color="green"/>
+  <circle cx="34" cy="38" r="4" fill="#000" stroke="none"/>
+  <circle cx="66" cy="38" r="4" fill="#000" stroke="none"/>
+  <path d="M34 64 C42 72 58 72 66 64" fill="none"/>
+</g>
+</svg>

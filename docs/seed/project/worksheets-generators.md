@@ -1,0 +1,27 @@
+---
+title: Worksheets & generators
+order: 5
+---
+## How a sheet is made
+
+1. Each **section** has a generator in `src/lib/generators/<section>.ts`, listed in `GENERATORS` (`src/lib/generators/index.ts`).
+2. `combos()` lists every unique input (age group, theme, difficulty, variant). `comboHash(section, input)` makes duplicates impossible: it is stored as `Worksheet.generationHash` (unique).
+3. `spec(input).build(paper)` draws a `SheetDoc`; `runGenerator` renders A4 + Letter PDFs and a PNG preview.
+4. **Generation jobs** (`src/lib/generation/runner.ts`) process plans in batches of 20, driven by the cron route `/api/cron/generate`, the admin progress page or `npm run generate:bulk`.
+5. Downloaded PDFs have **no logo, footer or watermark** (free and paid). Only the website preview image is watermarked (`src/lib/sheets/preview.ts`). School members can add their own school name and logo (`applySchoolFooter`).
+6. After changing how sheets are drawn, run `npm run sheets:rebuild` (or `-- --section=<slug>`) to re-render stored PDFs and previews in place. Uploaded sheets are never touched.
+7. `isPremiumSheet` (`src/lib/generators/premium.ts`) marks about 1 in 5 sheets Premium; the basics always stay free.
+
+Each section has its own page below (generated from the code when the docs were seeded).
+
+## Languages
+
+- Content languages live in `src/config/languages.ts` (English and Hindi on; Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada listed but off). Adding one is a config change: no schema change.
+- `Worksheet.language` / `script` / `subtitle`, `Pack.language` / `script` and `Section.language` / `nativeName` are plain strings.
+- A generator sets `language` (default `"en"`); its sheets get the matching script. Non-English titles are shown with `lang="…"` and an English `subtitle` ("स्वर अ – Hindi vowel A tracing").
+- Library filter: `?lang=hi`. Hindi hub: `/hindi`. The site UI stays in English.
+- Fonts on the website: Baloo 2 (with its Devanagari subset) for headings, Noto Sans Devanagari as the body-text fallback; both self-hosted by `next/font`.
+
+## Sheet makers
+
+`/make/name-tracing` and `/make/counting` build a PDF on the fly. **The typed child's name is never stored or logged.** Free users get `LIMITS.freeMakerPerMonth` (3) per month (`consumeMakerQuota`).

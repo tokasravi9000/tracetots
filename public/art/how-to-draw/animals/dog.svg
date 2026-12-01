@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a dog</title>
+  <g id="step-1">
+    <path d="M114 72 A34 34 0 1 1 46 72 A34 34 0 1 1 114 72 Z" data-color="brown"/>
+  </g>
+  <g id="step-2">
+    <path d="M55 82 A11 26 0 1 1 33 82 A11 26 0 1 1 55 82 Z" data-color="brown"/>
+    <path d="M127 82 A11 26 0 1 1 105 82 A11 26 0 1 1 127 82 Z" data-color="brown"/>
+  </g>
+  <g id="step-3">
+    <path d="M96 90 A16 11 0 1 1 64 90 A16 11 0 1 1 96 90 Z"/>
+    <path d="M84.5 85 A4.5 4.5 0 1 1 75.5 85 A4.5 4.5 0 1 1 84.5 85 Z" fill="#1D2939" stroke="none"/>
+    <path d="M72.5 64 A4.5 4.5 0 1 1 63.5 64 A4.5 4.5 0 1 1 72.5 64 Z" fill="#1D2939" stroke="none"/>
+    <path d="M96.5 64 A4.5 4.5 0 1 1 87.5 64 A4.5 4.5 0 1 1 96.5 64 Z" fill="#1D2939" stroke="none"/>
+  </g>
+  <g id="step-4">
+    <path d="M174 140 A50 28 0 1 1 74 140 A50 28 0 1 1 174 140 Z" data-color="brown"/>
+  </g>
+  <g id="step-5">
+    <path d="M92 160 L92 188"/>
+    <path d="M110 166 L110 190"/>
+    <path d="M140 166 L140 190"/>
+    <path d="M158 160 L158 188"/>
+    <path d="M172 132 Q192 118 186 98"/>
+  </g>
+</svg>

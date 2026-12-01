@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>car</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 66 L6 50 L22 47 L34 30 L68 30 L80 47 L94 51 L94 66 Z" data-color="red"/>
+  <path d="M38 35 L50 35 L50 47 L28 47 Z" data-color="blue"/>
+  <path d="M56 35 L66 35 L74 47 L56 47 Z" data-color="blue"/>
+  <circle cx="27" cy="70" r="11" data-color="grey"/>
+  <circle cx="73" cy="70" r="11" data-color="grey"/>
+</g>
+</svg>

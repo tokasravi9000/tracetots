@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a cat</title>
+  <g id="step-1">
+    <path d="M140 78 A40 40 0 1 1 60 78 A40 40 0 1 1 140 78 Z" data-color="orange"/>
+  </g>
+  <g id="step-2">
+    <path d="M68 54 L70 18 L94 40" data-color="orange"/>
+    <path d="M106 40 L130 18 L132 54" data-color="orange"/>
+  </g>
+  <g id="step-3">
+    <path d="M136 154 A36 36 0 1 1 64 154 A36 36 0 1 1 136 154 Z" data-color="orange"/>
+    <path d="M134 168 Q178 160 166 112" data-color="orange"/>
+  </g>
+  <g id="step-4">
+    <path d="M89.5 72 A4.5 4.5 0 1 1 80.5 72 A4.5 4.5 0 1 1 89.5 72 Z" fill="#1D2939" stroke="none"/>
+    <path d="M119.5 72 A4.5 4.5 0 1 1 110.5 72 A4.5 4.5 0 1 1 119.5 72 Z" fill="#1D2939" stroke="none"/>
+    <path d="M95 86 L105 86 L100 93 Z"/>
+    <path d="M60 90 L84 94"/>
+    <path d="M140 90 L116 94"/>
+  </g>
+</svg>

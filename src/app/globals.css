@@ -1,26 +1,155 @@
 @import "tailwindcss";
 
+/* ───────── TraceTots design tokens ───────── */
+@theme {
+  --color-paper: #f6f8fb; /* page background: cool copy paper */
+  --color-sheet: #ffffff; /* surfaces, thumbnails */
+  --color-ink: #1d2939; /* text */
+  --color-pencil: #5b6675; /* secondary text */
+  --color-crayon: #1f4fd1; /* primary actions, links, focus */
+  --color-crayon-dark: #1a3fa8;
+  --color-ruling: #9dbbea; /* handwriting lines (decorative only) */
+  --color-margin: #d93b30; /* margin line accent (never buttons) */
+  --color-highlight: #ffd84d; /* highlighter swipe, active chip */
+  --color-edge: #dce3ec; /* paper edges, borders */
+  --color-tint-tracing: #e8effd;
+  --color-tint-colouring: #fff0e0;
+  --color-tint-counting: #e3f5ea;
+  --color-tint-puzzles: #fff4cc;
+  --color-success: #1f6b3f;
+  --color-danger: #b42318;
+
+  --font-display: var(--font-baloo), ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-atkinson), var(--font-deva), system-ui, sans-serif;
+
+  --radius-paper: 6px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+/* Visible, consistent keyboard focus everywhere. */
+:focus-visible {
+  outline: 3px solid var(--color-crayon);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ───────── Signature: handwriting ruling ─────────
+   Solid top line, dashed midline, solid baseline, with a red margin line.
+   Positions are tuned to Baloo 2's cap height and x-height. */
+.ruled {
+  --rule: var(--color-ruling);
+  /* Line positions from the top of the box: cap height, x-height, baseline. */
+  --r-top: 0.27em;
+  --r-mid: 0.6em;
+  --r-base: 0.95em;
+  display: inline-block;
+  padding: 0.1em 0.3em 0.02em 0.55em;
+  line-height: 1.12;
+  background:
+    linear-gradient(var(--color-margin), var(--color-margin)) 0.22em 0 / 1.5px 100% no-repeat,
+    linear-gradient(var(--rule), var(--rule)) 0 var(--r-top) / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--rule) 0 0.28em, transparent 0.28em 0.5em) 0 var(--r-mid) / 100% 1px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) 0 var(--r-base) / 100% 1.5px no-repeat;
+}
+/* Headings that may wrap: the ruling (and margin line) repeats on every line. */
+.ruled-inline {
+  /* Inline boxes start higher (font ascent), so the lines move down. */
+  --r-top: 0.83em;
+  --r-mid: 1.04em;
+  --r-base: 1.46em;
+  display: inline;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Highlighter swipe behind a word. */
+.highlight {
+  background: linear-gradient(transparent 55%, var(--color-highlight) 55%, var(--color-highlight) 92%, transparent 92%);
+  padding: 0 0.1em;
+}
+
+/* Paper sheet surface: flat, with a paper edge instead of a grey shadow. */
+.paper {
+  background: var(--color-sheet);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-paper);
+  box-shadow: 3px 3px 0 0 var(--color-edge);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ───────── Admin docs prose ───────── */
+.docs-prose { line-height: 1.6; }
+.docs-prose h1, .docs-prose h2, .docs-prose h3 { margin: 1.4em 0 0.5em; scroll-margin-top: 1rem; }
+.docs-prose h2 { font-size: 1.45rem; }
+.docs-prose h3 { font-size: 1.2rem; }
+.docs-prose p, .docs-prose ul, .docs-prose ol, .docs-prose table, .docs-prose pre { margin: 0.6em 0; }
+.docs-prose ul { list-style: disc; padding-left: 1.4em; }
+.docs-prose ol { list-style: decimal; padding-left: 1.4em; }
+.docs-prose a { color: var(--color-crayon); text-decoration: underline; }
+.docs-prose code { font-size: 0.9em; background: var(--color-paper); padding: 0.1em 0.35em; border-radius: 4px; }
+.docs-prose pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+.docs-prose pre code { background: none; padding: 0; color: inherit; }
+.docs-prose table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+.docs-prose th, .docs-prose td { border: 1px solid var(--color-edge); padding: 0.35em 0.6em; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.docs-prose th { background: var(--color-paper); }
+.docs-prose img { max-width: 100%; border: 1px solid var(--color-edge); border-radius: 6px; }
+.docs-prose blockquote { border-left: 4px solid var(--color-ruling); padding-left: 1em; color: var(--color-pencil); }
+.hljs-keyword, .hljs-built_in { color: #93c5fd; }
+.hljs-string { color: #86efac; }
+.hljs-comment { color: #94a3b8; font-style: italic; }
+.hljs-number, .hljs-literal { color: #fca5a5; }
+.hljs-title, .hljs-attr { color: #fde68a; }
+
+/* How to Draw step player: new lines draw in. Reduced motion: they just appear. */
+@keyframes draw-in {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes dot-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.draw-in {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-in 1.1s ease-in-out forwards;
+}
+.dot-in { animation: dot-in 0.4s 0.8s both; }
+@media (prefers-reduced-motion: reduce) {
+  .draw-in { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+  .dot-in { animation: none; }
 }

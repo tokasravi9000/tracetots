@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>rainbow</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 80 A44 44 0 0 1 94 80 L84 80 A34 34 0 0 0 16 80 Z" data-color="red"/>
+  <path d="M16 80 A34 34 0 0 1 84 80 L74 80 A24 24 0 0 0 26 80 Z" data-color="yellow"/>
+  <path d="M26 80 A24 24 0 0 1 74 80 L64 80 A14 14 0 0 0 36 80 Z" data-color="blue"/>
+</g>
+</svg>

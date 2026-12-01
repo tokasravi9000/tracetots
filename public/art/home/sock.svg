@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>sock</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M30 10 L60 10 L60 56 C60 60 64 62 70 64 C88 68 92 88 76 92 L46 92 C30 92 24 80 30 66 Z" data-color="red"/>
+  <rect x="30" y="10" width="30" height="12" data-color="blue"/>
+</g>
+</svg>

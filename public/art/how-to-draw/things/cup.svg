@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a cup</title>
+  <g id="step-1">
+    <path d="M44 76 L156 76 L140 170 L60 170 Z" data-color="blue"/>
+  </g>
+  <g id="step-2">
+    <path d="M152 96 Q186 96 182 124 Q178 148 144 146"/>
+  </g>
+  <g id="step-3">
+    <path d="M76 60 Q68 46 78 34 Q88 22 80 10 M104 60 Q96 46 106 34 Q116 22 108 10 M132 60 Q124 46 134 34 Q144 22 136 10"/>
+  </g>
+</svg>

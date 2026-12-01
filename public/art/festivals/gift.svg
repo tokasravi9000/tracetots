@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>gift</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="14" y="40" width="72" height="50" rx="3" data-color="red"/>
+  <rect x="10" y="30" width="80" height="14" rx="3" data-color="red"/>
+  <rect x="44" y="30" width="12" height="60" data-color="yellow"/>
+  <path d="M50 30 C40 14 24 18 30 28 C34 32 44 32 50 30 Z" data-color="yellow"/>
+  <path d="M50 30 C60 14 76 18 70 28 C66 32 56 32 50 30 Z" data-color="yellow"/>
+</g>
+</svg>

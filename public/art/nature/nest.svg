@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>nest</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="36" cy="46" rx="10" ry="13"/>
+  <ellipse cx="52" cy="42" rx="10" ry="13"/>
+  <ellipse cx="66" cy="46" rx="10" ry="13"/>
+  <path d="M10 52 C14 80 86 80 90 52 Z" data-color="brown"/>
+  <path d="M16 60 L84 62 M22 70 L78 68" fill="none"/>
+</g>
+</svg>

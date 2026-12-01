@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>book</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 24 C40 16 22 16 10 20 L10 80 C22 76 40 76 50 84 Z"/>
+  <path d="M50 24 C60 16 78 16 90 20 L90 80 C78 76 60 76 50 84 Z"/>
+  <path d="M18 34 L40 36 M18 46 L40 48 M18 58 L40 60 M60 36 L82 34 M60 48 L82 46 M60 60 L82 58" fill="none"/>
+</g>
+</svg>

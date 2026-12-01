@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>banana</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 30 C20 70 60 88 88 70 C90 64 86 60 82 62 C58 72 32 58 24 28 C22 22 14 22 14 30 Z" data-color="yellow"/>
+  <path d="M14 30 L10 22" fill="none"/>
+</g>
+</svg>

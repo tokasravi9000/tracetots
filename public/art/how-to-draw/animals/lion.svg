@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a lion</title>
+  <g id="step-1">
+    <path d="M114 80 A34 34 0 1 1 46 80 A34 34 0 1 1 114 80 Z" data-color="yellow"/>
+  </g>
+  <g id="step-2">
+    <path d="M63 52 A9 9 0 1 1 45 52 A9 9 0 1 1 63 52 Z"/>
+    <path d="M115 52 A9 9 0 1 1 97 52 A9 9 0 1 1 115 52 Z"/>
+  </g>
+  <g id="step-3">
+    <path d="M91 36 A11 11 0 1 1 69 36 A11 11 0 1 1 91 36 Z M113 41.9 A11 11 0 1 1 91 41.9 A11 11 0 1 1 113 41.9 Z M129.1 58 A11 11 0 1 1 107.1 58 A11 11 0 1 1 129.1 58 Z M135 80 A11 11 0 1 1 113 80 A11 11 0 1 1 135 80 Z M129.1 102 A11 11 0 1 1 107.1 102 A11 11 0 1 1 129.1 102 Z M113 118.1 A11 11 0 1 1 91 118.1 A11 11 0 1 1 113 118.1 Z M91 124 A11 11 0 1 1 69 124 A11 11 0 1 1 91 124 Z M69 118.1 A11 11 0 1 1 47 118.1 A11 11 0 1 1 69 118.1 Z M52.9 102 A11 11 0 1 1 30.9 102 A11 11 0 1 1 52.9 102 Z M47 80 A11 11 0 1 1 25 80 A11 11 0 1 1 47 80 Z M52.9 58 A11 11 0 1 1 30.9 58 A11 11 0 1 1 52.9 58 Z M69 41.9 A11 11 0 1 1 47 41.9 A11 11 0 1 1 69 41.9 Z" data-color="orange"/>
+  </g>
+  <g id="step-4">
+    <path d="M72.5 74 A4.5 4.5 0 1 1 63.5 74 A4.5 4.5 0 1 1 72.5 74 Z" fill="#1D2939" stroke="none"/>
+    <path d="M96.5 74 A4.5 4.5 0 1 1 87.5 74 A4.5 4.5 0 1 1 96.5 74 Z" fill="#1D2939" stroke="none"/>
+  </g>
+  <g id="step-5">
+    <path d="M74 86 L86 86 L80 94 Z"/>
+    <path d="M70 100 Q80 108 90 100"/>
+  </g>
+  <g id="step-6">
+    <path d="M190 140 A42 28 0 1 1 106 140 A42 28 0 1 1 190 140 Z" data-color="yellow"/>
+    <path d="M122 160 L122 188" data-color="yellow"/>
+    <path d="M172 160 L172 188" data-color="yellow"/>
+  </g>
+  <g id="step-7">
+    <path d="M190 136 Q198 104 186 92"/>
+    <path d="M191 88 A7 7 0 1 1 177 88 A7 7 0 1 1 191 88 Z"/>
+  </g>
+</svg>

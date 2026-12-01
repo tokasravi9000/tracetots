@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>carrot</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M34 30 L66 30 C66 50 56 76 50 94 C44 76 34 50 34 30 Z" data-color="orange"/>
+  <path d="M50 30 C44 18 36 10 30 6 M50 30 C50 18 52 10 54 4 M50 30 C56 18 64 10 72 8 M38 44 L46 44 M54 56 L62 56 M42 66 L50 66" fill="none"/>
+</g>
+</svg>

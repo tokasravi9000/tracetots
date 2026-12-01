@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>acorn</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M28 44 L72 44 C72 66 62 82 50 92 C38 82 28 66 28 44 Z" data-color="orange"/>
+  <path d="M22 44 C22 30 34 22 50 22 C66 22 78 30 78 44 Z" data-color="brown"/>
+  <path d="M50 22 C50 16 52 12 56 8" fill="none"/>
+</g>
+</svg>

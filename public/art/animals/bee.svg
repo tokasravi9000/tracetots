@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>bee</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="40" cy="30" rx="10" ry="14"/>
+  <ellipse cx="60" cy="30" rx="10" ry="14"/>
+  <ellipse cx="50" cy="56" rx="26" ry="18" data-color="yellow"/>
+  <path d="M42 39 L42 73 M56 39 L56 73 M24 56 L14 56 M82 46 L88 36" fill="none"/>
+  <circle cx="80" cy="54" r="10" data-color="yellow"/>
+  <circle cx="83" cy="51" r="2" fill="#000" stroke="none"/>
+</g>
+</svg>

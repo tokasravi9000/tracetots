@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>volcano</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M40 24 C30 24 30 12 40 12 C42 4 56 4 58 10 C68 8 72 20 62 24 Z" data-color="grey"/>
+  <path d="M8 90 L38 30 L62 30 L92 90 Z" data-color="brown"/>
+  <path d="M38 30 C42 40 46 34 50 42 C54 34 58 40 62 30 Z" data-color="red"/>
+</g>
+</svg>

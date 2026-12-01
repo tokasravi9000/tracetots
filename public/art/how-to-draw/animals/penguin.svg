@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a penguin</title>
+  <g id="step-1">
+    <path d="M146 108 A46 72 0 1 1 54 108 A46 72 0 1 1 146 108 Z" data-color="black"/>
+  </g>
+  <g id="step-2">
+    <path d="M130 124 A30 52 0 1 1 70 124 A30 52 0 1 1 130 124 Z" data-color="white"/>
+  </g>
+  <g id="step-3">
+    <path d="M92.5 62 A4.5 4.5 0 1 1 83.5 62 A4.5 4.5 0 1 1 92.5 62 Z" fill="#1D2939" stroke="none"/>
+    <path d="M116.5 62 A4.5 4.5 0 1 1 107.5 62 A4.5 4.5 0 1 1 116.5 62 Z" fill="#1D2939" stroke="none"/>
+    <path d="M92 72 L108 72 L100 84 Z" data-color="orange"/>
+  </g>
+  <g id="step-4">
+    <path d="M56 92 Q30 130 50 150"/>
+    <path d="M144 92 Q170 130 150 150"/>
+  </g>
+  <g id="step-5">
+    <path d="M97 184 A13 6 0 1 1 71 184 A13 6 0 1 1 97 184 Z" data-color="orange"/>
+    <path d="M129 184 A13 6 0 1 1 103 184 A13 6 0 1 1 129 184 Z" data-color="orange"/>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>boat</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 60 L90 60 L76 82 L24 82 Z" data-color="red"/>
+  <path d="M50 60 L50 12 M6 90 C14 86 22 94 30 90 C38 86 46 94 54 90 C62 86 70 94 78 90 C86 86 94 94 98 90" fill="none"/>
+  <path d="M52 14 L52 56 L84 56 Z" data-color="yellow"/>
+  <path d="M48 22 L48 56 L22 56 Z" data-color="blue"/>
+</g>
+</svg>

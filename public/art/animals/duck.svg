@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>duck</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 62 C14 84 82 88 90 62 C82 58 72 60 66 56 C72 44 66 26 50 26 C34 26 30 44 38 54 C28 54 18 56 14 62 Z" data-color="yellow"/>
+  <path d="M36 38 L20 43 L36 48 Z" data-color="orange"/>
+  <circle cx="47" cy="37" r="3.5" fill="#000" stroke="none"/>
+  <path d="M48 66 C56 76 70 74 76 64" fill="none"/>
+</g>
+</svg>

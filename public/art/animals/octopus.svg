@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>octopus</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M24 50 C24 24 36 12 50 12 C64 12 76 24 76 50 C76 58 86 60 90 72 C82 74 76 66 72 62 C72 76 76 86 70 92 C64 84 64 70 62 64 C58 76 56 88 50 92 C44 88 42 76 38 64 C36 70 36 84 30 92 C24 86 28 76 28 62 C24 66 18 74 10 72 C14 60 24 58 24 50 Z" data-color="purple"/>
+  <circle cx="42" cy="36" r="3.5" fill="#000" stroke="none"/>
+  <circle cx="58" cy="36" r="3.5" fill="#000" stroke="none"/>
+  <path d="M43 46 C47 50 53 50 57 46" fill="none"/>
+</g>
+</svg>

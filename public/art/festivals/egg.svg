@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>egg</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="50" cy="54" rx="30" ry="40" data-color="yellow"/>
+  <path d="M21 50 L30 42 L40 50 L50 42 L60 50 L70 42 L79 50 M22 62 L78 62" fill="none"/>
+</g>
+</svg>

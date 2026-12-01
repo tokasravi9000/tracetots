@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>flower</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="50" cy="15" r="10.5" data-color="pink"/>
+  <circle cx="69.9" cy="26.5" r="10.5" data-color="pink"/>
+  <circle cx="69.9" cy="49.5" r="10.5" data-color="pink"/>
+  <circle cx="50" cy="61" r="10.5" data-color="pink"/>
+  <circle cx="30.1" cy="49.5" r="10.5" data-color="pink"/>
+  <circle cx="30.1" cy="26.5" r="10.5" data-color="pink"/>
+  <circle cx="50" cy="38" r="11" data-color="yellow"/>
+  <path d="M50 72 L50 98" fill="none"/>
+  <path d="M50 84 C42 70 28 70 24 74 C30 84 42 88 50 84 Z" data-color="green"/>
+</g>
+</svg>

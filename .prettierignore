@@ -1,0 +1,8 @@
+.next
+node_modules
+src/generated
+prisma/migrations
+storage
+.agents
+.claude
+.windsurf

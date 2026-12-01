@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>snail</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 80 C14 70 60 74 76 74 C80 60 84 44 90 46 C96 50 92 76 86 82 C70 88 30 90 10 80 Z" data-color="green"/>
+  <circle cx="44" cy="50" r="26" data-color="orange"/>
+  <path d="M44 50 C44 44 52 44 52 50 C52 58 38 60 36 50 C34 38 52 32 60 44 M84 48 L82 36 M90 50 L94 38" fill="none"/>
+  <circle cx="82" cy="34" r="2.5" fill="#000" stroke="none"/>
+  <circle cx="94" cy="36" r="2.5" fill="#000" stroke="none"/>
+</g>
+</svg>

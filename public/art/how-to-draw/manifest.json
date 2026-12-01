@@ -1,0 +1,1248 @@
+{
+  "_readme": "One entry per step drawing. Every drawing must be reviewed in Admin → Drawings before its sheets publish. Licence and source are required.",
+  "items": [
+    {
+      "name": "bird",
+      "file": "animals/bird.svg",
+      "title": {
+        "en-GB": "Bird",
+        "en-US": "Bird",
+        "hi": "चिड़िया"
+      },
+      "theme": "animals",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "oval",
+        "circle",
+        "triangle",
+        "curve"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a big oval for the body.",
+        "Add a circle for the head.",
+        "Draw a triangle beak and a dot eye.",
+        "Add a leaf-shaped wing and a triangle tail."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "teddy-bear",
+      "file": "animals/teddy-bear.svg",
+      "title": {
+        "en-GB": "Teddy Bear",
+        "en-US": "Teddy Bear",
+        "hi": "टेडी बियर"
+      },
+      "theme": "animals",
+      "difficulty": "MEDIUM",
+      "ageGroups": [
+        "4-5",
+        "5-6"
+      ],
+      "shapes": [
+        "circle",
+        "oval"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a big circle for the head.",
+        "Add two small circles for ears.",
+        "Draw a big oval for the body.",
+        "Add two ovals for arms.",
+        "Add two circles for feet.",
+        "Draw the face: an oval nose, dot eyes and a smile."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "cat",
+      "file": "animals/cat.svg",
+      "title": {
+        "en-GB": "Cat",
+        "en-US": "Cat",
+        "hi": "बिल्ली"
+      },
+      "theme": "animals",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "circle",
+        "triangle",
+        "oval",
+        "line"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a big circle for the head.",
+        "Add two triangle ears.",
+        "Draw an oval body and a curly tail.",
+        "Add dot eyes, a little nose and whiskers."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "dog",
+      "file": "animals/dog.svg",
+      "title": {
+        "en-GB": "Dog",
+        "en-US": "Dog",
+        "hi": "कुत्ता"
+      },
+      "theme": "animals",
+      "difficulty": "MEDIUM",
+      "ageGroups": [
+        "4-5",
+        "5-6"
+      ],
+      "shapes": [
+        "circle",
+        "oval",
+        "line"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a circle for the head.",
+        "Add two long floppy ears.",
+        "Draw an oval snout, a nose and dot eyes.",
+        "Draw a long oval for the body.",
+        "Add four legs and a wagging tail."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "fish",
+      "file": "animals/fish.svg",
+      "title": {
+        "en-GB": "Fish",
+        "en-US": "Fish",
+        "hi": "मछली"
+      },
+      "theme": "animals",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "oval",
+        "triangle",
+        "curve"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a big oval for the body.",
+        "Add a triangle tail.",
+        "Draw a dot eye, a smile and a fin on top."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "owl",
+      "file": "animals/owl.svg",
+      "title": {
+        "en-GB": "Owl",
+        "en-US": "Owl",
+        "hi": "उल्लू"
+      },
+      "theme": "animals",
+      "difficulty": "MEDIUM",
+      "ageGroups": [
+        "4-5",
+        "5-6"
+      ],
+      "shapes": [
+        "oval",
+        "circle",
+        "triangle",
+        "curve"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a tall oval for the body.",
+        "Add two pointy ear tufts.",
+        "Draw two big circle eyes with dots.",
+        "Add a little triangle beak.",
+        "Draw curved wings and little feet."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "rabbit",
+      "file": "animals/rabbit.svg",
+      "title": {
+        "en-GB": "Rabbit",
+        "en-US": "Rabbit",
+        "hi": "खरगोश"
+      },
+      "theme": "animals",
+      "difficulty": "MEDIUM",
+      "ageGroups": [
+        "4-5",
+        "5-6"
+      ],
+      "shapes": [
+        "circle",
+        "oval"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a circle for the head.",
+        "Add two long oval ears.",
+        "Draw an oval for the body.",
+        "Draw dot eyes, a nose and whiskers.",
+        "Add round feet and a fluffy tail."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "duck",
+      "file": "animals/duck.svg",
+      "title": {
+        "en-GB": "Duck",
+        "en-US": "Duck",
+        "hi": "बत्तख"
+      },
+      "theme": "animals",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "oval",
+        "circle",
+        "curve"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a wide oval for the body.",
+        "Add a circle for the head.",
+        "Draw a flat oval beak and a dot eye.",
+        "Add a wing shaped like a leaf."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "turtle",
+      "file": "animals/turtle.svg",
+      "title": {
+        "en-GB": "Turtle",
+        "en-US": "Turtle",
+        "hi": "कछुआ"
+      },
+      "theme": "animals",
+      "difficulty": "MEDIUM",
+      "ageGroups": [
+        "4-5",
+        "5-6"
+      ],
+      "shapes": [
+        "half circle",
+        "circle",
+        "oval",
+        "line"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a big dome for the shell.",
+        "Add a circle for the head.",
+        "Draw four little oval legs.",
+        "Draw a pattern on the shell.",
+        "Add a dot eye and a tiny tail."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "butterfly",
+      "file": "animals/butterfly.svg",
+      "title": {
+        "en-GB": "Butterfly",
+        "en-US": "Butterfly",
+        "hi": "तितली"
+      },
+      "theme": "animals",
+      "difficulty": "MEDIUM",
+      "ageGroups": [
+        "4-5",
+        "5-6"
+      ],
+      "shapes": [
+        "oval",
+        "curve",
+        "circle"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a thin oval for the body.",
+        "Draw a big wing on the left.",
+        "Draw the same wing on the right.",
+        "Add two small wings at the bottom.",
+        "Draw two antennae with dots.",
+        "Decorate the wings with circles."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "elephant",
+      "file": "animals/elephant.svg",
+      "title": {
+        "en-GB": "Elephant",
+        "en-US": "Elephant",
+        "hi": "हाथी"
+      },
+      "theme": "animals",
+      "difficulty": "HARD",
+      "ageGroups": [
+        "5-6"
+      ],
+      "shapes": [
+        "circle",
+        "oval",
+        "curve",
+        "line"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a circle for the head.",
+        "Add a big round ear.",
+        "Draw a long curly trunk.",
+        "Draw a big oval body.",
+        "Add two front legs.",
+        "Add two back legs.",
+        "Draw a dot eye and a little tail."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "lion",
+      "file": "animals/lion.svg",
+      "title": {
+        "en-GB": "Lion",
+        "en-US": "Lion",
+        "hi": "शेर"
+      },
+      "theme": "animals",
+      "difficulty": "HARD",
+      "ageGroups": [
+        "5-6"
+      ],
+      "shapes": [
+        "circle",
+        "oval",
+        "curve",
+        "line"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a circle for the face.",
+        "Add two small ears.",
+        "Draw a wavy mane all around.",
+        "Draw two dot eyes.",
+        "Add a triangle nose and a smile.",
+        "Draw an oval body with legs.",
+        "Add a long tail with a tuft."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "penguin",
+      "file": "animals/penguin.svg",
+      "title": {
+        "en-GB": "Penguin",
+        "en-US": "Penguin",
+        "hi": "पेंगुइन"
+      },
+      "theme": "animals",
+      "difficulty": "MEDIUM",
+      "ageGroups": [
+        "4-5",
+        "5-6"
+      ],
+      "shapes": [
+        "oval",
+        "triangle",
+        "curve"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a tall oval for the body.",
+        "Draw a smaller oval for the tummy.",
+        "Add dot eyes and a triangle beak.",
+        "Draw a flipper on each side.",
+        "Add two oval feet."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "snail",
+      "file": "animals/snail.svg",
+      "title": {
+        "en-GB": "Snail",
+        "en-US": "Snail",
+        "hi": "घोंघा"
+      },
+      "theme": "animals",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "circle",
+        "spiral",
+        "line"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a big circle for the shell.",
+        "Draw a spiral inside the shell.",
+        "Draw the long body and two feelers."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "ladybird",
+      "file": "animals/ladybird.svg",
+      "title": {
+        "en-GB": "Ladybird",
+        "en-US": "Ladybug",
+        "hi": "लेडीबग"
+      },
+      "theme": "animals",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "circle",
+        "half circle",
+        "line"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a big circle for the body.",
+        "Add a half circle for the head.",
+        "Draw a line down the middle.",
+        "Add spots on the back."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "mouse",
+      "file": "animals/mouse.svg",
+      "title": {
+        "en-GB": "Mouse",
+        "en-US": "Mouse",
+        "hi": "चूहा"
+      },
+      "theme": "animals",
+      "difficulty": "MEDIUM",
+      "ageGroups": [
+        "4-5",
+        "5-6"
+      ],
+      "shapes": [
+        "teardrop",
+        "circle",
+        "line",
+        "curve"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a teardrop shape for the body.",
+        "Add a round ear.",
+        "Draw a dot eye and a dot nose.",
+        "Add three whiskers.",
+        "Draw a long curly tail."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "sun",
+      "file": "nature/sun.svg",
+      "title": {
+        "en-GB": "Sun",
+        "en-US": "Sun",
+        "hi": "सूरज"
+      },
+      "theme": "nature",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "circle",
+        "line"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a big circle.",
+        "Add straight lines all around for rays.",
+        "Draw a happy face."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "flower",
+      "file": "nature/flower.svg",
+      "title": {
+        "en-GB": "Flower",
+        "en-US": "Flower",
+        "hi": "फूल"
+      },
+      "theme": "nature",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "circle",
+        "line",
+        "oval"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a small circle in the middle.",
+        "Draw round petals all around it.",
+        "Draw a long stem.",
+        "Add two leaves."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "tree",
+      "file": "nature/tree.svg",
+      "title": {
+        "en-GB": "Tree",
+        "en-US": "Tree",
+        "hi": "पेड़"
+      },
+      "theme": "nature",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "rectangle",
+        "cloud",
+        "circle"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a tall rectangle for the trunk.",
+        "Draw a big bumpy cloud on top.",
+        "Add some round apples."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "cloud-with-rain",
+      "file": "nature/cloud-with-rain.svg",
+      "title": {
+        "en-GB": "Cloud with Rain",
+        "en-US": "Cloud with Rain",
+        "hi": "बारिश वाला बादल"
+      },
+      "theme": "nature",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "cloud",
+        "line"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a fluffy cloud with bumps.",
+        "Draw raindrops falling down.",
+        "Give the cloud a smiley face."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "apple",
+      "file": "nature/apple.svg",
+      "title": {
+        "en-GB": "Apple",
+        "en-US": "Apple",
+        "hi": "सेब"
+      },
+      "theme": "nature",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "heart-like curve",
+        "line",
+        "oval"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a big round shape with a dip at the top.",
+        "Add a little stem.",
+        "Draw a leaf."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "mushroom",
+      "file": "nature/mushroom.svg",
+      "title": {
+        "en-GB": "Mushroom",
+        "en-US": "Mushroom",
+        "hi": "मशरूम"
+      },
+      "theme": "nature",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "half circle",
+        "rectangle",
+        "circle"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a big dome for the cap.",
+        "Draw a short fat stem.",
+        "Add round spots on the cap."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "leaf",
+      "file": "nature/leaf.svg",
+      "title": {
+        "en-GB": "Leaf",
+        "en-US": "Leaf",
+        "hi": "पत्ता"
+      },
+      "theme": "nature",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "oval",
+        "line"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a leaf shape, pointy at both ends.",
+        "Draw a line down the middle and a stem.",
+        "Add little lines for veins."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "house",
+      "file": "things/house.svg",
+      "title": {
+        "en-GB": "House",
+        "en-US": "House",
+        "hi": "घर"
+      },
+      "theme": "things",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "square",
+        "triangle",
+        "rectangle"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a big square.",
+        "Draw a triangle roof on top.",
+        "Add a door in the middle.",
+        "Draw two square windows."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "car",
+      "file": "things/car.svg",
+      "title": {
+        "en-GB": "Car",
+        "en-US": "Car",
+        "hi": "कार"
+      },
+      "theme": "things",
+      "difficulty": "MEDIUM",
+      "ageGroups": [
+        "4-5",
+        "5-6"
+      ],
+      "shapes": [
+        "rectangle",
+        "circle"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a long rectangle with round corners.",
+        "Draw a smaller shape on top for the roof.",
+        "Add two big circle wheels.",
+        "Draw two windows.",
+        "Add lights at the front and back."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "boat",
+      "file": "things/boat.svg",
+      "title": {
+        "en-GB": "Boat",
+        "en-US": "Boat",
+        "hi": "नाव"
+      },
+      "theme": "things",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "trapezoid",
+        "triangle",
+        "line"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw the boat: a shape wide at the top.",
+        "Draw a line for the mast and a triangle sail.",
+        "Add wavy water."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "rocket",
+      "file": "things/rocket.svg",
+      "title": {
+        "en-GB": "Rocket",
+        "en-US": "Rocket",
+        "hi": "रॉकेट"
+      },
+      "theme": "things",
+      "difficulty": "MEDIUM",
+      "ageGroups": [
+        "4-5",
+        "5-6"
+      ],
+      "shapes": [
+        "rectangle",
+        "triangle",
+        "circle"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a tall rectangle for the body.",
+        "Add a pointy triangle nose.",
+        "Draw a fin on each side.",
+        "Draw a round window.",
+        "Add fire at the bottom."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "train",
+      "file": "things/train.svg",
+      "title": {
+        "en-GB": "Train",
+        "en-US": "Train",
+        "hi": "रेलगाड़ी"
+      },
+      "theme": "things",
+      "difficulty": "HARD",
+      "ageGroups": [
+        "5-6"
+      ],
+      "shapes": [
+        "rectangle",
+        "circle",
+        "cloud",
+        "line"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a tall rectangle for the cab.",
+        "Draw a long rectangle for the engine.",
+        "Add a chimney on top.",
+        "Draw three round wheels.",
+        "Draw a window in the cab.",
+        "Add puffs of smoke.",
+        "Draw the track under the wheels."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "balloon",
+      "file": "things/balloon.svg",
+      "title": {
+        "en-GB": "Balloon",
+        "en-US": "Balloon",
+        "hi": "गुब्बारा"
+      },
+      "theme": "things",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "oval",
+        "triangle",
+        "curve"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a big oval balloon.",
+        "Add a tiny triangle knot.",
+        "Draw a wiggly string."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "umbrella",
+      "file": "things/umbrella.svg",
+      "title": {
+        "en-GB": "Umbrella",
+        "en-US": "Umbrella",
+        "hi": "छाता"
+      },
+      "theme": "things",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "half circle",
+        "curve",
+        "line"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a big half circle.",
+        "Draw bumpy curves along the bottom.",
+        "Draw a long handle with a hook.",
+        "Add lines on the umbrella."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "cup",
+      "file": "things/cup.svg",
+      "title": {
+        "en-GB": "Cup",
+        "en-US": "Cup",
+        "hi": "कप"
+      },
+      "theme": "things",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "trapezoid",
+        "curve"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a cup shape: wide at the top, narrow at the bottom.",
+        "Add a round handle.",
+        "Draw wiggly steam lines."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "snowman",
+      "file": "seasonal/snowman.svg",
+      "title": {
+        "en-GB": "Snowman",
+        "en-US": "Snowman",
+        "hi": "स्नोमैन"
+      },
+      "theme": "seasonal",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "circle",
+        "rectangle",
+        "line"
+      ],
+      "symmetric": false,
+      "steps": [
+        "Draw a big circle for the bottom.",
+        "Draw a smaller circle on top for the head.",
+        "Add a hat and stick arms.",
+        "Draw a face and buttons."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "christmas-tree",
+      "file": "seasonal/christmas-tree.svg",
+      "title": {
+        "en-GB": "Christmas Tree",
+        "en-US": "Christmas Tree",
+        "hi": "क्रिसमस ट्री"
+      },
+      "theme": "seasonal",
+      "difficulty": "MEDIUM",
+      "ageGroups": [
+        "4-5",
+        "5-6"
+      ],
+      "shapes": [
+        "triangle",
+        "rectangle",
+        "star",
+        "circle"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a small triangle at the top.",
+        "Draw a bigger triangle under it.",
+        "Draw the biggest triangle at the bottom.",
+        "Add a square trunk.",
+        "Put a star on top and round baubles."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "pumpkin",
+      "file": "seasonal/pumpkin.svg",
+      "title": {
+        "en-GB": "Pumpkin",
+        "en-US": "Pumpkin",
+        "hi": "कद्दू"
+      },
+      "theme": "seasonal",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "oval",
+        "rectangle",
+        "curve"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw an oval in the middle.",
+        "Draw a bigger curve on each side.",
+        "Add a stem and a curly leaf."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "diya",
+      "file": "seasonal/diya.svg",
+      "title": {
+        "en-GB": "Diya",
+        "en-US": "Diya",
+        "hi": "दीया"
+      },
+      "theme": "seasonal",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "half circle",
+        "teardrop",
+        "circle"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a bowl shape, like a smile with a lid.",
+        "Draw a flame like a teardrop on top.",
+        "Decorate the diya with dots."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "kite",
+      "file": "seasonal/kite.svg",
+      "title": {
+        "en-GB": "Kite",
+        "en-US": "Kite",
+        "hi": "पतंग"
+      },
+      "theme": "seasonal",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "diamond",
+        "line",
+        "triangle"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a big diamond.",
+        "Draw a cross inside.",
+        "Draw a long wiggly tail.",
+        "Add little bows to the tail."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "star",
+      "file": "seasonal/star.svg",
+      "title": {
+        "en-GB": "Star",
+        "en-US": "Star",
+        "hi": "तारा"
+      },
+      "theme": "seasonal",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "line"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a big upside-down V.",
+        "Draw a line straight across.",
+        "Join the ends to close the star."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "heart",
+      "file": "seasonal/heart.svg",
+      "title": {
+        "en-GB": "Heart",
+        "en-US": "Heart",
+        "hi": "दिल"
+      },
+      "theme": "seasonal",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "curve"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a bump going down to a point.",
+        "Draw the same bump on the other side.",
+        "Give your heart a happy face."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "ice-cream",
+      "file": "seasonal/ice-cream.svg",
+      "title": {
+        "en-GB": "Ice Cream",
+        "en-US": "Ice Cream",
+        "hi": "आइसक्रीम"
+      },
+      "theme": "seasonal",
+      "difficulty": "EASY",
+      "ageGroups": [
+        "3-4",
+        "4-5"
+      ],
+      "shapes": [
+        "triangle",
+        "circle",
+        "line"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw an upside-down triangle for the cone.",
+        "Draw a big round scoop on top.",
+        "Add a cherry on top.",
+        "Draw criss-cross lines on the cone."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    },
+    {
+      "name": "cake",
+      "file": "seasonal/cake.svg",
+      "title": {
+        "en-GB": "Cake",
+        "en-US": "Cake",
+        "hi": "केक"
+      },
+      "theme": "seasonal",
+      "difficulty": "MEDIUM",
+      "ageGroups": [
+        "4-5",
+        "5-6"
+      ],
+      "shapes": [
+        "rectangle",
+        "curve",
+        "line"
+      ],
+      "symmetric": true,
+      "steps": [
+        "Draw a wide rectangle for the bottom layer.",
+        "Draw a smaller rectangle on top.",
+        "Add wavy icing.",
+        "Draw three candles.",
+        "Add little flames."
+      ],
+      "license": "CC0-1.0",
+      "source": "Original drawing made for TraceTots from simple shapes (scripts/how-to-draw/drawings.ts)",
+      "reviewed": false,
+      "added": "2026-11-18"
+    }
+  ]
+}

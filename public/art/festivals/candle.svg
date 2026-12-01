@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>candle</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="36" y="36" width="28" height="56" rx="3" data-color="red"/>
+  <path d="M50 8 C40 18 40 28 50 32 C60 28 60 18 50 8 Z" data-color="yellow"/>
+  <path d="M50 32 L50 36" fill="none"/>
+</g>
+</svg>

@@ -1,0 +1,62 @@
+{
+  "reviewed": false,
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "items": [
+    {
+      "letter": "अ",
+      "roman": "a"
+    },
+    {
+      "letter": "आ",
+      "roman": "aa"
+    },
+    {
+      "letter": "इ",
+      "roman": "i"
+    },
+    {
+      "letter": "ई",
+      "roman": "ee"
+    },
+    {
+      "letter": "उ",
+      "roman": "u"
+    },
+    {
+      "letter": "ऊ",
+      "roman": "oo"
+    },
+    {
+      "letter": "ऋ",
+      "roman": "ri",
+      "flag": "ri"
+    },
+    {
+      "letter": "ए",
+      "roman": "e"
+    },
+    {
+      "letter": "ऐ",
+      "roman": "ai"
+    },
+    {
+      "letter": "ओ",
+      "roman": "o"
+    },
+    {
+      "letter": "औ",
+      "roman": "au"
+    },
+    {
+      "letter": "अं",
+      "roman": "am",
+      "flag": "anusvara-visarga"
+    },
+    {
+      "letter": "अः",
+      "roman": "ah",
+      "flag": "anusvara-visarga"
+    }
+  ]
+}

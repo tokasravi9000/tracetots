@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a snowman</title>
+  <g id="step-1">
+    <path d="M144 146 A44 44 0 1 1 56 146 A44 44 0 1 1 144 146 Z"/>
+  </g>
+  <g id="step-2">
+    <path d="M130 72 A30 30 0 1 1 70 72 A30 30 0 1 1 130 72 Z"/>
+  </g>
+  <g id="step-3">
+    <path d="M68 46 L132 46 M80 46 L80 12 L120 12 L120 46" data-color="black"/>
+    <path d="M58 130 L24 104 M142 130 L176 104" data-color="black"/>
+  </g>
+  <g id="step-4">
+    <path d="M94.5 66 A4.5 4.5 0 1 1 85.5 66 A4.5 4.5 0 1 1 94.5 66 Z" fill="#1D2939" stroke="none"/>
+    <path d="M114.5 66 A4.5 4.5 0 1 1 105.5 66 A4.5 4.5 0 1 1 114.5 66 Z" fill="#1D2939" stroke="none"/>
+    <path d="M100 74 L118 78 L100 82"/>
+    <path d="M104.5 130 A4.5 4.5 0 1 1 95.5 130 A4.5 4.5 0 1 1 104.5 130 Z" fill="#1D2939" stroke="none"/>
+    <path d="M104.5 152 A4.5 4.5 0 1 1 95.5 152 A4.5 4.5 0 1 1 104.5 152 Z" fill="#1D2939" stroke="none"/>
+  </g>
+</svg>

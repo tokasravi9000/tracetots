@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>lemon</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 50 C14 30 34 20 50 20 C66 20 86 30 90 50 C86 70 66 80 50 80 C34 80 14 70 10 50 Z" data-color="yellow"/>
+  <path d="M10 50 L4 50 M90 50 L96 50" fill="none"/>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a ladybird</title>
+  <g id="step-1">
+    <path d="M156 118 A56 56 0 1 1 44 118 A56 56 0 1 1 156 118 Z" data-color="red"/>
+  </g>
+  <g id="step-2">
+    <path d="M72 70 Q100 30 128 70" data-color="black"/>
+  </g>
+  <g id="step-3">
+    <path d="M100 62 L100 174"/>
+  </g>
+  <g id="step-4">
+    <path d="M85 100 A9 9 0 1 1 67 100 A9 9 0 1 1 85 100 Z" fill="#1D2939" stroke="none"/>
+    <path d="M133 100 A9 9 0 1 1 115 100 A9 9 0 1 1 133 100 Z" fill="#1D2939" stroke="none"/>
+    <path d="M80 140 A8 8 0 1 1 64 140 A8 8 0 1 1 80 140 Z" fill="#1D2939" stroke="none"/>
+    <path d="M136 140 A8 8 0 1 1 120 140 A8 8 0 1 1 136 140 Z" fill="#1D2939" stroke="none"/>
+  </g>
+</svg>

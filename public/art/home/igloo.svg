@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>igloo</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 84 C10 40 34 24 50 24 C66 24 90 40 90 84 Z" data-color="blue"/>
+  <path d="M14 66 L38 66 M62 66 L86 66 M22 48 L78 48 M50 24 L50 48 M32 48 L32 66 M68 48 L68 66 M26 66 L26 84 M74 66 L74 84" fill="none"/>
+  <path d="M38 84 L38 68 C38 58 62 58 62 68 L62 84 Z" data-color="grey"/>
+</g>
+</svg>

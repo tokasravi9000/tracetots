@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a ice cream</title>
+  <g id="step-1">
+    <path d="M58 96 L142 96 L100 192 Z" data-color="brown"/>
+  </g>
+  <g id="step-2">
+    <path d="M58 98 Q48 40 100 34 Q152 40 142 98" data-color="pink"/>
+  </g>
+  <g id="step-3">
+    <path d="M113 26 A9 9 0 1 1 95 26 A9 9 0 1 1 113 26 Z" data-color="red"/>
+    <path d="M104 18 Q110 6 120 4" data-color="red"/>
+  </g>
+  <g id="step-4">
+    <path d="M66 110 L110 150 M90 100 L124 128 M134 110 L90 150 M110 100 L76 128"/>
+  </g>
+</svg>

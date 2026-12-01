@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>pear</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 14 C40 14 38 30 36 40 C24 50 18 64 22 76 C28 92 72 92 78 76 C82 64 76 50 64 40 C62 30 60 14 50 14 Z" data-color="green"/>
+  <path d="M50 14 C50 10 52 6 56 4" fill="none"/>
+  <path d="M54 10 C60 2 72 2 76 6 C70 12 60 14 54 10 Z" data-color="green"/>
+</g>
+</svg>

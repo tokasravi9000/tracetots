@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>butterfly</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 40 C30 8 2 18 10 42 C16 58 40 54 50 48 Z" data-color="purple"/>
+  <path d="M50 40 C70 8 98 18 90 42 C84 58 60 54 50 48 Z" data-color="purple"/>
+  <path d="M50 52 C30 56 18 82 32 86 C44 88 50 72 50 60 Z" data-color="orange"/>
+  <path d="M50 52 C70 56 82 82 68 86 C56 88 50 72 50 60 Z" data-color="orange"/>
+  <path d="M50 34 L50 78 M50 34 C46 22 42 16 36 12 M50 34 C54 22 58 16 64 12" fill="none"/>
+</g>
+</svg>

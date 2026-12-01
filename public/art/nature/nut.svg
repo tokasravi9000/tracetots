@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>nut</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 8 C66 8 72 22 66 36 C62 44 64 52 68 60 C76 78 64 92 50 92 C36 92 24 78 32 60 C36 52 38 44 34 36 C28 22 34 8 50 8 Z" data-color="brown"/>
+  <path d="M42 22 L46 26 M56 24 L60 20 M44 70 L48 74 M56 72 L60 68" fill="none"/>
+</g>
+</svg>

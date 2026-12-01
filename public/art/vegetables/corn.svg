@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>corn</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="50" cy="46" rx="16" ry="34" data-color="yellow"/>
+  <path d="M38 30 L62 30 M36 42 L64 42 M50 14 L50 66" fill="none"/>
+  <path d="M34 54 C26 70 32 86 50 94 C40 78 38 66 34 54 Z" data-color="green"/>
+  <path d="M66 54 C74 70 68 86 50 94 C60 78 62 66 66 54 Z" data-color="green"/>
+</g>
+</svg>

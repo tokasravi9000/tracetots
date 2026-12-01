@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>tomato</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="50" cy="58" r="34" data-color="red"/>
+  <path d="M50 26 L50 14" fill="none"/>
+  <path d="M50 26 L38 18 L46 28 L30 30 L46 34 L50 26 L54 34 L70 30 L54 28 L62 18 Z" data-color="green"/>
+</g>
+</svg>

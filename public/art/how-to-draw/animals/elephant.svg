@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a elephant</title>
+  <g id="step-1">
+    <path d="M90 82 A32 32 0 1 1 26 82 A32 32 0 1 1 90 82 Z" data-color="grey"/>
+  </g>
+  <g id="step-2">
+    <path d="M110 82 A18 26 0 1 1 74 82 A18 26 0 1 1 110 82 Z" data-color="grey"/>
+  </g>
+  <g id="step-3">
+    <path d="M40 104 Q30 150 12 150 Q4 148 8 140" data-color="grey"/>
+  </g>
+  <g id="step-4">
+    <path d="M190 120 A50 36 0 1 1 90 120 A50 36 0 1 1 190 120 Z" data-color="grey"/>
+  </g>
+  <g id="step-5">
+    <path d="M104 146 L112 146 Q116 146 116 150 L116 178 Q116 182 112 182 L104 182 Q100 182 100 178 L100 150 Q100 146 104 146 Z"/>
+  </g>
+  <g id="step-6">
+    <path d="M164 146 L172 146 Q176 146 176 150 L176 178 Q176 182 172 182 L164 182 Q160 182 160 178 L160 150 Q160 146 164 146 Z"/>
+  </g>
+  <g id="step-7">
+    <path d="M60.5 74 A4.5 4.5 0 1 1 51.5 74 A4.5 4.5 0 1 1 60.5 74 Z" fill="#1D2939" stroke="none"/>
+    <path d="M190 112 Q198 124 192 134"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>ice cream</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M30 46 L70 46 L50 94 Z" data-color="orange"/>
+  <path d="M26 48 C18 48 18 36 26 34 C24 18 40 10 50 14 C60 10 76 18 74 34 C82 36 82 48 74 48 Z" data-color="pink"/>
+</g>
+</svg>

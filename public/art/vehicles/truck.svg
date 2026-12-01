@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>truck</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="30" width="56" height="40" rx="3" data-color="green"/>
+  <path d="M64 42 L82 42 L92 56 L92 70 L64 70 Z" data-color="red"/>
+  <path d="M70 46 L80 46 L87 56 L70 56 Z" data-color="blue"/>
+  <circle cx="24" cy="74" r="9" data-color="grey"/>
+  <circle cx="78" cy="74" r="9" data-color="grey"/>
+</g>
+</svg>

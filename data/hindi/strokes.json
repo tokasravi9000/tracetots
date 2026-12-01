@@ -1,0 +1,4 @@
+{
+  "_note": "Stroke order per letter. Points are fractions (0..1) of the letter's ink box in the tracing font (x right, y down). start = [x, y] of the start dot; strokes = polylines in writing order (an arrow is drawn at the end of each). Leave a letter out when unknown: sheets then show no dot or arrows and admin shows 'stroke order TODO'. Never guess. Edit in Admin → Hindi → Stroke order (saved in the database; this file is the default).",
+  "letters": {}
+}

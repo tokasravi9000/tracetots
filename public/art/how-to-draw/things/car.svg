@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a car</title>
+  <g id="step-1">
+    <path d="M34 100 L166 100 Q180 100 180 114 L180 132 Q180 146 166 146 L34 146 Q20 146 20 132 L20 114 Q20 100 34 100 Z" data-color="red"/>
+  </g>
+  <g id="step-2">
+    <path d="M52 100 L72 64 L136 64 L156 100" data-color="red"/>
+  </g>
+  <g id="step-3">
+    <path d="M76 150 A18 18 0 1 1 40 150 A18 18 0 1 1 76 150 Z" data-color="black"/>
+    <path d="M160 150 A18 18 0 1 1 124 150 A18 18 0 1 1 160 150 Z" data-color="black"/>
+  </g>
+  <g id="step-4">
+    <path d="M78 96 L88 72 L102 72 L102 96 Z"/>
+    <path d="M110 96 L110 72 L130 72 L142 96 Z"/>
+  </g>
+  <g id="step-5">
+    <path d="M175 116 A5 5 0 1 1 165 116 A5 5 0 1 1 175 116 Z"/>
+    <path d="M22 110 L30 110 L30 120 L22 120 Z"/>
+  </g>
+</svg>

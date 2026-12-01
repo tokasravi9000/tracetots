@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>elephant</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="22" y="68" width="14" height="22" rx="3" data-color="grey"/>
+  <rect x="52" y="68" width="14" height="22" rx="3" data-color="grey"/>
+  <ellipse cx="46" cy="56" rx="30" ry="22" data-color="grey"/>
+  <circle cx="74" cy="44" r="16" data-color="grey"/>
+  <path d="M86 50 C92 64 90 80 82 86 L76 82 C82 74 82 64 78 56 Z" data-color="grey"/>
+  <path d="M64 34 C52 34 50 58 62 62 C70 60 72 40 64 34 Z" data-color="grey"/>
+  <circle cx="78" cy="40" r="2.5" fill="#000" stroke="none"/>
+  <path d="M16 54 L8 64" fill="none"/>
+</g>
+</svg>

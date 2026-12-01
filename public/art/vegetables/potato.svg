@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>potato</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 40 C20 22 46 16 66 22 C88 28 92 52 82 68 C72 86 34 86 22 72 C14 62 16 52 18 40 Z" data-color="brown"/>
+  <circle cx="40" cy="40" r="2" fill="#000" stroke="none"/>
+  <circle cx="62" cy="50" r="2" fill="#000" stroke="none"/>
+  <circle cx="48" cy="64" r="2" fill="#000" stroke="none"/>
+</g>
+</svg>

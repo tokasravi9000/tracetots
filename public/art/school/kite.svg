@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>kite</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 90 C40 94 58 96 50 99" fill="none"/>
+  <path d="M50 8 L80 40 L50 40 Z" data-color="red"/>
+  <path d="M50 8 L50 40 L20 40 Z" data-color="yellow"/>
+  <path d="M20 40 L50 40 L50 90 Z" data-color="blue"/>
+  <path d="M50 40 L80 40 L50 90 Z" data-color="green"/>
+</g>
+</svg>

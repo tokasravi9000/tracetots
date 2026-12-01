@@ -1,0 +1,82 @@
+{
+  "reviewed": false,
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "items": [
+    {
+      "matra": "ा",
+      "vowel": "आ",
+      "name": "aa ki matra",
+      "nameHi": "आ की मात्रा"
+    },
+    {
+      "matra": "ि",
+      "vowel": "इ",
+      "name": "chhoti i ki matra",
+      "nameHi": "छोटी इ की मात्रा"
+    },
+    {
+      "matra": "ी",
+      "vowel": "ई",
+      "name": "badi ee ki matra",
+      "nameHi": "बड़ी ई की मात्रा"
+    },
+    {
+      "matra": "ु",
+      "vowel": "उ",
+      "name": "chhota u ki matra",
+      "nameHi": "छोटा उ की मात्रा"
+    },
+    {
+      "matra": "ू",
+      "vowel": "ऊ",
+      "name": "bada oo ki matra",
+      "nameHi": "बड़ा ऊ की मात्रा"
+    },
+    {
+      "matra": "ृ",
+      "vowel": "ऋ",
+      "name": "ri ki matra",
+      "nameHi": "ऋ की मात्रा",
+      "flag": "ri"
+    },
+    {
+      "matra": "े",
+      "vowel": "ए",
+      "name": "e ki matra",
+      "nameHi": "ए की मात्रा"
+    },
+    {
+      "matra": "ै",
+      "vowel": "ऐ",
+      "name": "ai ki matra",
+      "nameHi": "ऐ की मात्रा"
+    },
+    {
+      "matra": "ो",
+      "vowel": "ओ",
+      "name": "o ki matra",
+      "nameHi": "ओ की मात्रा"
+    },
+    {
+      "matra": "ौ",
+      "vowel": "औ",
+      "name": "au ki matra",
+      "nameHi": "औ की मात्रा"
+    },
+    {
+      "matra": "ं",
+      "vowel": "अं",
+      "name": "anusvara (bindu)",
+      "nameHi": "अनुस्वार",
+      "flag": "anusvara-visarga"
+    },
+    {
+      "matra": "ः",
+      "vowel": "अः",
+      "name": "visarga",
+      "nameHi": "विसर्ग",
+      "flag": "anusvara-visarga"
+    }
+  ]
+}

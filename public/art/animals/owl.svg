@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>owl</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M24 30 L28 12 L40 24 Z" data-color="brown"/>
+  <path d="M76 30 L72 12 L60 24 Z" data-color="brown"/>
+  <ellipse cx="50" cy="58" rx="30" ry="36" data-color="brown"/>
+  <ellipse cx="50" cy="76" rx="16" ry="14" data-color="yellow"/>
+  <circle cx="38" cy="44" r="10" data-color="yellow"/>
+  <circle cx="62" cy="44" r="10" data-color="yellow"/>
+  <circle cx="38" cy="44" r="4" fill="#000" stroke="none"/>
+  <circle cx="62" cy="44" r="4" fill="#000" stroke="none"/>
+  <path d="M46 54 L54 54 L50 62 Z" data-color="orange"/>
+</g>
+</svg>

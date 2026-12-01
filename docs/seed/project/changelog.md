@@ -1,0 +1,97 @@
+---
+title: Changelog
+order: 13
+---
+Newest first. Each entry: date, what changed, why.
+
+## 2026-12-01: Hindi worksheets only for visitors in India
+- **What:** outside India (region UK, USA or EU) Hindi is hidden from menus, footer, home page, New rows, account picks, the worksheet library and its filters, activity chips and the name maker; India sees everything as before. Direct Hindi links keep working and stay in the sitemap. Related sheets now match the sheet's language. See [[regions-pricing]].
+- **Why:** asked not to show Hindi worksheets to people outside India, where they are not useful.
+
+## 2026-11-20: Fix "unstable value new Date()" on /workbooks and a build failure
+- **What:** `/workbooks` now calls `connection()` before checking today's date for seasonal books, so that part renders per request. The header menus no longer read the URL themselves (`NavDropdown` gets `pathname` from its parent), which had stopped `next build` while prerendering.
+- **Why:** Next 16 (cacheComponents) refuses the current time and the URL during prerendering unless the page opts into request-time rendering.
+
+## 2026-11-19: Prices in the visitor's local currency, USD elsewhere
+- **What:** location detection now reads the geo header of any common host (Vercel, Cloudflare, CloudFront, App Engine, Fastly, or `x-country-code` from your own proxy), not only Vercel. UK visitors see GBP, EU visitors EUR, India INR, and **every other country USD**. A region set automatically keeps following the location (new `tt-region-auto` cookie, listed on /cookies) until the visitor picks one in the switcher or signs in with a saved region. `DEV_GEO_COUNTRY` in `.env` fakes a country locally. Tests added for header reading and the USD fallback.
+- **Why:** asked to show prices in the visitor's local currency and dollars for everyone else; detection only worked on Vercel, and a wrong first guess (from the browser language) never corrected itself.
+
+## 2026-11-19: Shorter header with menus
+- **What:** the desktop header now has **Worksheets ▾** (one panel: All worksheets, New, Hindi, Workbooks · by age · by activity), **Workbooks**, **Make a sheet ▾** (name tracing, counting) and **Pricing**. Signed-in users get one **Account ▾** menu (My account, Saved sheets, Admin, Sign out) instead of three links. "Create free account" shows again from 640 px. The phone menu is unchanged (it lists everything, including New). Shared component `src/components/layout/nav-dropdown.tsx`; menu contents in `src/lib/content/nav.ts` (`BROWSE_NAV`, `MAKE_NAV`).
+- **Why:** the bar had seven links plus region and account links and was full; new sections (Workbooks, How to Draw, Fine motor) need a place without crowding it.
+
+## 2026-11-19: Worksheet filter bar aligned
+- **What:** the search and filter bar on `/worksheets` (and activity, section and age pages) now shows search on its own row and all filters plus "Show sheets" in one even row on large screens; on tablets the button is full width.
+- **Why:** with five filters the bar broke onto a second row, leaving "Sort by" under the search box.
+
+## 2026-11-19: Weekly sheet maker and Workbooks in the menu
+- **What:** new rule-based agent **Weekly sheet maker** (`sheet-maker`, Mondays 02:00 UTC, switched on): queues up to 50 new sheets per section into the review queue (`queueNewSheets`, CREATE_DRAFT). "Workbooks" added to the header and mobile menu; the scissor-cutting, cut-and-paste and fine-motor section pages show their workbook with price and buy button. The desktop bar no longer shows "New" (it stays in the mobile menu and footer); "Create free account" shows from 1280 px; on phones the region switcher moved into the menu (it made the page scroll sideways).
+- **Why:** asked for weekly automatic sheets, and the Scissor Cutting Skills Workbook was hard to find.
+
+## 2026-11-19: How to Draw
+- **What:** step drawing SVG format (`<g id="step-N">` layers) with 40 original drawings, a `Drawing` table and Admin → Drawings (upload with clear rejections, step reorder, details, rule checks, format previews, review → publish); generator with six formats (steps, steps + practice, trace and draw, grid, finish the other half, colour it): 182 sheets, waiting for review; 7 drawing workbooks incl. 4 seasonal mini books shown by season and region; `/how-to-draw` hub and drawing pages with a "Show me the steps" player and Premium "download all formats"; home row; content agent (draft "needs new SVG" tasks) and drawing checks in the quality agent; tracked keywords for Insights. See [[how-to-draw]].
+- **Why:** step-by-step drawing is one of the most searched printable activities for ages 3–6, and it builds pencil control and confidence.
+
+## 2026-11-19: Fine motor skill sections and workbooks
+- **What:** 10 new sections in a new "Fine motor skills" category (scissor cutting levels A–G, cut and paste, colour within the lines, dot marker, playdough mats, lacing cards, paper folding, cut-apart puzzles, sequencing and patterns, emotions and life skills): 413 sheets generated in A4 and US Letter; a `check` hook on generators that refuses cutting sheets with thin cut lines, cut lines within 15 mm of the edge or no safety note; 5 workbooks (cover with name space, parent guide, contents, "I did it!" tracker, certificate) sold as `workbook` packs; `/skills/fine-motor`, `/skills/<section>`, `/workbooks`; home rows; "All skill sections" in Admin → Generate and `generate:bulk --skills`; first rule-based **Quality check** agent (`checkSkillSheets` tool). See [[skill-sections]] and [[workbooks]].
+- **Why:** cutting and hand-strength practice is what parents and teachers look for next to tracing; workbooks give a ready path to buy or use with Premium.
+
+## 2026-11-19: Regions and regional pricing
+- **What:** region selector (UK, USA, EU, India) with SVG flags in the header and footer; geo detection in `proxy.ts`, cookie + profile; local class names, spelling (US Letter PDFs use American spelling) and default paper per region; `/uk`, `/us`, `/eu`, `/in` with hreflang; clean local prices per region (`src/config/prices.ts`, Admin → Plans & prices); GBP/USD/EUR on Stripe and INR on Razorpay with automatic provider prices; checkout currency checked against the billing country (friendly message + local price, webhook flag); subscriptions keep their price; tax notes per region and optional Stripe Tax. See [[regions-pricing]].
+- **Why:** families in the UK, USA, EU and India expect their own currency, paper size, spelling and class names, with fair local prices.
+
+## 2026-11-19: Hindi number sheets fixed
+- **What:** number-name sheets size their numeral column for the widest numeral (१००) and shrink the letters only as far as needed to fit a model plus at least one tracing copy of the longest name; the count-and-write key shows each Hindi numeral with its English number underneath. All 60 number sheets rebuilt.
+- **Why:** "१००सौ" ran together, long names (निन्यानवे, छियानवे) lost their tracing copies, and the key read "१०10" (reported by Ravi).
+
+## 2026-11-19: Hindi ु matra list fixed
+- **What:** removed उल्लू from the छोटे उ की मात्रा (ु) words and added कुत्ता (dog picture); rebuilt the matra, matching and colouring Hindi sheets (172) and added the new कुत्ता colouring sheet. Saving a matra list now refuses words without that matra; `npm test` checks the word lists. `sheets:rebuild` also refreshes titles and descriptions.
+- **Why:** उल्लू starts with the vowel उ and only has the ू matra, so it taught the wrong matra (reported by Ravi).
+
+## 2026-11-19: Hindi worksheets (phases 2–5)
+- **What:** HarfBuzz Devanagari shaping with bundled OFL fonts (Noto Sans Devanagari, Hind); 4-line Hindi guides and dotted real-glyph tracing; `/data/hindi` content with native-speaker review flags (ContentList table for admin edits); 10 Hindi generators (494 sheets, all in the review queue until reviewed); publish guard for unreviewed lists; `/admin/hindi` (review, edit, syllabus, publish ready), `/admin/hindi/test`, `/admin/hindi/strokes`; shaping regression test; Hindi name maker with transliteration and on-screen keyboard; `/hindi`, `/hindi/<type>`, `/hindi/<class>`, `/hindi/<type>/<class>` with SEO titles; sitemap; Hindi starter pack (unpublished).
+- **Why:** Hindi sheets for Indian families and schools, with correct Devanagari and a native-speaker check before anything goes live.
+
+## 2026-11-18: Multi-language foundation (Hindi phase 1)
+- **What:** `src/config/languages.ts`; `script` + `subtitle` on Worksheet, `language` + `script` on Pack, `language` + `nativeName` on Section; generators declare a language; library "Language" filter (`?lang=`); "Hindi" in the header and footer; `/hindi` page; "Hindi worksheets · हिंदी वर्कशीट" block on the home page; Devanagari web fonts.
+- **Why:** first step to Hindi sheets, built so more Indian languages can be added without schema changes.
+
+## 2026-11-18: No branding on downloaded sheets
+- **What:** removed the TraceTots logo and the "tracetots.com · free printable worksheets" footer from every sheet (generators and makers); added `npm run sheets:rebuild` and re-rendered all 1,205 generated sheets. Website previews keep their watermark.
+- **Why:** downloads should be completely clean for everyone, free and paid.
+
+## 2026-11-18: Admins can open unpublished sheets
+- **What:** new `/admin/worksheets/[id]/view` (large preview, details, Open PDF A4 / US Letter, Approve / Reject when pending) and admin-only `/api/admin/worksheets/[id]/pdf`. Titles and thumbnails in the worksheet list and review queue link to it; the edit page has "View sheet and PDF".
+- **Why:** drafts and pending sheets linked nowhere (the public page only shows published sheets), so they could not be checked before approval.
+
+## 2026-11-18: Agents are rule-based (free resources only)
+- **What:** removed the Claude API (`@anthropic-ai/sdk`, `ANTHROPIC_API_KEY`, `AGENT_MODEL`, `AGENT_MODEL_FAST`, `AGENT_MOCK`), token and cost tracking. Agents are TypeScript rules that call the same checked tools. Daily dollar budget replaced by "max runs per day". The Insights plan drops Plausible and DataForSEO.
+- **Why:** the site must run on free resources only.
+
+## 2026-11-18: Agent framework
+- **What:** `src/lib/agents` (`runAgent`, tool registry with READ / CREATE_DRAFT / PUBLISH, limits, budgets, retries, safety filter, mock mode), AgentSetting / AgentRun / AgentStep tables, `/admin/agents`, `/api/cron/agents` (every 15 min), `npm run agent:run`, `npm test`, Self-check agent, LIVE box on agent docs pages.
+- **Why:** one safe, logged, budgeted way for every AI agent to run.
+
+## 2026-11-18: Admin input fields lost their style in server pages
+- **What:** the shared `field` class moved to `src/components/admin/styles.ts`.
+- **Why:** imported from a `"use client"` file into a server page, it became a function reference, so inputs that combined it with other classes (pack editor, agent schedule) had no border.
+
+## 2026-11-18: Admin docs area
+- **What:** `/admin/docs` with Markdown editor, history, search, export, auto-generated pages; `npm run docs:seed`; rule in `CLAUDE.md`.
+- **Why:** one place for how the site works, kept current with each change.
+
+## 2026-11-18: Server action arguments no longer logged in development
+- **What:** `logging.serverFunctions: false` in `next.config.ts`.
+- **Why:** Next 16 printed server action arguments (including sign-in passwords and anything typed into forms) to the dev terminal.
+
+## 2026-11: Monetisation
+- **What:** Free / Premium / School plans, packs, Stripe (EUR) + Razorpay (INR), child profiles, school features, supply links, admin billing.
+- **Why:** pay for hosting and new content while keeping a useful free library.
+
+## 2026-11: Bulk generator
+- **What:** 14 section generators, generation jobs, admin generate page, 1,000+ sheets.
+- **Why:** a big, consistent library without hand-making every sheet.
+
+## 2026-11: Full site and foundation
+- **What:** browsing, downloads, makers, account area, admin, SEO; auth and design system.
+- **Why:** first version of TraceTots.

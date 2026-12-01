@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>vase</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M36 14 L64 14 L60 26 C80 40 82 70 70 88 L30 88 C18 70 20 40 40 26 Z" data-color="blue"/>
+  <path d="M26 52 C40 46 60 46 74 52" fill="none"/>
+</g>
+</svg>

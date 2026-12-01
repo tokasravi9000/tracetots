@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a fish</title>
+  <g id="step-1">
+    <path d="M152 100 A60 38 0 1 1 32 100 A60 38 0 1 1 152 100 Z" data-color="orange"/>
+  </g>
+  <g id="step-2">
+    <path d="M150 100 L186 70 L186 130 Z" data-color="yellow"/>
+  </g>
+  <g id="step-3">
+    <path d="M67 92 A5 5 0 1 1 57 92 A5 5 0 1 1 67 92 Z" fill="#1D2939" stroke="none"/>
+    <path d="M44 108 Q52 114 60 108"/>
+    <path d="M80 63 Q96 44 112 64"/>
+  </g>
+</svg>

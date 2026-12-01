@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>yarn</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="46" cy="54" r="34" data-color="red"/>
+  <path d="M20 34 C40 48 50 70 46 88 M30 24 C52 40 66 62 70 80 M48 20 C66 32 78 46 80 60 M78 70 C90 76 96 88 86 94" fill="none"/>
+</g>
+</svg>

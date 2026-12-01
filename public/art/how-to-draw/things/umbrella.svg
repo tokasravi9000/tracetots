@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1D2939" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>How to draw a umbrella</title>
+  <g id="step-1">
+    <path d="M24 100 Q24 30 100 30 Q176 30 176 100" data-color="blue"/>
+  </g>
+  <g id="step-2">
+    <path d="M24 100 Q43 86 62 100 Q81 86 100 100 Q119 86 138 100 Q157 86 176 100"/>
+  </g>
+  <g id="step-3">
+    <path d="M100 96 L100 168 Q100 186 84 184 Q72 182 74 170"/>
+  </g>
+  <g id="step-4">
+    <path d="M100 30 Q80 60 62 100 M100 30 Q120 60 138 100"/>
+  </g>
+</svg>
