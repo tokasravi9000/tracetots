@@ -114,7 +114,7 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
           </div>
         </section>
 
-        <section aria-labelledby="makers" className="mt-16 grid gap-4 sm:grid-cols-2">
+        <section aria-labelledby="makers" className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <h2 id="makers" className="sr-only">
             Make your own sheet
           </h2>
@@ -129,6 +129,12 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
             title="Counting sheet"
             text="Choose numbers 1–5, 1–10 or 1–20 and pictures like apples, stars or ducks."
             cta="Make counting sheet"
+          />
+          <MakerCard
+            href="/make/blank-paper"
+            title="Handwriting paper"
+            text="Blank lined paper in four sizes, with a dashed middle line or a picture box. Free, no account needed."
+            cta="Make handwriting paper"
           />
         </section>
 

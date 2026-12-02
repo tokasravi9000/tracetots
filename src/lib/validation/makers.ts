@@ -43,3 +43,14 @@ export const hindiNameSheetSchema = z.object({
   paper: paperSchema,
 });
 export type HindiNameSheetInput = z.infer<typeof hindiNameSheetSchema>;
+
+/** Blank handwriting paper: fixed choices only (nothing typed). */
+export const blankPaperSchema = z.object({
+  size: z.enum(["xl", "large", "medium", "small"]),
+  ruling: z.enum(["dashed", "four", "plain"]),
+  top: z.enum(["name", "picture", "none"]),
+  colour: z.enum(["blue", "grey"]),
+  margin: z.boolean(),
+  paper: paperSchema,
+});
+export type BlankPaperInput = z.infer<typeof blankPaperSchema>;

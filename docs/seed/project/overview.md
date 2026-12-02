@@ -11,7 +11,7 @@ Printable worksheets for children aged **3–6**, made for **parents and teacher
 | Area | Where | Docs |
 |---|---|---|
 | Public library | `/worksheets`, `/age/*`, `/worksheet/[slug]` | [[pages-routes]] |
-| Sheet makers (name tracing, counting) | `/make/*` | [[worksheets-generators]] |
+| Sheet makers (name tracing, counting, blank handwriting paper) | `/make/*` | [[worksheets-generators]] |
 | Accounts | `/account/*` | [[authentication-roles]] |
 | Plans and payments | `/pricing`, `/packs`, `/school` | [[payments-plans]] |
 | Admin | `/admin/*` | this area |

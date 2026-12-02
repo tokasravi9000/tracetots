@@ -33,6 +33,7 @@ export const LIMITS = {
   forgotPassword: { limit: 3, window: 60 * 60 },
   resendVerification: { limit: 3, window: 60 * 60 },
   download: { limit: 60, window: 60 * 60 },
+  blankPaper: { limit: 60, window: 60 * 60 },
   contact: { limit: 5, window: 60 * 60 },
   accountChange: { limit: 10, window: 60 * 60 },
 } as const;

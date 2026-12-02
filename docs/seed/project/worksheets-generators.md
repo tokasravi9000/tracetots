@@ -33,3 +33,7 @@ Generated sheets wait here as PENDING_REVIEW until an admin approves them. Nothi
 ## Sheet makers
 
 `/make/name-tracing` and `/make/counting` build a PDF on the fly. **The typed child's name is never stored or logged.** Free users get `LIMITS.freeMakerPerMonth` (3) per month (`consumeMakerQuota`).
+
+### Blank handwriting paper
+
+`/make/blank-paper` (`src/lib/sheets/blank-paper.ts`, `POST /api/make/blank-paper`): ruled paper with nothing to trace. Options: line size (extra large 15 mm, large 11 mm, medium 8.5 mm, small 6 mm from top line to baseline), lines (dashed middle / with a dotted tail line / two lines), top of page (name and date / picture box / lines only), blue or grey lines, red margin on or off, A4 or US Letter. The live preview uses the same template as the PDF. **Free for everyone, no account and no monthly quota** (nothing personal is on the sheet); limited to 60 an hour per account or IP (`LIMITS.blankPaper`) and not recorded in `Download`. School members get their school footer.

@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...REGION_CODES.map((c) => page(`/${c}`, 0.8)),
     page("/make/name-tracing", 0.9, "monthly"),
     page("/make/counting", 0.8, "monthly"),
+    page("/make/blank-paper", 0.8, "monthly"),
     ...categories.map((c) => page(`/worksheets/${c.slug}`, 0.8)),
     ...sections.filter((s) => s.language === "en" && s.categorySlug !== "skills").map((s) => page(`/worksheets/${s.categorySlug}/${s.slug}`, 0.8)),
     // Fine motor skills and workbooks
