@@ -5,7 +5,7 @@ order: 13
 Newest first. Each entry: date, what changed, why.
 
 ## 2026-12-02: Admin menu shows every section
-- **What:** the admin tab bar wraps onto a second line (pill buttons) instead of scrolling sideways.
+- **What:** the admin tab bar stays one underlined line, with smaller text and spacing so all 14 sections fit from 1024 px wide (on phones it still scrolls sideways). A two-line pill version was tried first and dropped: the one-line look was preferred.
 - **Why:** with 14 sections, Parent Corner, Agents and Docs were off the right edge even on wide screens, so the new Parent Corner admin was hard to find.
 
 ## 2026-12-02: TinyMCE editor and SEO fields for Parent Corner

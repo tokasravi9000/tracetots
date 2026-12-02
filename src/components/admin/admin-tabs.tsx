@@ -27,9 +27,10 @@ export function AdminTabsActive({ pending }: { pending?: number }) {
 
 export function AdminTabs({ pending, pathname = "" }: { pending?: number; pathname?: string }) {
   return (
-    // Wraps onto more lines instead of scrolling sideways, so every section is always visible.
-    <nav aria-label="Admin" className="border-edge border-b-2 pb-3">
-      <ul className="flex flex-wrap gap-1.5">
+    // One line. Compact enough that every section fits on laptop and desktop screens;
+    // on small screens the bar scrolls sideways.
+    <nav aria-label="Admin" className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <ul className="border-edge flex min-w-max border-b-2">
         {TABS.map((t) => {
           const active = t.exact
             ? pathname === t.href
@@ -39,11 +40,11 @@ export function AdminTabs({ pending, pathname = "" }: { pending?: number; pathna
               <Link
                 href={t.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-10 items-center gap-2 rounded-full border-2 px-3.5 text-[0.92rem] font-semibold whitespace-nowrap ${active ? "border-crayon bg-crayon text-white" : "border-edge bg-sheet text-ink hover:border-crayon hover:text-crayon"}`}
+                className={`-mb-0.5 flex min-h-11 items-center gap-1.5 border-b-[3px] px-1.5 text-[0.82rem] font-semibold whitespace-nowrap xl:px-2.5 xl:text-[0.85rem] ${active ? "border-crayon text-crayon" : "text-pencil hover:text-ink border-transparent"}`}
               >
                 {t.label}
                 {t.href === "/admin/review" && pending ? (
-                  <span className="bg-margin rounded-full px-2 text-[0.8rem] text-white">{pending}</span>
+                  <span className="bg-margin rounded-full px-1.5 text-[0.75rem] text-white">{pending}</span>
                 ) : null}
               </Link>
             </li>
