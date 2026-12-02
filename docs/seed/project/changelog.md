@@ -4,6 +4,10 @@ order: 13
 ---
 Newest first. Each entry: date, what changed, why.
 
+## 2026-12-02: Admin menu shows every section
+- **What:** the admin tab bar wraps onto a second line (pill buttons) instead of scrolling sideways.
+- **Why:** with 14 sections, Parent Corner, Agents and Docs were off the right edge even on wide screens, so the new Parent Corner admin was hard to find.
+
 ## 2026-12-02: TinyMCE editor and SEO fields for Parent Corner
 - **What:** articles are written in a self-hosted TinyMCE 7 editor (headings, lists, tip-box quotes, links, tables, image upload by button, drag-and-drop or paste) instead of Markdown; the body is stored as cleaned HTML. New **Search (SEO)** section: SEO title, meta description, focus keywords with ✓/✗ checks (title, description, link, first paragraph, heading, count), length counters and a live Google preview. Keywords go into the Article structured data, not a meta keywords tag. New columns `seoTitle`, `seoDescription`, `focusKeywords`. See [[parent-corner]].
 - **Why:** asked for TinyMCE to write articles and for meta text and keyword fields.
