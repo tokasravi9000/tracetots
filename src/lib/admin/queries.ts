@@ -85,23 +85,50 @@ export async function getFormOptions() {
   return { grades, categories, subjects, skills };
 }
 
-export async function getPendingWorksheets() {
-  return db.worksheet.findMany({
-    where: { status: "PENDING_REVIEW" },
-    orderBy: { createdAt: "asc" },
-    select: {
-      id: true,
-      slug: true,
-      title: true,
-      description: true,
-      source: true,
-      createdAt: true,
-      previewWidth: true,
-      previewHeight: true,
-      category: { select: { name: true } },
-      grades: { select: { name: true } },
-    },
-  });
+export const REVIEW_PAGE_SIZE = 48;
+
+/**
+ * Sheets waiting for review, oldest first, one page at a time, optionally for one section.
+ * Also returns how many wait in each section (for the filter).
+ */
+export async function getPendingWorksheets(options: { section?: string; page?: number } = {}) {
+  const where = { status: "PENDING_REVIEW" as const, ...(options.section ? { section: { slug: options.section } } : {}) };
+  const [total, grouped] = await Promise.all([
+    db.worksheet.count({ where }),
+    db.worksheet.groupBy({ by: ["sectionId"], where: { status: "PENDING_REVIEW" }, _count: { _all: true } }),
+  ]);
+  const pageCount = Math.max(1, Math.ceil(total / REVIEW_PAGE_SIZE));
+  const page = Math.min(Math.max(1, options.page ?? 1), pageCount);
+  const [items, sectionRows] = await Promise.all([
+    db.worksheet.findMany({
+      where,
+      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+      skip: (page - 1) * REVIEW_PAGE_SIZE,
+      take: REVIEW_PAGE_SIZE,
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        description: true,
+        source: true,
+        createdAt: true,
+        previewWidth: true,
+        previewHeight: true,
+        category: { select: { name: true } },
+        section: { select: { name: true } },
+        grades: { select: { name: true } },
+      },
+    }),
+    db.section.findMany({ where: { id: { in: grouped.flatMap((g) => (g.sectionId ? [g.sectionId] : [])) } }, select: { id: true, slug: true, name: true } }),
+  ]);
+  const sections = grouped
+    .flatMap((g) => {
+      const sec = sectionRows.find((x) => x.id === g.sectionId);
+      return sec ? [{ slug: sec.slug, name: sec.name, count: g._count._all }] : [];
+    })
+    .sort((x, y) => y.count - x.count);
+  const allTotal = grouped.reduce((n, g) => n + g._count._all, 0);
+  return { items, total, allTotal, page, pageCount, sections };
 }
 
 /** Dashboard numbers: per-day series are filled with zeros for missing days. */

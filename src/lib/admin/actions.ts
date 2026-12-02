@@ -1,7 +1,7 @@
 "use server";
 
 import { updateTag } from "next/cache";
-import { reviewBlockedMessage, unreviewedListsFor } from "@/lib/hindi/data";
+import { blockText, publishGuard, summariseBlocks, type Block } from "./publish-guard";
 import { z } from "zod";
 import { PDFDocument } from "pdf-lib";
 import { db } from "@/lib/db";
@@ -35,12 +35,12 @@ export async function setWorksheetStatusAction(id: unknown, status: unknown): Pr
 
   const sheet = await db.worksheet.findUnique({
     where: { id: parsedId.data },
-    select: { slug: true, publishedAt: true, generationParams: true },
+    select: { slug: true, publishedAt: true, generationParams: true, section: { select: { slug: true } } },
   });
   if (!sheet) return { ok: false, message: "That sheet no longer exists." };
   if (parsedStatus.data === "PUBLISHED") {
-    const blocked = await unreviewedListsFor(sheet.generationParams);
-    if (blocked.length) return { ok: false, message: reviewBlockedMessage(blocked) };
+    const blocked = (await publishGuard())(sheet);
+    if (blocked) return { ok: false, message: `Not yet: ${blockText(blocked)}.` };
   }
   await db.worksheet.update({
     where: { id: parsedId.data },
@@ -51,6 +51,69 @@ export async function setWorksheetStatusAction(id: unknown, status: unknown): Pr
   });
   refresh(sheet.slug);
   return { ok: true };
+}
+
+const bulkSchema = z.object({
+  /** "PUBLISHED" = approve, "REJECTED" = reject */
+  status: z.enum(["PUBLISHED", "REJECTED"]),
+  /** Selected sheets… */
+  ids: z.array(idSchema).max(5000).optional(),
+  /** …or every sheet waiting for review (optionally in one section). */
+  all: z.object({ section: z.string().max(80).optional() }).optional(),
+});
+
+export type BulkReviewResult = ActionResult & { done?: number; skipped?: { reason: string; count: number }[] };
+
+/**
+ * Approve or reject many sheets at once (Review queue). Only sheets still waiting for review
+ * are touched. Approving runs the same checks as one-by-one approval; sheets that can't be
+ * published yet are skipped and reported with the reason.
+ */
+export async function bulkReviewAction(input: unknown): Promise<BulkReviewResult> {
+  if (!(await adminOrNull())) return FORBIDDEN;
+  const p = bulkSchema.safeParse(input);
+  if (!p.success || (!p.data.ids?.length && !p.data.all)) return { ok: false, message: "Choose at least one sheet." };
+  const { status, ids, all } = p.data;
+  const where = {
+    status: "PENDING_REVIEW" as const,
+    ...(ids?.length ? { id: { in: ids } } : {}),
+    ...(all?.section ? { section: { slug: all.section } } : {}),
+  };
+  const sheets = await db.worksheet.findMany({ where, select: { id: true, generationParams: true, section: { select: { slug: true } } } });
+  if (!sheets.length) return { ok: true, done: 0, message: "Nothing to do: those sheets are no longer waiting for review." };
+
+  let allowed = sheets.map((s) => s.id);
+  const blocks: Block[] = [];
+  if (status === "PUBLISHED") {
+    const blockedBy = await publishGuard();
+    allowed = [];
+    for (const s of sheets) {
+      const b = blockedBy(s);
+      if (b) blocks.push(b);
+      else allowed.push(s.id);
+    }
+  }
+  const now = new Date();
+  for (let i = 0; i < allowed.length; i += 1000) {
+    const chunk = allowed.slice(i, i + 1000);
+    await db.$transaction([
+      // Keep an earlier publish date if a sheet had one; otherwise "now".
+      db.worksheet.updateMany({ where: { id: { in: chunk }, status: "PENDING_REVIEW", publishedAt: null }, data: { status, ...(status === "PUBLISHED" ? { publishedAt: now } : {}) } }),
+      db.worksheet.updateMany({ where: { id: { in: chunk }, status: "PENDING_REVIEW" }, data: { status } }),
+    ]);
+  }
+  refresh();
+  const verb = status === "PUBLISHED" ? "Approved and published" : "Rejected";
+  const skippedList = summariseBlocks(blocks);
+  const skippedTotal = blocks.length;
+  return {
+    ok: true,
+    done: allowed.length,
+    skipped: skippedList,
+    message: allowed.length
+      ? `${verb} ${allowed.length} sheet${allowed.length === 1 ? "" : "s"}.${skippedTotal ? ` ${skippedTotal} skipped (see below).` : ""}`
+      : `Nothing approved: ${skippedTotal} sheet${skippedTotal === 1 ? "" : "s"} can't be published yet.`,
+  };
 }
 
 export async function deleteWorksheetAction(id: unknown): Promise<ActionResult> {
@@ -102,7 +165,7 @@ export async function saveWorksheetAction(form: FormData): Promise<ActionResult 
     typeof id === "string" && id
       ? await db.worksheet.findUnique({
           where: { id },
-          select: { id: true, slug: true, previewImageKey: true, publishedAt: true, generationParams: true },
+          select: { id: true, slug: true, previewImageKey: true, publishedAt: true, generationParams: true, section: { select: { slug: true } } },
         })
       : null;
   if (id && !existing) return { ok: false, message: "That sheet no longer exists." };
@@ -168,8 +231,8 @@ export async function saveWorksheetAction(form: FormData): Promise<ActionResult 
     .slice(0, 12);
   const status = meta.status as WorksheetStatus;
   if (status === "PUBLISHED" && existing) {
-    const blocked = await unreviewedListsFor(existing.generationParams);
-    if (blocked.length) return { ok: false, message: reviewBlockedMessage(blocked) };
+    const blocked = (await publishGuard())(existing);
+    if (blocked) return { ok: false, message: `Not yet: ${blockText(blocked)}.` };
   }
   const data = {
     title: meta.title,

@@ -4,6 +4,10 @@ order: 13
 ---
 Newest first. Each entry: date, what changed, why.
 
+## 2026-12-02: Review queue: select many and approve at once
+- **What:** checkboxes on every sheet, shift-click ranges, "Select all on this page" and "Select all N waiting", then **Approve N** / **Reject N** in one click. The queue shows 48 sheets per page with a "Type of sheet" filter (it used to load all ~600 with images). Bulk and single approve now share one safety check (`publish-guard.ts`), which also blocks How to Draw sheets whose drawing isn't reviewed (single approve and the edit form only checked Hindi lists before). Skipped sheets are summarised with the reason.
+- **Why:** approving sheets one by one was slow; the drawing check closes a gap in the "review drawings before publishing" rule.
+
 ## 2026-12-02: Admin menu shows every section
 - **What:** the admin tab bar stays one underlined line, with smaller text and spacing so all 14 sections fit from 1024 px wide (on phones it still scrolls sideways). A two-line pill version was tried first and dropped: the one-line look was preferred.
 - **Why:** with 14 sections, Parent Corner, Agents and Docs were off the right edge even on wide screens, so the new Parent Corner admin was hard to find.

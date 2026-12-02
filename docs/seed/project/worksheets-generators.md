@@ -14,6 +14,14 @@ order: 5
 
 Each section has its own page below (generated from the code when the docs were seeded).
 
+## Review queue (Admin → Review queue)
+Generated sheets wait here as PENDING_REVIEW until an admin approves them. Nothing here is public.
+- **48 sheets per page**, oldest first. **Type of sheet** filter (with counts) narrows it to one section, e.g. only Counting.
+- **Select many:** tick a sheet's box (top-left of each card); **shift-click** another box to select everything in between; **Select all on this page**; then **Select all N waiting** (or **in <type>**) to include every page.
+- **Approve N** / **Reject N** act on the selection in one go (with a confirmation). Each card still has its own Approve / Reject / Edit.
+- **Safety rules are the same for one or many** (`src/lib/admin/publish-guard.ts`): Hindi sheets need their word lists reviewed (Admin → Hindi), How to Draw sheets need their drawing reviewed (Admin → Drawings; reviewing a drawing publishes its sheets). Sheets that can't be published yet are skipped and listed with the reason; the rest are published.
+- Code: `bulkReviewAction` in `src/lib/admin/actions.ts`, page `src/app/admin/review`, UI `src/components/admin/review-queue.tsx`.
+
 ## Languages
 
 - Content languages live in `src/config/languages.ts` (English and Hindi on; Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada listed but off). Adding one is a config change: no schema change.
