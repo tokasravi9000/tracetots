@@ -267,6 +267,16 @@ export async function getNewToday(options: { age?: string; limit?: number; langu
   return { isToday: false, items: latest.map(toCard) };
 }
 
+/** Published sheets by slug, as cards (Parent Corner article embeds). */
+export async function getWorksheetCards(slugs: string[]) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("worksheets");
+  if (!slugs.length) return [];
+  const rows = await db.worksheet.findMany({ where: { status: "PUBLISHED", slug: { in: slugs } }, select: cardSelect });
+  return rows.map(toCard);
+}
+
 // ───────── Detail ─────────
 
 export async function getWorksheetBySlug(slug: string) {

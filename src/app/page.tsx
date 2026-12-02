@@ -12,6 +12,8 @@ import { Alert } from "@/components/ui/alert";
 import { andika } from "@/lib/fonts";
 import { regionAlternates, regionLanguages, showsHindi } from "@/lib/region";
 import { getRegion } from "@/lib/region/server";
+import { getArticles } from "@/lib/articles/queries";
+import { ArticleGrid } from "@/components/articles/article-card";
 import { SkillTiles } from "@/components/skills/skill-tiles";
 import { WorkbookPages } from "@/components/skills/workbook-card";
 import { getSkillSections, getWorkbooks } from "@/lib/skills/queries";
@@ -90,6 +92,10 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
 
         <Suspense>
           <WorkbooksRow />
+        </Suspense>
+
+        <Suspense>
+          <ParentCornerRow />
         </Suspense>
 
         <section aria-labelledby="new-today" className="mt-16">
@@ -193,6 +199,28 @@ async function HowToDrawRow() {
 
 async function SkillsRow() {
   return <SkillTiles sections={await getSkillSections()} limit={5} />;
+}
+
+/** Latest Parent Corner articles (hidden until there are some). */
+async function ParentCornerRow() {
+  const articles = await getArticles({ languages: regionLanguages((await getRegion()).code), limit: 3 });
+  if (!articles.length) return null;
+  return (
+    <section aria-labelledby="parent-corner" className="mt-14">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 id="parent-corner" className="text-[1.8rem]">
+          From Parent Corner
+        </h2>
+        <Link href="/parents" className="text-crayon font-semibold underline underline-offset-2">
+          All articles
+        </Link>
+      </div>
+      <p className="text-pencil mt-1">Simple ideas for learning at home, with printables to match.</p>
+      <div className="mt-5">
+        <ArticleGrid articles={articles} />
+      </div>
+    </section>
+  );
 }
 
 async function WorkbooksRow() {

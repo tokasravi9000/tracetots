@@ -9,6 +9,7 @@ const eslintConfig = defineConfig([
   globalIgnores([
     "src/generated/**",
     "storage/**",
+    "public/tinymce/**",
     ".agents/**",
     ".claude/**",
     ".windsurf/**",

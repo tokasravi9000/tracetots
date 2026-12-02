@@ -15,6 +15,7 @@ const TABS = [
   { href: "/admin/supplies", label: "Supplies" },
   { href: "/admin/hindi", label: "Hindi" },
   { href: "/admin/drawings", label: "Drawings" },
+  { href: "/admin/parents", label: "Parent Corner" },
   { href: "/admin/agents", label: "Agents" },
   { href: "/admin/docs", label: "Docs" },
 ];

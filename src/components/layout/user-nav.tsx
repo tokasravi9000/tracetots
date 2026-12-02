@@ -10,11 +10,11 @@ export async function UserNav() {
   if (!user) {
     return (
       <nav aria-label="Account" className="flex items-center gap-1">
-        <Link href="/login" className="text-ink hover:text-crayon rounded-md px-1.5 py-2 font-semibold whitespace-nowrap sm:px-3">
+        <Link href="/login" className="text-ink hover:text-crayon rounded-md px-1.5 py-2 text-[0.9rem] font-semibold whitespace-nowrap sm:px-2.5">
           Sign in
         </Link>
         <span className="hidden sm:block">
-          <ButtonLink href="/register" className="min-h-10 px-4 whitespace-nowrap">
+          <ButtonLink href="/register" className="min-h-10 px-3.5 py-2 text-[0.9rem]! whitespace-nowrap">
             Create free account
           </ButtonLink>
         </span>

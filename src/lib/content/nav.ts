@@ -7,6 +7,7 @@ export const MAIN_NAV = [
   { href: "/make/name-tracing", label: "Name sheet" },
   { href: "/make/counting", label: "Counting sheet" },
   { href: "/new", label: "New" },
+  { href: "/parents", label: "Parent Corner" },
   { href: "/pricing", label: "Pricing" },
 ] as const;
 
@@ -55,6 +56,7 @@ export const FOOTER_NAV = [
   {
     title: "TraceTots",
     links: [
+      { href: "/parents", label: "Parent Corner" },
       { href: "/about", label: "About us" },
       { href: "/pricing", label: "Plans and prices" },
       { href: "/packs", label: "Packs" },

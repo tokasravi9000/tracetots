@@ -63,5 +63,5 @@ export default auth((req) => {
 
 export const config = {
   // Everything except static files, images and the auth/file APIs.
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)"],
+  matcher: ["/((?!api|_next/static|_next/image|tinymce/|favicon.ico|robots.txt|sitemap.xml).*)"],
 };

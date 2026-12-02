@@ -18,7 +18,7 @@ function useVisible<T extends object>(items: readonly T[]) {
 
 const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-const PRIMARY = "text-ink hover:text-crayon aria-[current=page]:text-crayon flex min-h-11 items-center rounded-md px-2 font-semibold whitespace-nowrap xl:px-2.5 aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8";
+const PRIMARY = "text-ink hover:text-crayon aria-[current=page]:text-crayon flex min-h-11 items-center rounded-md px-1.5 text-[0.9rem] font-semibold whitespace-nowrap xl:px-2.5 aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8";
 
 /**
  * Desktop bar: two menus and two links, so it fits from 1024 px.
@@ -31,7 +31,7 @@ export function MainNavLinks({ pathname = "" }: { pathname?: string }) {
   const inWorksheets = [...BROWSE_NAV, ...AGE_NAV, ...ACTIVITY_NAV].some((i) => i.href !== "/workbooks" && isActive(pathname, i.href));
   return (
     <nav aria-label="Main" className="hidden lg:block">
-      <ul className="flex items-center gap-1">
+      <ul className="flex items-center gap-0.5 xl:gap-1">
         <li>
           <NavDropdown pathname={pathname} label="Worksheets" active={inWorksheets} panelClass="w-[min(44rem,calc(100vw-2rem))] grid grid-cols-3 gap-4 p-3">
             <Column title="Browse">
@@ -75,6 +75,11 @@ export function MainNavLinks({ pathname = "" }: { pathname?: string }) {
               </Link>
             ))}
           </NavDropdown>
+        </li>
+        <li>
+          <Link href="/parents" aria-current={here("/parents")} className={PRIMARY}>
+            Parent Corner
+          </Link>
         </li>
         <li>
           <Link href="/pricing" aria-current={here("/pricing")} className={PRIMARY}>

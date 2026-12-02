@@ -61,7 +61,7 @@ export function NavDropdown({
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
-        className={`text-ink hover:text-crayon flex min-h-11 items-center gap-1 rounded-md px-2 font-semibold whitespace-nowrap xl:px-2.5 ${active ? "text-crayon" : ""} ${buttonClass}`}
+        className={`text-ink hover:text-crayon flex min-h-11 items-center gap-1 rounded-md px-1.5 text-[0.9rem] font-semibold whitespace-nowrap xl:px-2.5 ${active ? "text-crayon" : ""} ${buttonClass}`}
       >
         <span className={active ? "underline decoration-2 underline-offset-8" : ""}>{label}</span>
         <svg viewBox="0 0 12 12" className={`size-3 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true">

@@ -45,3 +45,6 @@ next-env.d.ts
 
 # local file storage (dev)
 /storage
+
+# self-hosted TinyMCE (copied from node_modules on install)
+/public/tinymce

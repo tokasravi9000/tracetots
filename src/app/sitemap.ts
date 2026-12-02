@@ -4,11 +4,13 @@ import { HINDI_GRADES, HINDI_PAGES } from "@/config/hindi-seo";
 import { REGION_CODES } from "@/config/regions";
 import { SKILL_SECTIONS } from "@/lib/generators";
 import { getPublicDrawings } from "@/lib/drawings/queries";
+import { getLiveArticleSlugs } from "@/lib/articles/queries";
+import { ARTICLE_TOPICS } from "@/config/parent-corner";
 
 const base = process.env.APP_URL ?? "http://localhost:3000";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [{ grades, categories, sections }, sheets, drawings] = await Promise.all([getTaxonomy(), getPublishedSlugs(), getPublicDrawings()]);
+  const [{ grades, categories, sections }, sheets, drawings, articles] = await Promise.all([getTaxonomy(), getPublishedSlugs(), getPublicDrawings(), getLiveArticleSlugs()]);
   const page = (path: string, priority: number, changeFrequency: "daily" | "weekly" | "monthly" = "weekly") => ({
     url: `${base}${path}`,
     changeFrequency,
@@ -29,6 +31,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...SKILL_SECTIONS.map((s) => page(`/skills/${s}`, 0.8)),
     page("/workbooks", 0.9),
     page("/how-to-draw", 0.9),
+    // Parent Corner
+    page("/parents", 0.8, "weekly"),
+    ...ARTICLE_TOPICS.filter((t) => articles.some((a) => a.topic === t.key)).map((t) => page(`/parents/topic/${t.key}`, 0.5)),
+    ...articles.map((a) => ({ ...page(`/parents/${a.slug}`, 0.7, "monthly"), lastModified: a.updatedAt })),
     ...drawings.map((d) => page(`/how-to-draw/${d.slug}`, 0.8)),
     // Hindi landing pages (their titles carry the Hindi + English keywords; sitemaps have no keyword field).
     page("/hindi", 0.9, "daily"),

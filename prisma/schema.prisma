@@ -170,6 +170,7 @@ model User {
   usage          UsageCounter[]
   schoolMembers  SchoolMember[]
   docPages       DocPage[]       @relation("DocEditor")
+  articles       Article[]       @relation("ArticleEditor")
   docRevisions   DocRevision[]   @relation("DocRevisionAuthor")
   agentRuns      AgentRun[]      @relation("AgentRunUser")
   childGrade     Grade?          @relation("UserChildGrade", fields: [childGradeId], references: [id], onDelete: SetNull)
@@ -938,4 +939,50 @@ enum AgentTaskStatus {
   OPEN
   DONE
   DISMISSED
+}
+
+// ───────── Parent Corner (articles) ─────────
+
+enum ArticleStatus {
+  DRAFT
+  PUBLISHED
+}
+
+/// A Parent Corner article. Public when status = PUBLISHED and publishedAt <= now
+/// (a future publishedAt schedules it). No comments, nothing about readers is stored.
+model Article {
+  id            String        @id @default(cuid())
+  slug          String        @unique
+  title         String
+  /// Short summary: shown on cards and used as the meta description.
+  excerpt       String
+  /// Sanitised HTML from the TinyMCE editor. A paragraph holding only [[worksheet:slug]],
+  /// [[pack:slug]], [[workbook:slug]] or [[drawing:slug]] becomes a card.
+  body          String        @default("")
+  /// Optional title for Google (otherwise "<title> – Parent Corner").
+  seoTitle      String?
+  /// Optional description for Google (otherwise the excerpt).
+  seoDescription String?
+  /// Words the article should rank for. Used for the editor's checks only (no meta keywords tag).
+  focusKeywords String[]      @default([])
+  /// Topic key from src/config/parent-corner.ts
+  topic         String
+  /// "en" or "hi" (Hindi articles are listed for visitors in India only).
+  language      String        @default("en")
+  /// Storage key of the cover image (articles/…), served by /api/articles/images/…
+  coverKey      String?
+  coverAlt      String        @default("")
+  /// Byline shown on the page, e.g. "TraceTots team". An adult author; never a child's name.
+  authorName    String        @default("TraceTots team")
+  status        ArticleStatus @default(DRAFT)
+  publishedAt   DateTime?
+  readMinutes   Int           @default(1)
+  updatedById   String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  updatedBy User? @relation("ArticleEditor", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@index([status, publishedAt])
+  @@index([topic, status, publishedAt])
 }

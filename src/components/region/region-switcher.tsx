@@ -59,7 +59,7 @@ export function RegionSwitcher({ placement = "header" }: { placement?: "header" 
         className={`flex min-h-11 items-center gap-1.5 rounded-lg px-2 font-semibold hover:text-crayon ${placement === "header" ? "border-edge border-2" : "border-edge border-2 bg-sheet"} ${pending ? "opacity-70" : ""}`}
       >
         {r ? <Flag code={r.code} /> : <span className="h-4 w-6 rounded-[2px] bg-edge" aria-hidden="true" />}
-        <span className={placement === "header" ? "hidden sm:inline lg:hidden xl:inline" : ""}>{r?.short ?? "Region"}</span>
+        {placement === "header" ? null : <span>{r?.short ?? "Region"}</span>}
         <svg viewBox="0 0 12 12" className="size-3" aria-hidden="true">
           <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
