@@ -17,7 +17,7 @@ export function SiteFooter() {
             </span>
           </div>
           <p className="text-pencil max-w-xs">
-            Printable worksheets for ages 3 to 6. No ads and no trackers. Some supply links earn us a small commission.
+            Printable worksheets for ages 3 to 6. No ads. Some supply links earn us a small commission.
           </p>
           <div className="flex items-center gap-2">
             <span className="text-pencil">Region:</span>

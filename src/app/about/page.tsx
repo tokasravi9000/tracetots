@@ -26,7 +26,7 @@ export default function AboutPage() {
           begin and letters shaped the way schools teach them.
         </li>
         <li>
-          <strong>Respect families.</strong> No ads, no trackers and no children’s data. A child’s name is used only to
+          <strong>Respect families.</strong> No ads and no children’s data; analytics only if you allow it. A child’s name is used only to
           draw their sheet, and is never saved.
         </li>
         <li>

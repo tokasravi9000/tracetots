@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <ProsePage title="Privacy notice" updated="18 November 2026" draft>
       <p>
         TraceTots is for parents and teachers. We collect as little as we can, we never sell your data, and we don’t use
-        advertising or tracking tools.
+        advertising. With your permission we use Google Analytics to count visits.
       </p>
 
       <h2>What we collect</h2>
@@ -81,7 +81,8 @@ export default function PrivacyPage() {
 
       <h2>Cookies</h2>
       <p>
-        We only use cookies that keep you signed in. Read the <Link href="/cookies">cookie notice</Link>.
+        We use cookies that keep you signed in and, only if you allow it, Google Analytics cookies. Read the{" "}
+        <Link href="/cookies">cookie notice</Link>.
       </p>
     </ProsePage>
   );

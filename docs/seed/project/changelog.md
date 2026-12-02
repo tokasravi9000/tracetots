@@ -4,6 +4,14 @@ order: 13
 ---
 Newest first. Each entry: date, what changed, why.
 
+## 2026-12-02: Google Tag Manager with a cookie choice
+- **What:** the Google tag (GTM-PR32MBTJ, `src/lib/analytics/consent.ts`) is in `<head>` on every page, with Google consent mode: analytics is off (`analytics_storage: denied`) until the visitor clicks **Allow analytics** in the new cookie banner; advertising storage is always denied. The choice is kept in local storage (`tt-cookie-consent`) and can be changed on `/cookies`. Cookie, privacy, About and footer text no longer say "no tracking".
+- **Why:** asked to add the Google tag. UK/EU rules need a yes before analytics cookies, and the site's "no trackers" promise would otherwise be untrue.
+
+## 2026-12-02: Blank handwriting paper generator
+- **What:** new maker at `/make/blank-paper`: printable lined paper in four line sizes, dashed middle line, tail line or plain two lines, name/date or picture box at the top, blue or grey lines, margin on/off, A4 or US Letter, with a live preview. Free with no sign-in or monthly quota (rate-limited). Linked from the "Make a sheet" menu, phone menu, footer, home page and sitemap. See [[worksheets-generators]].
+- **Why:** asked for a blank handwriting paper generator; it's a common search for parents and teachers and needs no personal data, so it doesn't need an account.
+
 ## 2026-12-02: Review queue: select many and approve at once
 - **What:** checkboxes on every sheet, shift-click ranges, "Select all on this page" and "Select all N waiting", then **Approve N** / **Reject N** in one click. The queue shows 48 sheets per page with a "Type of sheet" filter (it used to load all ~600 with images). Bulk and single approve now share one safety check (`publish-guard.ts`), which also blocks How to Draw sheets whose drawing isn't reviewed (single approve and the edit form only checked Hindi lists before). Skipped sheets are summarised with the reason.
 - **Why:** approving sheets one by one was slow; the drawing check closes a gap in the "review drawings before publishing" rule.

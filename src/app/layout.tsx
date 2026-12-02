@@ -3,6 +3,7 @@ import { Atkinson_Hyperlegible, Baloo_2, Noto_Sans_Devanagari } from "next/font/
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { CookieNotice } from "@/components/layout/cookie-notice";
+import { CONSENT_BOOT } from "@/lib/analytics/consent";
 import "./globals.css";
 
 // Baloo 2 also covers Devanagari, so Hindi headings match the English ones.
@@ -32,6 +33,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${baloo.variable} ${atkinson.variable} ${devanagari.variable} h-full antialiased`}>
+      <head>
+        {/* Google tag (Tag Manager). Consent defaults first: analytics only after "Allow analytics". */}
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_BOOT }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
