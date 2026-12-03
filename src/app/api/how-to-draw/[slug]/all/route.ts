@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth/dal";
 import { getEntitlements } from "@/lib/billing/entitlements";
 import { checkLimit } from "@/lib/rate-limit";
 import { storage } from "@/lib/storage";
+import { recordDownloads } from "@/lib/worksheets/downloads";
 import { FORMAT_KEYS } from "@/lib/generators/how-to-draw";
 
 /** Every published format of one drawing as one PDF. Premium only. */
@@ -29,7 +30,7 @@ export async function GET(request: Request, { params }: RouteContext<"/api/how-t
     const src = await PDFDocument.load(bytes);
     for (const p of await out.copyPages(src, src.getPageIndices())) out.addPage(p);
   }
-  await db.download.createMany({ data: sheets.map((s) => ({ userId: user.id, worksheetId: s.id, kind: "LIBRARY" as const, paperSize: paper })) });
+  await recordDownloads(user, sheets.map((s) => ({ worksheetId: s.id, kind: "LIBRARY" as const, paperSize: paper })));
   return new NextResponse(new Uint8Array(await out.save()), {
     headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="tracetots-how-to-draw-${slug}-${paper.toLowerCase()}.pdf"`, "Cache-Control": "private, no-store" },
   });

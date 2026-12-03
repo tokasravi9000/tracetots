@@ -19,6 +19,7 @@
     "art:check": "tsx --conditions=react-server scripts/art-check.ts",
     "billing:simulate": "tsx --conditions=react-server scripts/billing-simulate.ts",
     "docs:seed": "tsx --conditions=react-server scripts/docs-seed.ts",
+    "reports:seed": "tsx --conditions=react-server scripts/reports-seed.ts",
     "agent:run": "tsx --conditions=react-server scripts/agent-run.ts",
     "test": "tsx --conditions=react-server --test 'src/**/*.test.ts'",
     "sheets:rebuild": "tsx --conditions=react-server scripts/rebuild-files.ts",

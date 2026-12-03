@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/page-intro";
 import { DownloadPanel } from "@/components/sheets/download-panel";
+import { ViewPing } from "@/components/sheets/view-ping";
 import { SheetGrid, TINT_BG } from "@/components/sheets/sheet-thumb";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { isSaved } from "@/lib/worksheets/user-queries";
@@ -126,6 +127,7 @@ async function WorksheetContent({ params }: Pick<PageProps<"/worksheet/[slug]">,
           </h1>
           {sheet.subtitle ? <p className="font-display mt-1 text-[1.25rem] font-semibold">{sheet.subtitle}</p> : null}
           <p className="text-pencil mt-3 text-[1.12rem]">{sheet.description}</p>
+          <ViewPing worksheetId={sheet.id} />
           <div className="mt-6">
             <Suspense fallback={<div className="h-36" />}>
               <DownloadArea sheet={sheet} />

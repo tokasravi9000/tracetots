@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth/dal";
 import { getEntitlements } from "@/lib/billing/entitlements";
 import { checkLimit } from "@/lib/rate-limit";
 import { storage } from "@/lib/storage";
+import { recordDownloads } from "@/lib/worksheets/downloads";
 
 /** The whole pack as one PDF. Owners and Premium/School members only (checked here). */
 export async function GET(request: Request, { params }: RouteContext<"/api/packs/[slug]/download">) {
@@ -31,7 +32,7 @@ export async function GET(request: Request, { params }: RouteContext<"/api/packs
     const src = await PDFDocument.load(bytes);
     for (const p of await out.copyPages(src, src.getPageIndices())) out.addPage(p);
   }
-  await db.download.createMany({ data: pack.items.map((i) => ({ userId: user.id, worksheetId: i.worksheet.id, kind: "LIBRARY" as const, paperSize: paper })) });
+  await recordDownloads(user, pack.items.filter((i) => i.worksheet.status === "PUBLISHED").map((i) => ({ worksheetId: i.worksheet.id, kind: "LIBRARY" as const, paperSize: paper })));
   return new NextResponse(new Uint8Array(await out.save()), {
     headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="tracetots-${pack.slug}-${paper.toLowerCase()}.pdf"`, "Cache-Control": "private, no-store" },
   });

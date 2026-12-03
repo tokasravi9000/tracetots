@@ -5,12 +5,13 @@ import { usePathname } from "next/navigation";
 
 const TABS = [
   { href: "/admin", label: "Stats", exact: true },
+  { href: "/admin/reports", label: "Reports" },
   { href: "/admin/worksheets", label: "Worksheets" },
   { href: "/admin/worksheets/new", label: "Upload", exact: true },
   { href: "/admin/review", label: "Review queue" },
   { href: "/admin/generate", label: "Generate" },
   { href: "/admin/billing", label: "Billing" },
-  { href: "/admin/prices", label: "Plans & prices" },
+  { href: "/admin/prices", label: "Prices" },
   { href: "/admin/packs", label: "Packs" },
   { href: "/admin/supplies", label: "Supplies" },
   { href: "/admin/hindi", label: "Hindi" },
@@ -40,7 +41,7 @@ export function AdminTabs({ pending, pathname = "" }: { pending?: number; pathna
               <Link
                 href={t.href}
                 aria-current={active ? "page" : undefined}
-                className={`-mb-0.5 flex min-h-11 items-center gap-1.5 border-b-[3px] px-1.5 text-[0.82rem] font-semibold whitespace-nowrap xl:px-2.5 xl:text-[0.85rem] ${active ? "border-crayon text-crayon" : "text-pencil hover:text-ink border-transparent"}`}
+                className={`-mb-0.5 flex min-h-11 items-center gap-1.5 border-b-[3px] px-[5px] text-[0.82rem] font-semibold whitespace-nowrap xl:px-2 xl:text-[0.85rem] ${active ? "border-crayon text-crayon" : "text-pencil hover:text-ink border-transparent"}`}
               >
                 {t.label}
                 {t.href === "/admin/review" && pending ? (

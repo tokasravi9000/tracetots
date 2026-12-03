@@ -152,6 +152,8 @@ model User {
   childGradeId      String?
   /// Bumped on password reset / "sign out everywhere" to invalidate existing JWTs.
   sessionVersion    Int       @default(0)
+  /// Last successful sign-in (password or Google). Sessions last 30 days, so this is not "last visit".
+  lastLoginAt       DateTime?
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 
@@ -174,6 +176,8 @@ model User {
   docRevisions   DocRevision[]   @relation("DocRevisionAuthor")
   agentRuns      AgentRun[]      @relation("AgentRunUser")
   childGrade     Grade?          @relation("UserChildGrade", fields: [childGradeId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
 }
 
 // Auth.js adapter models (field names must match @auth/prisma-adapter).
@@ -355,6 +359,8 @@ model Worksheet {
   generationParams   Json?
   publishedAt        DateTime?
   downloadCount      Int             @default(0)
+  /// Page views of /worksheet/<slug> (counted once per browser tab session, see ViewPing).
+  viewCount          Int             @default(0)
   createdById        String?
   createdAt          DateTime        @default(now())
   updatedAt          DateTime        @updatedAt
@@ -418,11 +424,14 @@ model Download {
   worksheetId String?
   kind        DownloadKind @default(LIBRARY)
   paperSize   PaperSize    @default(A4)
+  /// Region of the user when they downloaded ("uk" | "us" | "eu" | "in"), for the admin reports.
+  region      String?
   createdAt   DateTime     @default(now())
 
   user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   worksheet Worksheet? @relation(fields: [worksheetId], references: [id], onDelete: SetNull)
 
+  @@index([createdAt])
   @@index([userId, createdAt])
   @@index([worksheetId, createdAt])
 }

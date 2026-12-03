@@ -101,7 +101,10 @@ export const { handlers, auth, signIn, signOut, unstable_update } = NextAuth({
   },
   events: {
     async signIn({ user }) {
-      if (user.id) await syncRegion(user.id);
+      if (!user.id) return;
+      await syncRegion(user.id);
+      // For the admin Users report ("last sign-in"). Never blocks signing in.
+      await db.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } }).catch(() => {});
     },
     async linkAccount({ user }) {
       // OAuth (Google) proves the email. If this account was created with a password

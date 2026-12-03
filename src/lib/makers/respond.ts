@@ -1,7 +1,6 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import type { z } from "zod";
-import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { checkLimit } from "@/lib/rate-limit";
 import { renderPdf } from "@/lib/sheets/render-pdf";
@@ -9,6 +8,7 @@ import type { SheetDoc } from "@/lib/sheets/doc";
 import type { DownloadKind } from "@/generated/prisma/enums";
 import { consumeMakerQuota, getEntitlements, refundMakerQuota } from "@/lib/billing/entitlements";
 import { applySchoolFooter } from "@/lib/billing/school-footer";
+import { recordDownloads } from "@/lib/worksheets/downloads";
 
 /**
  * Shared handler for the sheet makers: checks login, rate limit and the monthly
@@ -49,7 +49,7 @@ export async function makerResponse<S extends z.ZodType>(
     throw e;
   }
   const { filename, doc } = built;
-  await db.download.create({ data: { userId: user.id, kind, paperSize: doc.paper } });
+  await recordDownloads(user, [{ kind, paperSize: doc.paper }]);
   const remaining = ent.makerLimit === null ? null : Math.max(0, ent.makerLimit - ent.makerUsed[kind] - 1);
 
   return new NextResponse(new Uint8Array(pdf), {
