@@ -21,4 +21,6 @@ export const storage: StorageDriver =
 export const storageKeys = {
   worksheetPdf: (worksheetId: string, paper: "A4" | "LETTER") => `worksheets/${worksheetId}/sheet-${paper.toLowerCase()}.pdf`,
   worksheetPreview: (worksheetId: string, ext: string) => `worksheets/${worksheetId}/preview.${ext}`,
+  /** "Download as image" PNG, made on first request (see src/lib/worksheets/image.ts). */
+  worksheetImage: (worksheetId: string, paper: "A4" | "LETTER") => `worksheets/${worksheetId}/sheet-${paper.toLowerCase()}.png`,
 };

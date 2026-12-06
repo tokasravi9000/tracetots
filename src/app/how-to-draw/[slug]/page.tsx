@@ -134,6 +134,7 @@ async function Download({ sheet }: { sheet: PublicDrawing["sheets"][number] }) {
       paperSizes={["A4", "LETTER"]}
       initiallySaved={saved}
       isPremium={sheet.isPremium}
+      imageDownload={sheet.imageDownload}
       packs={[]}
     />
   );

@@ -9,6 +9,15 @@ order: 5
 3. `spec(input).build(paper)` draws a `SheetDoc`; `runGenerator` renders A4 + Letter PDFs and a PNG preview.
 4. **Generation jobs** (`src/lib/generation/runner.ts`) process plans in batches of 20, driven by the cron route `/api/cron/generate`, the admin progress page or `npm run generate:bulk`.
 5. Downloaded PDFs have **no logo, footer or watermark** (free and paid). Only the website preview image is watermarked (`src/lib/sheets/preview.ts`). School members can add their own school name and logo (`applySchoolFooter`).
+
+### Download as image (PNG)
+
+Worksheet and How to Draw pages show **Download as image (PNG)** under "Download sheet" for one-page template sheets (`canDownloadImage` in `src/lib/worksheets/image-rules.ts`: source `TEMPLATE`, saved generation inputs, 1 page). Uploaded sheets and multi-page workbooks stay PDF only.
+
+- Same route and rules as the PDF: `POST /api/worksheets/<id>/download` with `format: "png"` (sign-in, confirmed email, rate limit, Premium/pack check). It is recorded in `Download` like a PDF download (there is no format column).
+- The PNG is drawn from the same page as the PDF (same generator, inputs and paper; US spelling on Letter), at 200 dpi (A4 1654 × 2339 px, about 75–230 KB), no watermark. Code: `src/lib/worksheets/image.ts`, `sheetPng()` in `src/lib/sheets/preview.ts`.
+- Made on the first request and kept at `worksheets/<id>/sheet-a4.png` / `sheet-letter.png`. It is deleted (and redrawn next time) when the sheet is rebuilt (`npm run sheets:rebuild`), when an admin uploads a new PDF for it, or when the sheet is deleted.
+- If the sheet can't be redrawn exactly as published (inputs changed, unreviewed Hindi list, failed quality check), the route answers "This sheet can only be downloaded as a PDF." and nothing is recorded.
 6. After changing how sheets are drawn, run `npm run sheets:rebuild` (or `-- --section=<slug>`) to re-render stored PDFs and previews in place. Uploaded sheets are never touched.
 7. `isPremiumSheet` (`src/lib/generators/premium.ts`) marks about 1 in 5 sheets Premium; the basics always stay free.
 

@@ -7,6 +7,7 @@ import { PDFDocument } from "pdf-lib";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { storage, storageKeys } from "@/lib/storage";
+import { clearWorksheetImages } from "@/lib/worksheets/image";
 import { imageInfo, watermarkImage } from "@/lib/sheets/preview";
 import { MAX_IMAGE_BYTES, MAX_PDF_BYTES, slugify, worksheetMetaSchema } from "@/lib/validation/admin";
 import type { ActionResult } from "@/lib/validation/auth";
@@ -129,6 +130,7 @@ export async function deleteWorksheetAction(id: unknown): Promise<ActionResult> 
   for (const key of [sheet.previewImageKey, ...sheet.files.map((f) => f.fileKey)]) {
     await storage.delete(key).catch((e) => console.error("Could not delete file", key, e));
   }
+  await clearWorksheetImages(parsed.data).catch((e) => console.error("Could not delete images", e));
   refresh(sheet.slug);
   return { ok: true };
 }
@@ -280,6 +282,8 @@ export async function saveWorksheetAction(form: FormData): Promise<ActionResult 
       create: { worksheetId: sheet.id, paperSize: paper, fileKey: key, sizeBytes: file.size },
     });
   }
+  // A new PDF makes any stored "Download as image" PNG out of date.
+  if (existing && (pdfA4 || pdfLetter)) await clearWorksheetImages(sheet.id).catch(() => {});
   if (previewPng) {
     const key = storageKeys.worksheetPreview(sheet.id, "png");
     await storage.put(key, previewPng.png, { contentType: "image/png" });

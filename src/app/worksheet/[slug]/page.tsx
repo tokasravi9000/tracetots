@@ -190,6 +190,7 @@ async function DownloadArea({ sheet }: { sheet: WorksheetDetail }) {
       paperSizes={sheet.paperSizes}
       initiallySaved={saved}
       isPremium={sheet.isPremium}
+      imageDownload={sheet.imageDownload}
       packs={sheet.packs}
     />
   );

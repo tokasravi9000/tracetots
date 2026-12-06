@@ -3,6 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/lib/db";
 import { loadDrawings } from "./data";
 import { FORMATS, FORMAT_KEYS, type DrawFormat } from "@/lib/generators/how-to-draw";
+import { canDownloadImage } from "@/lib/worksheets/image-rules";
 
 export type PublicDrawing = {
   slug: string;
@@ -15,7 +16,7 @@ export type PublicDrawing = {
   viewBox: [number, number, number, number];
   /** Per step: path data and whether it is a solid dot. Used by the step player. */
   steps: { d: string; dot: boolean }[][];
-  sheets: { id: string; slug: string; format: DrawFormat; formatName: string; isPremium: boolean; previewWidth: number; previewHeight: number }[];
+  sheets: { id: string; slug: string; format: DrawFormat; formatName: string; isPremium: boolean; previewWidth: number; previewHeight: number; imageDownload: boolean }[];
 };
 
 /** Reviewed drawings that have published sheets (what the public pages show). */
@@ -27,7 +28,7 @@ export async function getPublicDrawings(): Promise<PublicDrawing[]> {
     loadDrawings(true),
     db.worksheet.findMany({
       where: { status: "PUBLISHED", section: { slug: "how-to-draw" } },
-      select: { id: true, slug: true, isPremium: true, previewWidth: true, previewHeight: true, generationParams: true },
+      select: { id: true, slug: true, isPremium: true, previewWidth: true, previewHeight: true, generationParams: true, source: true, pageCount: true },
     }),
   ]);
   return drawings
@@ -36,7 +37,7 @@ export async function getPublicDrawings(): Promise<PublicDrawing[]> {
       const own = sheets
         .map((s) => ({ s, p: s.generationParams as { theme?: string; variant?: string } | null }))
         .filter(({ p }) => p?.theme === d.slug && FORMAT_KEYS.includes(p.variant as DrawFormat))
-        .map(({ s, p }) => ({ id: s.id, slug: s.slug, format: p!.variant as DrawFormat, formatName: FORMATS[p!.variant as DrawFormat].name, isPremium: s.isPremium, previewWidth: s.previewWidth, previewHeight: s.previewHeight }))
+        .map(({ s, p }) => ({ id: s.id, slug: s.slug, format: p!.variant as DrawFormat, formatName: FORMATS[p!.variant as DrawFormat].name, isPremium: s.isPremium, previewWidth: s.previewWidth, previewHeight: s.previewHeight, imageDownload: canDownloadImage(s) }))
         .sort((a, b) => FORMAT_KEYS.indexOf(a.format) - FORMAT_KEYS.indexOf(b.format));
       return {
         slug: d.slug,

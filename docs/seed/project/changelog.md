@@ -4,6 +4,10 @@ order: 13
 ---
 Newest first. Each entry: date, what changed, why.
 
+## 2026-12-06: Download as image (PNG)
+- **What:** worksheet and How to Draw pages have **Download as image (PNG)** under "Download sheet" for one-page template sheets (about 2,215 of 2,220). It uses the same download route and rules as the PDF (`format: "png"`), counts as a download, and returns a clean 200 dpi PNG drawn from the same page as the PDF, stored after the first request. Uploaded sheets and multi-page workbooks stay PDF only. Stored PNGs are cleared on rebuild, PDF re-upload and delete. `paperDoc()` and `specReviewed()` in `src/lib/generators/common.ts` are now shared by the PDF and the image. See [[worksheets-generators]].
+- **Why:** asked for a download-as-image option, e.g. for parents who print from a phone or share a sheet in a chat. Drawn from the template (not by converting the PDF) so no new packages were needed.
+
 ## 2026-12-06: Pinterest domain verification
 - **What:** `p:domain_verify` meta tag added through `verification.other` in the root metadata (`src/app/layout.tsx`), so it is on every page including the home page. See [[seo]].
 - **Why:** asked to verify tracetots.in with Pinterest.

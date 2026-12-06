@@ -10,7 +10,7 @@ import { ensureShaper } from "@/lib/sheets/devanagari";
 import { listsReviewed, type HindiListKey } from "@/lib/hindi/data";
 import { sheetPreviewPng } from "@/lib/sheets/preview";
 import { loadArt, type Art } from "@/lib/art/library";
-import type { AgeGroup, Difficulty, GeneratedSheet, GenerateInput, Generator } from "./types";
+import type { AgeGroup, Difficulty, GeneratedSheet, GenerateInput, Generator, SheetSpec } from "./types";
 
 // ───────── Determinism ─────────
 
@@ -98,14 +98,23 @@ export function americanize(doc: SheetDoc): SheetDoc {
   return { ...doc, items: doc.items.map((it) => (it.type === "text" ? { ...it, text: spell(it.text, "en-US") } : it)) };
 }
 
+/** The page for one paper size, exactly as the PDF draws it. */
+export function paperDoc(gen: Generator, spec: SheetSpec, paper: PaperSize): SheetDoc {
+  // US Letter files are for the USA region: American spelling on English sheets (colour → color).
+  return paper === "LETTER" && (gen.language ?? "en") === "en" ? americanize(spec.build("LETTER")) : spec.build(paper);
+}
+
+/** False while the sheet uses content that is not reviewed yet (e.g. an unreviewed Hindi list). */
+export const specReviewed = (spec: SheetSpec) =>
+  (spec.reviewed ?? true) && (spec.reviewLists ? listsReviewed(spec.reviewLists as HindiListKey[]) : true);
+
 /** Runs a generator for one input: builds A4 + Letter PDFs and a watermarked preview, then validates them. */
 export async function runGenerator(gen: Generator, input: GenerateInput): Promise<GeneratedSheet> {
   await ensureShaper(); // Hindi text and letters are shaped with HarfBuzz
   await gen.prepare?.();
   const spec = gen.spec(input);
-  const a4 = spec.build("A4");
-  // US Letter files are for the USA region: American spelling on English sheets (colour → color).
-  const letter = (gen.language ?? "en") === "en" ? americanize(spec.build("LETTER")) : spec.build("LETTER");
+  const a4 = paperDoc(gen, spec, "A4");
+  const letter = paperDoc(gen, spec, "LETTER");
   const [pdf, pdfLetter] = await Promise.all([
     renderPdf([a4], { title: spec.title }),
     renderPdf([letter], { title: (gen.language ?? "en") === "en" ? spell(spec.title, "en-US") : spec.title }),
@@ -138,7 +147,7 @@ export async function runGenerator(gen: Generator, input: GenerateInput): Promis
     subject: gen.subject,
     section: gen.section,
     difficulty: input.difficulty,
-    reviewed: (spec.reviewed ?? true) && (spec.reviewLists ? listsReviewed(spec.reviewLists as HindiListKey[]) : true),
+    reviewed: specReviewed(spec),
     comboHash: comboHash(gen.section, input),
     params: { section: gen.section, ...input, ...(spec.reviewLists ? { reviewLists: spec.reviewLists } : {}) },
   };

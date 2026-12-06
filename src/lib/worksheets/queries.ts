@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/lib/db";
 import type { Prisma } from "@/generated/prisma/client";
+import { canDownloadImage } from "./image-rules";
 
 /**
  * Public, cacheable worksheet queries. Everything here only returns PUBLISHED
@@ -292,6 +293,8 @@ export async function getWorksheetBySlug(slug: string) {
       pageCount: true,
       downloadCount: true,
       categoryId: true,
+      source: true,
+      generationParams: true,
       grades: {
         select: { id: true, slug: true, name: true, minAge: true, maxAge: true },
         orderBy: { sortOrder: "asc" },
@@ -318,6 +321,7 @@ export async function getWorksheetBySlug(slug: string) {
     skills: w.skills,
     tags: w.tags,
     paperSizes: w.files.map((f) => f.paperSize),
+    imageDownload: canDownloadImage(w),
   };
 }
 

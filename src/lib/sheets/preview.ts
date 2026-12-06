@@ -25,9 +25,9 @@ function watermark(width: number, height: number) {
   return `<g transform="rotate(-28 ${width / 2} ${height / 2})" font-family="Andika" font-weight="700" font-size="${size.toFixed(1)}" fill="#1F4FD1" fill-opacity="0.11">${rows.join("")}</g>`;
 }
 
-function toPng(svg: string) {
+function toPng(svg: string, width = PREVIEW_WIDTH) {
   const resvg = new Resvg(svg, {
-    fitTo: { mode: "width", value: PREVIEW_WIDTH },
+    fitTo: { mode: "width", value: width },
     background: "#ffffff",
     font: { fontFiles: FONT_FILES, loadSystemFonts: false, defaultFontFamily: "Andika" },
   });
@@ -39,6 +39,12 @@ function toPng(svg: string) {
 export function sheetPreviewPng(doc: SheetDoc) {
   const svg = renderSvg(outlineText(doc), { pixelWidth: PREVIEW_WIDTH });
   return toPng(svg.replace("</svg>", `${watermark(doc.width, doc.height)}</svg>`));
+}
+
+/** Clean PNG of a generated sheet (no watermark) at the given dots per inch: the "Download as image" file. */
+export function sheetPng(doc: SheetDoc, dpi: number) {
+  const width = Math.round((doc.width / 72) * dpi);
+  return toPng(renderSvg(outlineText(doc), { pixelWidth: width }), width);
 }
 
 /** Watermarks an uploaded preview image (PNG / JPEG / WebP). */

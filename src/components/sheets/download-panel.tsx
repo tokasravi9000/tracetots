@@ -7,6 +7,7 @@ import { toggleFavoriteAction } from "@/lib/worksheets/actions";
 import { Button } from "@/components/ui/button";
 
 type Paper = "A4" | "LETTER";
+type Format = "pdf" | "png";
 
 type Props = {
   worksheetId: string;
@@ -16,40 +17,45 @@ type Props = {
   paperSizes: Paper[];
   initiallySaved: boolean;
   isPremium: boolean;
+  /** Offer "Download as image (PNG)" next to the PDF. */
+  imageDownload: boolean;
   /** Packs that include this sheet (for the upgrade prompt). */
   packs: { slug: string; title: string }[];
 };
 
 const loginUrl = (returnTo: string) => `/login?callbackUrl=${encodeURIComponent(returnTo)}`;
 
-/** Paper choice, "Download sheet" and "Save". Starts the download automatically after sign-in. */
-export function DownloadPanel({ worksheetId, slug, signedIn, defaultPaper, paperSizes, initiallySaved, isPremium, packs }: Props) {
+/** Paper choice, "Download sheet", "Download as image" and "Save". Starts the download automatically after sign-in. */
+export function DownloadPanel({ worksheetId, slug, signedIn, defaultPaper, paperSizes, initiallySaved, isPremium, imageDownload, packs }: Props) {
   const [upgrade, setUpgrade] = useState(false);
   const router = useRouter();
   const params = useSearchParams();
   const requested = params.get("download");
+  const requestedFormat: Format = params.get("as") === "png" && imageDownload ? "png" : "pdf";
   const [paper, setPaper] = useState<Paper>(requested === "LETTER" || requested === "A4" ? requested : defaultPaper);
   const [status, setStatus] = useState<{ tone: "info" | "error"; text: string }>();
-  const [downloading, setDownloading] = useState(false);
+  const [downloading, setDownloading] = useState<Format | null>(null);
   const [saved, setSaved] = useState(initiallySaved);
   const [saving, startSaving] = useTransition();
   const autoStarted = useRef(false);
 
-  async function download(size: Paper) {
+  async function download(size: Paper, format: Format = "pdf") {
+    // Where to come back to after sign-in, so the same download starts by itself.
+    const returnTo = `/worksheet/${slug}?download=${size}${format === "png" ? "&as=png" : ""}`;
     if (!signedIn) {
-      router.push(loginUrl(`/worksheet/${slug}?download=${size}`));
+      router.push(loginUrl(returnTo));
       return;
     }
-    setDownloading(true);
+    setDownloading(format);
     setStatus(undefined);
     try {
       const res = await fetch(`/api/worksheets/${worksheetId}/download`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ paper: size }),
+        body: JSON.stringify({ paper: size, format }),
       });
       const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
-      if (res.status === 401) return router.push(loginUrl(`/worksheet/${slug}?download=${size}`));
+      if (res.status === 401) return router.push(loginUrl(returnTo));
       if (res.status === 402) {
         setUpgrade(true);
         return;
@@ -60,7 +66,7 @@ export function DownloadPanel({ worksheetId, slug, signedIn, defaultPaper, paper
     } catch (e) {
       setStatus({ tone: "error", text: e instanceof Error ? e.message : "Download failed. Please try again." });
     } finally {
-      setDownloading(false);
+      setDownloading(null);
     }
   }
 
@@ -69,7 +75,7 @@ export function DownloadPanel({ worksheetId, slug, signedIn, defaultPaper, paper
     if (!requested || !signedIn || autoStarted.current) return;
     autoStarted.current = true;
     router.replace(`/worksheet/${slug}`, { scroll: false });
-    void download(requested === "LETTER" ? "LETTER" : "A4");
+    void download(requested === "LETTER" ? "LETTER" : "A4", requestedFormat);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [requested, signedIn]);
 
@@ -109,7 +115,7 @@ export function DownloadPanel({ worksheetId, slug, signedIn, defaultPaper, paper
         </fieldset>
       ) : null}
       <div className="flex flex-wrap gap-3">
-        <Button type="button" onClick={() => download(paper)} pending={downloading} className="min-w-48">
+        <Button type="button" onClick={() => download(paper)} pending={downloading === "pdf"} disabled={downloading === "png"} className="min-w-48">
           <DownloadIcon />
           Download sheet
         </Button>
@@ -118,6 +124,19 @@ export function DownloadPanel({ worksheetId, slug, signedIn, defaultPaper, paper
           {saved ? "Saved" : "Save"}
         </Button>
       </div>
+      {imageDownload ? (
+        <p className="-mt-1">
+          <button
+            type="button"
+            onClick={() => download(paper, "png")}
+            disabled={downloading !== null}
+            aria-busy={downloading === "png"}
+            className="text-crayon font-semibold underline underline-offset-2 hover:text-crayon-dark disabled:opacity-60"
+          >
+            {downloading === "png" ? "Preparing the image…" : "Download as image (PNG)"}
+          </button>
+        </p>
+      ) : null}
       {!signedIn ? (
         <p className="text-pencil text-[0.95rem]">
           {isPremium
