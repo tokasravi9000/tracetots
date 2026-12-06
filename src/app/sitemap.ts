@@ -6,6 +6,7 @@ import { SKILL_SECTIONS } from "@/lib/generators";
 import { getPublicDrawings } from "@/lib/drawings/queries";
 import { getLiveArticleSlugs } from "@/lib/articles/queries";
 import { ARTICLE_TOPICS } from "@/config/parent-corner";
+import { MATHS_TOPICS } from "@/config/maths-pages";
 
 const base = process.env.APP_URL ?? "http://localhost:3000";
 
@@ -25,6 +26,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/make/name-tracing", 0.9, "monthly"),
     page("/make/counting", 0.8, "monthly"),
     page("/make/blank-paper", 0.8, "monthly"),
+    page("/make/maths", 0.8, "monthly"),
+    // Maths landing pages: index, topics, topic × class.
+    page("/maths", 0.9),
+    ...MATHS_TOPICS.map((t) => page(`/maths/${t.slug}`, 0.8)),
+    ...MATHS_TOPICS.flatMap((t) => t.grades.map((g) => page(`/maths/${t.slug}/${g}`, 0.7))),
     ...categories.map((c) => page(`/worksheets/${c.slug}`, 0.8)),
     ...sections.filter((s) => s.language === "en" && s.categorySlug !== "skills").map((s) => page(`/worksheets/${s.categorySlug}/${s.slug}`, 0.8)),
     // Fine motor skills and workbooks

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { Container, PageIntro } from "@/components/layout/page-intro";
 import { Library, SectionChips } from "@/components/sheets/library";
 import { SheetGridSkeleton } from "@/components/sheets/sheet-thumb";
@@ -49,6 +50,15 @@ async function CategoryContent({ params, searchParams }: PageProps<"/worksheets/
       <div className="mb-6">
         <SectionChips category={c.slug} />
       </div>
+      {c.slug === "counting" ? (
+        <p className="mb-6">
+          Adding, taking away, times tables or division? See{" "}
+          <Link href="/maths" className="text-crayon font-semibold underline underline-offset-2">
+            maths worksheets for Nursery to Class 5
+          </Link>
+          .
+        </p>
+      ) : null}
       <Library basePath={`/worksheets/${c.slug}`} searchParams={searchParams} fixed={{ category: c.slug }} />
     </>
   );

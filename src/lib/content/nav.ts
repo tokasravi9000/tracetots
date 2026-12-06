@@ -6,6 +6,7 @@ export const MAIN_NAV = [
   { href: "/workbooks", label: "Workbooks" },
   { href: "/make/name-tracing", label: "Name sheet" },
   { href: "/make/counting", label: "Counting sheet" },
+  { href: "/make/maths", label: "Maths sheet" },
   { href: "/make/blank-paper", label: "Handwriting paper" },
   { href: "/new", label: "New" },
   { href: "/parents", label: "Parent Corner" },
@@ -24,6 +25,7 @@ export const BROWSE_NAV = [
 export const MAKE_NAV = [
   { href: "/make/name-tracing", label: "Name tracing sheet", sub: "Type a name, print a tracing sheet" },
   { href: "/make/counting", label: "Counting sheet", sub: "Choose the numbers and pictures" },
+  { href: "/make/maths", label: "Maths sheet", sub: "Add, subtract, times tables, divide, with answers" },
   { href: "/make/blank-paper", label: "Blank handwriting paper", sub: "Lined paper in any size, free" },
 ] as const;
 
@@ -53,6 +55,7 @@ export const FOOTER_NAV = [
     links: [
       { href: "/make/name-tracing", label: "Name tracing sheet" },
       { href: "/make/counting", label: "Counting sheet" },
+      { href: "/make/maths", label: "Maths sheet" },
       { href: "/make/blank-paper", label: "Handwriting paper" },
     ],
   },

@@ -41,7 +41,19 @@ Generated sheets wait here as PENDING_REVIEW until an admin approves them. Nothi
 
 ## Sheet makers
 
-`/make/name-tracing` and `/make/counting` build a PDF on the fly. **The typed child's name is never stored or logged.** Free users get `LIMITS.freeMakerPerMonth` (3) per month (`consumeMakerQuota`).
+`/make/name-tracing`, `/make/counting` and `/make/maths` build a PDF on the fly. **The typed child's name is never stored or logged.** Free users get `LIMITS.freeMakerPerMonth` (3) per month (`consumeMakerQuota`).
+
+### Maths worksheets
+
+`/make/maths` (`src/components/makers/maths-maker.tsx`, `POST /api/make/maths`): addition, subtraction, multiplication and division, each with 6 levels from Nursery to Class 5, plus **mixed** sheets (pick a class and which operations to mix).
+
+- **Questions** (`src/lib/maths/generate.ts`, client-safe, unit-tested): `LEVEL_INFO[op][level]` holds each level's label, classes, layouts and question maker. All randomness goes through `seeded(seed)` (`src/lib/maths/random.ts`), so the same options + seed always give the same sheet. **Generate new sheet** picks a new seed and sends the current sheet's questions as `avoid` (keys like `add:7,5`), and the generator skips those while the level still has new ones, so a new sheet repeats **at most 5** (`MAX_REPEATS`) questions from the one before. Only levels with few possible questions repeat more, because they must: picture levels (10 questions), sums/take-away within 10 (45 questions, so a 30-question sheet repeats at least 15) and tables of 2, 5 and 10 (30). The maker then says so and suggests fewer questions. The `avoid` list goes to the download too, so the PDF matches the preview. Rules: no negative answers; division levels 1–3 never leave a remainder and nothing is divided by 0; "carrying"/"borrowing" levels always need one (checked column by column: `hasCarry`, `hasBorrow`, `borrowsAcrossZero`); no repeated questions on a sheet. Multiplication level 3 can be limited to chosen tables.
+- **Word problems** (`src/lib/maths/word-problems.ts`): about 1 in 5 questions (at least 2), at the end of the sheet, in Indian settings (names, mangoes, laddoos, ₹ with Indian digit grouping). Not on picture levels.
+- **Layout** (`src/lib/sheets/maths-sheet.ts`): picture, horizontal, vertical (column, with room for carries) or long division (levels 5–6 of division). It tries a few text sizes and keeps the largest one that needs the fewest pages; long sheets continue on page 2–3 with "(2)" in the title. The **answer key** is always the last page. Options: 10/20/30 questions, name/date line, A4 or US Letter. No logo or footer (school members get their school footer, as on every maker).
+- **Instructions language** (`src/lib/maths/text.ts`): English and Hindi texts exist, but `HINDI_REVIEWED = false` hides Hindi in the form and the API refuses it. Flip it only after a Hindi reviewer has checked `MATHS_WORDS.hi`.
+- **Account and quota:** like the other makers: sign-in to download, counted against the monthly maker quota under its own `MakerKind.MATHS` and recorded as `DownloadKind.MATHS` (migration `20261206120000_maths_maker`).
+- **Download as image (PNG):** a second button next to the PDF one posts to `/api/make/maths?as=png`. Same sign-in, rate limit, monthly quota and download record as the PDF (one download either way). `makerResponse` (`src/lib/makers/respond.ts`) draws each page with `sheetPng()` at 200 dpi (the same drawing as the PDF, so the school footer is on it too) and returns one PNG, or a ZIP with one PNG per page; the browser (`use-pdf-download.ts`) opens the ZIP and saves each image as its own file, e.g. `tracetots-maths-add-482913-sheet.png` and `…-answer-key.png`. Any other maker can offer images the same way by calling its route with `?as=png`.
+- **Landing pages:** `/maths`, `/maths/<topic>` and `/maths/<topic>/<class>`, see [[seo]].
 
 ### Blank handwriting paper
 

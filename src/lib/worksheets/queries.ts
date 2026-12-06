@@ -168,6 +168,22 @@ export type LibraryFilters = {
   page?: number;
 };
 
+/** "d", "letter d" or "alphabet d": a search for one letter of the alphabet. */
+const LETTER_SEARCH = /^(?:(?:letter|alphabet)\s+)?([a-z])$/i;
+
+/**
+ * Sheets about one letter: "Trace the letter D", "D is for dog", "Dot marker: letter D".
+ * A plain "contains" search for "d" would match every title with a d in it ("and", "draw").
+ */
+async function letterSheetIds(letter: string): Promise<string[]> {
+  const named = `\\mletters?\\s+${letter}\\M`; // "letter D", "letters D"
+  const isFor = `^${letter}\\s+is\\s+for\\M`; // "D is for dog"
+  const rows = await db.$queryRaw<{ id: string }[]>`
+    SELECT id FROM "Worksheet"
+    WHERE title ~* ${named} OR title ~* ${isFor} OR coalesce(subtitle, '') ~* ${named}`;
+  return rows.map((r) => r.id);
+}
+
 export async function listWorksheets(filters: LibraryFilters) {
   "use cache";
   cacheLife("minutes");
@@ -175,6 +191,7 @@ export async function listWorksheets(filters: LibraryFilters) {
 
   const page = Math.max(1, filters.page ?? 1);
   const q = filters.q?.trim().slice(0, 80);
+  const letter = q ? LETTER_SEARCH.exec(q)?.[1] : undefined;
   const where: Prisma.WorksheetWhereInput = {
     status: "PUBLISHED",
     ...(filters.category ? { category: { slug: filters.category } } : {}),
@@ -183,7 +200,9 @@ export async function listWorksheets(filters: LibraryFilters) {
     ...(filters.skill ? { skills: { some: { slug: filters.skill } } } : {}),
     ...(filters.language ? { language: filters.language } : {}),
     ...(filters.languages ? { language: { in: filters.languages } } : {}),
-    ...(q
+    ...(letter
+      ? { id: { in: await letterSheetIds(letter) } }
+      : q
       ? {
           OR: [
             { title: { contains: q, mode: "insensitive" } },

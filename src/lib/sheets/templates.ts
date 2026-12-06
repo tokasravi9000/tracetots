@@ -15,6 +15,7 @@ import {
   strokeTextWidth,
 } from "./blocks";
 import { SHAPES, SUN_BODY, SUN_RAYS, type ShapeName } from "./shapes";
+import { seeded } from "@/lib/maths/random";
 
 const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 
@@ -482,17 +483,6 @@ export function moreOrFewerSheet(paper: PaperSize, picture: ShapeName, pairs: [n
     y += step;
   }
   return doc;
-}
-
-/** Deterministic pseudo-random numbers so a "shuffle" seed always gives the same sheet. */
-function seeded(seed: number) {
-  let t = seed >>> 0;
-  return () => {
-    t += 0x6d2b79f5;
-    let r = Math.imul(t ^ (t >>> 15), 1 | t);
-    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
-    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 /** Counting sheet maker: numbers within a range, chosen by seed, no repeats where possible. */

@@ -3,7 +3,7 @@ import { getCurrentUser } from "@/lib/auth/dal";
 import { getEntitlements } from "@/lib/billing/entitlements";
 
 /** "2 of 3 free sheets left this month" above a maker. */
-export async function QuotaNote({ kind }: { kind: "NAME_TRACING" | "COUNTING" }) {
+export async function QuotaNote({ kind }: { kind: "NAME_TRACING" | "COUNTING" | "MATHS" }) {
   const user = await getCurrentUser();
   const ent = await getEntitlements(user?.id);
   if (ent.makerLimit === null) {

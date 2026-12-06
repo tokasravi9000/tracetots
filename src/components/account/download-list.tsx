@@ -7,6 +7,7 @@ type Item = Awaited<ReturnType<typeof getDownloadHistory>>["items"][number];
 const MAKER = {
   NAME_TRACING: { title: "Name tracing sheet", href: "/make/name-tracing", again: "Make another" },
   COUNTING: { title: "Counting sheet", href: "/make/counting", again: "Make another" },
+  MATHS: { title: "Maths sheet", href: "/make/maths", again: "Make another" },
 } as const;
 
 const date = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });

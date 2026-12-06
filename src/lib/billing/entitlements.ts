@@ -34,7 +34,7 @@ export type Entitlements = {
   maxChildren: number;
   /** null = unlimited. */
   makerLimit: number | null;
-  makerUsed: Record<"NAME_TRACING" | "COUNTING", number>;
+  makerUsed: Record<"NAME_TRACING" | "COUNTING" | "MATHS", number>;
   ownedPackIds: string[];
   showSupplies: boolean;
   subscription: { id: string; status: string; currentPeriodEnd: Date | null; cancelAtPeriodEnd: boolean; provider: string; interval: string; currency: string } | null;
@@ -48,7 +48,7 @@ const ANONYMOUS: Entitlements = {
   school: null,
   maxChildren: LIMITS.childProfiles.FREE,
   makerLimit: LIMITS.freeMakerPerMonth,
-  makerUsed: { NAME_TRACING: 0, COUNTING: 0 },
+  makerUsed: { NAME_TRACING: 0, COUNTING: 0, MATHS: 0 },
   ownedPackIds: [],
   showSupplies: true,
   subscription: null,
@@ -68,7 +68,7 @@ export const getEntitlements = cache(async (userId: string | null | undefined): 
       include: { school: true },
     }),
     db.purchase.findMany({ where: { userId, refunded: false }, select: { packId: true } }),
-    db.usageCounter.findMany({ where: { userId, period: currentPeriod(now), kind: { in: ["NAME_TRACING", "COUNTING"] } } }),
+    db.usageCounter.findMany({ where: { userId, period: currentPeriod(now), kind: { in: ["NAME_TRACING", "COUNTING", "MATHS"] } } }),
   ]);
 
   const plan: PlanCode = membership ? "SCHOOL" : own ? own.plan.code : "FREE";
@@ -84,7 +84,7 @@ export const getEntitlements = cache(async (userId: string | null | undefined): 
       : null,
     maxChildren: LIMITS.childProfiles[plan],
     makerLimit: premium ? null : LIMITS.freeMakerPerMonth,
-    makerUsed: { NAME_TRACING: used("NAME_TRACING"), COUNTING: used("COUNTING") },
+    makerUsed: { NAME_TRACING: used("NAME_TRACING"), COUNTING: used("COUNTING"), MATHS: used("MATHS") },
     ownedPackIds: [...new Set(purchases.map((p) => p.packId))],
     showSupplies: !premium,
     subscription: own

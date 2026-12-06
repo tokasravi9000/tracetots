@@ -107,6 +107,7 @@ const KIND_LABELS: Record<string, string> = {
   LIBRARY: "Library sheets",
   NAME_TRACING: "Name tracing maker",
   COUNTING: "Counting maker",
+  MATHS: "Maths maker",
 };
 
 /**
