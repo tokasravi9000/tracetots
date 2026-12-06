@@ -24,6 +24,11 @@ export const metadata: Metadata = {
   description:
     "Free printable tracing, colouring and counting worksheets for children aged 3 to 6. Make a name tracing sheet in seconds.",
   applicationName: "TraceTots",
+  verification: {
+    other: {
+      "p:domain_verify": "5cb9e4bed77da63ee4702cae2b60f313",
+    },
+  },
 };
 
 export const viewport: Viewport = {

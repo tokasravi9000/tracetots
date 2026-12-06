@@ -4,6 +4,10 @@ order: 13
 ---
 Newest first. Each entry: date, what changed, why.
 
+## 2026-12-06: Pinterest domain verification
+- **What:** `p:domain_verify` meta tag added through `verification.other` in the root metadata (`src/app/layout.tsx`), so it is on every page including the home page. See [[seo]].
+- **Why:** asked to verify tracetots.in with Pinterest.
+
 ## 2026-12-03: Admin reports
 - **What:** new **Admin → Reports** (`/admin/reports`): KPI cards compared with the previous period, and Users, Downloads, Worksheets and Regions tabs with charts by day/week/month, breakdowns, a searchable and sortable users table, top 20 sheets and sheets with no downloads. A shared date range (Today, 7/30/90 days, This year, Custom) is kept in the URL, and every table has **Export CSV** with all matching rows. New columns `Download.region`, `User.lastLoginAt` and `Worksheet.viewCount` (with a page-view ping), plus indexes on `Download.createdAt` and `User.createdAt` (migration `20261203185932_admin_reports`, which also fills in the region of older downloads). All downloads now go through `recordDownloads()`, so pack and "all formats" downloads raise `downloadCount` too (they didn't before), and a pack no longer counts its unpublished sheets. The admin layout now also checks the admin role. The "Plans & prices" tab is now "Prices" so all 16 admin tabs still fit on one line. `npm run reports:seed` adds fake users and downloads locally. See [[admin-reports]].
 - **Why:** asked for reports on users, downloads, worksheets and regions to see what is used and what isn't. The layout check means a new admin page can't be left open by forgetting `requireAdmin()`.
