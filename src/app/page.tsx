@@ -69,7 +69,7 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
       </section>
 
       {/* Search: its own band under the hero, like a search engine's front page. */}
-      <section aria-labelledby="find" className="border-edge bg-tint-tracing border-b">
+      <section aria-labelledby="find" className="border-edge bg-tint-colouring border-b">
         <Container className="py-10 sm:py-14">
           <div className="mx-auto max-w-3xl text-center">
             <h2 id="find" className="text-[1.9rem] sm:text-[2.4rem]">
