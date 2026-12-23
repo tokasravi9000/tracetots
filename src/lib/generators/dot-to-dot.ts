@@ -47,7 +47,7 @@ export const generator: Generator = {
   target: 50,
   combos: () =>
     [10, 20].flatMap((n) =>
-      loadArt()
+      loadArt({ seasonal: true })
         .filter(suitable)
         .map((a) => ({
           ageGroup: n === 10 ? ("4-5" as const) : ("5-6" as const),
@@ -59,12 +59,12 @@ export const generator: Generator = {
   spec: ({ variant }) => {
     const [artId, ns] = variant.split(":") as [string, string];
     const n = Number(ns);
-    const art = loadArt().find((a) => a.id === artId)!;
+    const art = loadArt({ seasonal: true }).find((a) => a.id === artId)!;
     const title = `Dot-to-dot 1–${n}: what is it?`;
     return {
       title: `Dot-to-dot 1–${n}: ${art.word}`,
       slug: `dot-to-dot-${art.name}-1-${n}`,
-      description: `Join the dots from 1 to ${n} to find a hidden ${art.word}. Then colour it in.`,
+      description: `Join the dots from 1 to ${n} to find ${art.proper ? "" : "a hidden "}${art.word}. Then colour it in.`,
       tags: ["dot-to-dot", `numbers-1-${n}`, art.theme],
       skills: ["number-recognition", "pencil-control"],
       grades: n === 10 ? ["4-5", "5-6"] : ["5-6"],

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>candy-cane</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M52 92 L52 34 A8 8 0 0 0 36 34 L36 46 A6 6 0 0 1 24 46 L24 34 A20 20 0 0 1 64 34 L64 92 A6 6 0 0 1 52 92 Z"/>
+  <polygon points="52,88 64,80 64,72 52,80" data-color="red"/>
+  <polygon points="52,68 64,60 64,52 52,60" data-color="red"/>
+  <polygon points="52,48 64,40 64,34 52,40" data-color="red"/>
+</g>
+</svg>

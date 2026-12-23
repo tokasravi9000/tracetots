@@ -1,15 +1,13 @@
 import "server-only";
 import { MARGIN, contentWidth, practiceRow } from "@/lib/sheets/blocks";
 import { artTransform, drawArt } from "@/lib/art/draw";
-import { loadArt, type Art } from "@/lib/art/library";
+import { aWord, loadArt, theWord, type Art } from "@/lib/art/library";
 import { flattenPath, labelPoint, type Pt } from "@/lib/sheets/geometry";
 import { bottom, makeGenerate, page, INK } from "./common";
 import { text } from "./layout";
 import type { Generator } from "./types";
 
 // ───────── Colouring pages ─────────
-
-const article = (w: string) => (/^[aeiou]/i.test(w) ? "an" : "a");
 
 export const colouringGenerator: Generator = {
   section: "colouring-pages",
@@ -20,7 +18,7 @@ export const colouringGenerator: Generator = {
   target: 150,
   combos: () =>
     (["plain", "word"] as const).flatMap((v) =>
-      loadArt()
+      loadArt({ seasonal: true })
         .filter((a) => v === "plain" || /^[a-z ]+$/i.test(a.word))
         .map((a) => ({
           ageGroup: v === "plain" ? ("3-4" as const) : ("4-5" as const),
@@ -31,29 +29,29 @@ export const colouringGenerator: Generator = {
     ),
   spec: ({ variant }) => {
     const [artId, v] = variant.split(":") as [string, "plain" | "word"];
-    const art = loadArt().find((a) => a.id === artId)!;
-    const title = `Colour the ${art.word}`;
+    const art = loadArt({ seasonal: true }).find((a) => a.id === artId)!;
+    const title = `Colour ${theWord(art)}`;
     return {
-      title: v === "word" ? `Colour the ${art.word} and trace the word` : title,
+      title: v === "word" ? `Colour ${theWord(art)} and trace the word` : title,
       slug: `colouring-${art.name}${v === "word" ? "-with-word" : ""}`,
       description:
         v === "word"
-          ? `A big ${art.word} to colour, plus the word “${art.word}” to trace.`
-          : `A big ${art.word} with thick, clear lines. Perfect first colouring.`,
+          ? `A big ${art.proper ? "picture of " : ""}${art.word} to colour, plus the word “${art.word}” to trace.`
+          : `A big ${art.proper ? "picture of " : ""}${art.word} with thick, clear lines. Perfect first colouring.`,
       tags: ["colouring-page", art.theme, art.name],
       skills: v === "word" ? ["colours", "letter-formation"] : ["colours", "pencil-control"],
       grades: v === "plain" ? ["3-4", "4-5"] : ["4-5", "5-6"],
       build: (paper) =>
         page(
           paper,
-          v === "word" ? `Colour the ${art.word}` : title,
-          v === "word" ? "Colour the picture. Then trace the word." : `Colour the ${art.word}. Stay inside the lines!`,
+          v === "word" ? `Colour ${theWord(art)}` : title,
+          v === "word" ? "Colour the picture. Then trace the word." : `Colour ${theWord(art)}. Stay inside the lines!`,
           (doc, top) => {
             const wordSpace = v === "word" ? 120 : 10;
             const size = Math.min(contentWidth(doc), bottom(doc) - top - wordSpace);
             drawArt(doc, art, MARGIN + (contentWidth(doc) - size) / 2, top + 4, size, { width: 4 });
             if (v === "word") {
-              text(doc, `This is ${article(art.word)} ${art.word}.`, MARGIN, bottom(doc) - 92, 14, {
+              text(doc, `This is ${aWord(art)}.`, MARGIN, bottom(doc) - 92, 14, {
                 color: INK.muted,
               });
               practiceRow(doc, art.word, bottom(doc) - 76, 54, { copies: 2 });
@@ -110,7 +108,7 @@ export const colourByNumberGenerator: Generator = {
   subject: "numeracy",
   target: 50,
   combos: () =>
-    loadArt()
+    loadArt({ seasonal: true })
       .filter((a) => colourByNumberPlan(a))
       .flatMap((a) =>
         (["numbers", "big"] as const).map((v) => ({
@@ -122,13 +120,13 @@ export const colourByNumberGenerator: Generator = {
       ),
   spec: ({ variant }) => {
     const [artId, v] = variant.split(":") as [string, "numbers" | "big"];
-    const art = loadArt().find((a) => a.id === artId)!;
+    const art = loadArt({ seasonal: true }).find((a) => a.id === artId)!;
     const plan = colourByNumberPlan(art)!;
     const title = `Colour by number: ${art.word}`;
     return {
       title: v === "big" ? `${title} (big numbers)` : title,
       slug: `colour-by-number-${art.name}${v === "big" ? "-big" : ""}`,
-      description: `Colour the ${art.word} using the key: ${plan.colours.map((c, i) => `${i + 1} = ${c}`).join(", ")}.`,
+      description: `Colour ${theWord(art)} using the key: ${plan.colours.map((c, i) => `${i + 1} = ${c}`).join(", ")}.`,
       tags: ["colour-by-number", art.theme, art.name],
       skills: ["colours", "number-recognition"],
       grades: v === "big" ? ["4-5", "5-6"] : ["5-6"],

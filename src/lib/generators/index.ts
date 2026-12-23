@@ -18,6 +18,7 @@ import { colourLinesGenerator, dotMarkerGenerator, lacingGenerator, playdoughGen
 import { foldingGenerator, puzzlesGenerator } from "./skills/fold-puzzle";
 import { lifeSkillsGenerator, sequencingGenerator } from "./skills/sequence-life";
 import { howToDrawGenerator } from "./how-to-draw";
+import { christmasTracingGenerator } from "./christmas";
 import type { Generator } from "./types";
 
 /** All sections, in the order they appear in the admin and on the site. Numbers match the plan (1–14). */
@@ -59,6 +60,8 @@ export const GENERATORS: Generator[] = [
   sequencingGenerator, // 33
   lifeSkillsGenerator, // 34
   howToDrawGenerator, // 35
+  // Festivals (theme "christmas" sets also come from colouring, counting, sums, matching and dot-to-dot)
+  christmasTracingGenerator, // 36
 ];
 
 /** The fine-motor and life-skills sections (Skills hub, workbooks, "All skill sections"). */

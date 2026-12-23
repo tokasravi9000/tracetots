@@ -9,7 +9,7 @@ import { GradeOptions } from "@/components/region/regional-text";
 import { getRegion } from "@/lib/region/server";
 import { regionLanguages, showsHindi } from "@/lib/region";
 
-type Fixed = Pick<LibraryFilters, "category" | "age" | "section" | "language">;
+type Fixed = Pick<LibraryFilters, "category" | "age" | "section" | "language" | "tags">;
 type Props = {
   /** Path the filter form submits to, e.g. "/worksheets" or "/age/3-4". */
   basePath: string;

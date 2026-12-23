@@ -47,7 +47,7 @@ export const ACTIVITY_NAV = [
 export const FOOTER_NAV = [
   {
     title: "Worksheets",
-    links: [{ href: "/worksheets", label: "All worksheets" }, ...ACTIVITY_NAV, { href: "/hindi", label: "Hindi worksheets", indiaOnly: true }, { href: "/workbooks", label: "Workbooks" }, { href: "/new", label: "New sheets" }],
+    links: [{ href: "/worksheets", label: "All worksheets" }, ...ACTIVITY_NAV, { href: "/festivals", label: "Festival worksheets" }, { href: "/hindi", label: "Hindi worksheets", indiaOnly: true }, { href: "/workbooks", label: "Workbooks" }, { href: "/new", label: "New sheets" }],
   },
   { title: "By age", links: AGE_NAV.map(({ href, label }) => ({ href, label })) },
   {

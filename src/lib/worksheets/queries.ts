@@ -163,6 +163,8 @@ export type LibraryFilters = {
   language?: string;
   /** Only these content languages (region rule: Hindi only in India). */
   languages?: string[];
+  /** Sheets with any of these tags (festival pages: "christmas"). Fixed by the page, never from the URL. */
+  tags?: string[];
   q?: string;
   sort?: "newest" | "popular";
   page?: number;
@@ -200,6 +202,7 @@ export async function listWorksheets(filters: LibraryFilters) {
     ...(filters.skill ? { skills: { some: { slug: filters.skill } } } : {}),
     ...(filters.language ? { language: filters.language } : {}),
     ...(filters.languages ? { language: { in: filters.languages } } : {}),
+    ...(filters.tags?.length ? { tags: { some: { slug: { in: filters.tags } } } } : {}),
     ...(letter
       ? { id: { in: await letterSheetIds(letter) } }
       : q
@@ -285,6 +288,39 @@ export async function getNewToday(options: { age?: string; limit?: number; langu
     select: cardSelect,
   });
   return { isToday: false, items: latest.map(toCard) };
+}
+
+// ───────── Festivals ─────────
+
+/** Published sheets with any of `tags`, most downloaded first (festival pages, home page block). */
+export async function getTaggedSheets(tags: string[], options: { category?: string; limit?: number } = {}) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("worksheets");
+  const rows = await db.worksheet.findMany({
+    where: {
+      status: "PUBLISHED",
+      tags: { some: { slug: { in: tags } } },
+      ...(options.category ? { category: { slug: options.category } } : {}),
+    },
+    orderBy: [{ downloadCount: "desc" }, { publishedAt: "desc" }, { slug: "asc" }],
+    take: options.limit ?? 8,
+    select: cardSelect,
+  });
+  return rows.map(toCard);
+}
+
+/** How many published sheets have any of `tags`: in all and per activity (category slug). */
+export async function getTaggedCounts(tags: string[]) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("worksheets");
+  const [groups, categories] = await Promise.all([
+    db.worksheet.groupBy({ by: ["categoryId"], where: { status: "PUBLISHED", tags: { some: { slug: { in: tags } } } }, _count: true }),
+    db.category.findMany({ select: { id: true, slug: true } }),
+  ]);
+  const byCategory = Object.fromEntries(categories.map((c) => [c.slug, groups.find((g) => g.categoryId === c.id)?._count ?? 0])) as Record<string, number>;
+  return { total: groups.reduce((n, g) => n + g._count, 0), byCategory };
 }
 
 /** Published sheets by slug, as cards (Parent Corner article embeds). */

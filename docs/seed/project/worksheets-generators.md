@@ -21,6 +21,10 @@ Worksheet and How to Draw pages show **Download as image (PNG)** under "Download
 6. After changing how sheets are drawn, run `npm run sheets:rebuild` (or `-- --section=<slug>`) to re-render stored PDFs and previews in place. Uploaded sheets are never touched.
 7. `isPremiumSheet` (`src/lib/generators/premium.ts`) marks about 1 in 5 sheets Premium; the basics always stay free.
 
+### Festival sheets
+
+Seasonal picture themes (`christmas`) get their own sets in colouring pages, colour by number, dot-to-dot, counting, picture sums and number matching; letter, maze, pre-writing, Hindi and skills sheets never use seasonal pictures (see [[picture-library]]). Section 36 `christmas-tracing` (`src/lib/generators/christmas.ts`, 50 sheets) has word tracing with a big picture (trace, or trace and write with empty rows), "Merry Christmas" / "Happy Christmas", Christmas word lists (picture, word to trace, line to write) and pre-writing lines between Christmas pictures (`lineRows()`, shared with Pre-writing lines). Every Christmas sheet is tagged `christmas`, which is how the festival pages find them ([[festivals]]). Generate them with `--themes=christmas` (Admin → Generate has the theme too).
+
 Each section has its own page below (generated from the code when the docs were seeded).
 
 ## Review queue (Admin → Review queue)

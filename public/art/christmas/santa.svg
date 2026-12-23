@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>santa</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M28 38 C32 16 52 6 70 12 C80 16 86 26 86 36 L78 36 C76 28 70 24 64 26 C58 28 56 34 56 38 Z" data-color="red"/>
+  <circle cx="50" cy="52" r="20"/>
+  <path d="M27 54 C25 76 37 92 50 92 C63 92 75 76 73 54 C67 66 59 69 50 69 C41 69 33 66 27 54 Z"/>
+  <path d="M50 64 C44 58 35 59 34 66 C41 69 46 68 50 64 Z"/>
+  <path d="M50 64 C56 58 65 59 66 66 C59 69 54 68 50 64 Z"/>
+  <circle cx="50" cy="59" r="4" data-color="pink"/>
+  <circle cx="43" cy="49" r="2.4" fill="#000" stroke="none"/>
+  <circle cx="57" cy="49" r="2.4" fill="#000" stroke="none"/>
+  <rect x="24" y="32" width="52" height="11" rx="5.5"/>
+  <circle cx="83" cy="40" r="6.5"/>
+</g>
+</svg>

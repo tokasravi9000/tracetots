@@ -7,6 +7,7 @@ import { getPublicDrawings } from "@/lib/drawings/queries";
 import { getLiveArticleSlugs } from "@/lib/articles/queries";
 import { ARTICLE_TOPICS } from "@/config/parent-corner";
 import { MATHS_TOPICS } from "@/config/maths-pages";
+import { FESTIVALS } from "@/config/festivals";
 
 const base = process.env.APP_URL ?? "http://localhost:3000";
 
@@ -31,6 +32,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/maths", 0.9),
     ...MATHS_TOPICS.map((t) => page(`/maths/${t.slug}`, 0.8)),
     ...MATHS_TOPICS.flatMap((t) => t.grades.map((g) => page(`/maths/${t.slug}/${g}`, 0.7))),
+    // Festival pages (online all year, so they build up for next season too).
+    page("/festivals", 0.7),
+    ...FESTIVALS.map((f) => page(`/festivals/${f.slug}`, 0.8)),
+    ...FESTIVALS.flatMap((f) => f.collections.map((c) => page(`/festivals/${f.slug}/${c.slug}`, 0.7))),
     ...categories.map((c) => page(`/worksheets/${c.slug}`, 0.8)),
     ...sections.filter((s) => s.language === "en" && s.categorySlug !== "skills").map((s) => page(`/worksheets/${s.categorySlug}/${s.slug}`, 0.8)),
     // Fine motor skills and workbooks

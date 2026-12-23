@@ -1,7 +1,8 @@
 import "server-only";
+import { themeNoun } from "@/lib/art/library";
 import { MARGIN, contentWidth } from "@/lib/sheets/blocks";
 import { drawArt } from "@/lib/art/draw";
-import { COUNTING_THEMES, bottom, makeGenerate, page, range, rng, shuffle, themeArt } from "./common";
+import { COUNTING_THEMES_WITH_SEASONAL, bottom, makeGenerate, page, range, rng, shuffle, themeArt } from "./common";
 import { answerBox, panel, text } from "./layout";
 import type { Generator } from "./types";
 
@@ -16,7 +17,7 @@ export const generator: Generator = {
   target: 100,
   combos: () =>
     (["add", "subtract", "mixed"] as Kind[]).flatMap((kind) =>
-      COUNTING_THEMES.flatMap((theme) =>
+      COUNTING_THEMES_WITH_SEASONAL.flatMap((theme) =>
         range(1, 15).map((seed) => ({
           ageGroup: "5-6" as const,
           theme,
@@ -33,7 +34,7 @@ export const generator: Generator = {
       subtract: "Picture subtraction",
       mixed: "Add and take away",
     };
-    const title = `${names[kind]} up to 10: ${theme}`;
+    const title = `${names[kind]} up to 10: ${themeNoun(theme)}`;
     const rows = 5;
     const problems = Array.from({ length: rows }, (_, i) => {
       const op = kind === "mixed" ? (i % 2 === 0 ? "+" : "−") : kind === "add" ? "+" : "−";
@@ -49,7 +50,7 @@ export const generator: Generator = {
     return {
       title: `${title} (set ${seed})`,
       slug: `${kind === "mixed" ? "add-and-subtract" : kind === "add" ? "addition" : "subtraction"}-${theme}-${seed}`,
-      description: `${rows} picture sums up to 10 with ${theme}. ${kind === "subtract" ? "Cross out pictures to take away." : "Count the groups, then write the answer."}`,
+      description: `${rows} picture sums up to 10 with ${themeNoun(theme)}. ${kind === "subtract" ? "Cross out pictures to take away." : "Count the groups, then write the answer."}`,
       tags: [
         "maths",
         kind === "add" ? "addition" : kind === "subtract" ? "subtraction" : "addition-and-subtraction",

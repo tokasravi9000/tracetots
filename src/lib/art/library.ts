@@ -9,8 +9,33 @@ import { parseSvg, type ArtPart } from "./parse";
  */
 
 export const ART_DIR = path.join(process.cwd(), "public/art");
-export const THEMES = ["animals", "fruits", "vegetables", "vehicles", "nature", "home", "school", "festivals"] as const;
+export const THEMES = [
+  "animals",
+  "fruits",
+  "vegetables",
+  "vehicles",
+  "nature",
+  "home",
+  "school",
+  "festivals",
+  "christmas",
+] as const;
 export type Theme = (typeof THEMES)[number];
+
+/**
+ * Seasonal themes (one folder per festival). Their pictures are left out of loadArt() unless a
+ * generator asks for them with { seasonal: true }, so adding a festival's pictures never changes
+ * an everyday sheet ("G is for…", letter corner pictures, letter matching, mazes).
+ */
+export const SEASONAL_THEMES = ["christmas"] as const;
+export const isSeasonalTheme = (theme: string) => (SEASONAL_THEMES as readonly string[]).includes(theme);
+
+/** Display words for seasonal themes in sheet titles ("Count and circle: Christmas pictures 1–10"). */
+export const THEME_WORDS: Record<string, { name: string; noun: string }> = {
+  christmas: { name: "Christmas", noun: "Christmas pictures" },
+};
+/** "animals" stays "animals"; "christmas" becomes "Christmas pictures". */
+export const themeNoun = (theme: string) => THEME_WORDS[theme]?.noun ?? theme;
 
 export type Art = {
   id: string; // "fruits/apple"
@@ -18,6 +43,8 @@ export type Art = {
   theme: string;
   word: string;
   plural: string;
+  /** A name, not a thing ("Santa"): titles say "Colour Santa", not "Colour the Santa". */
+  proper: boolean;
   license: string;
   source: string;
   inManifest: boolean;
@@ -29,7 +56,15 @@ export type Art = {
   colors: string[];
 };
 
-type ManifestItem = { file: string; name?: string; word?: string; plural?: string; license?: string; source?: string };
+type ManifestItem = {
+  file: string;
+  name?: string;
+  word?: string;
+  plural?: string;
+  proper?: boolean;
+  license?: string;
+  source?: string;
+};
 
 function plural(word: string) {
   if (/(s|sh|ch|x|z|o)$/.test(word)) return `${word}es`;
@@ -53,7 +88,13 @@ function dirStamp() {
   return parts.join("|");
 }
 
-export function loadArt(): Art[] {
+/** The picture library. Seasonal pictures (Christmas…) only with { seasonal: true }. */
+export function loadArt(options: { seasonal?: boolean } = {}): Art[] {
+  const all = loadAllArt();
+  return options.seasonal ? all : all.filter((a) => !isSeasonalTheme(a.theme));
+}
+
+function loadAllArt(): Art[] {
   const stamp = dirStamp();
   if (cache?.stamp === stamp) return cache.items;
 
@@ -82,6 +123,7 @@ export function loadArt(): Art[] {
         theme,
         word,
         plural: meta?.plural ?? plural(word),
+        proper: meta?.proper ?? false,
         license: meta?.license ?? "UNKNOWN: add to manifest.json",
         source: meta?.source ?? "UNKNOWN: add to manifest.json",
         inManifest: Boolean(meta),
@@ -99,7 +141,13 @@ export function loadArt(): Art[] {
   return items;
 }
 
-export const artByTheme = (theme: string) => loadArt().filter((a) => a.theme === theme);
-export const artById = (id: string) => loadArt().find((a) => a.id === id);
+export const artByTheme = (theme: string) => loadArt({ seasonal: true }).filter((a) => a.theme === theme);
+export const artById = (id: string) => loadArt({ seasonal: true }).find((a) => a.id === id);
 /** Vector pictures (usable for tracing, counting, dot-to-dot...). */
 export const vectorArt = () => loadArt().filter((a) => a.vector);
+
+/** "the apple" / "Santa". */
+export const theWord = (art: Pick<Art, "word" | "proper">) => (art.proper ? art.word : `the ${art.word}`);
+/** "an apple" / "Santa". */
+export const aWord = (art: Pick<Art, "word" | "proper">) =>
+  art.proper ? art.word : `${/^[aeiou]/i.test(art.word) ? "an" : "a"} ${art.word}`;

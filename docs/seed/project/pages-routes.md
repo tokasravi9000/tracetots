@@ -7,6 +7,10 @@ autoKey: routes
 
 Access levels come from `src/proxy.ts` (optimistic) and the data access layer `src/lib/auth/dal.ts` (`requireUser`, `requireAdmin`). That second check is the one that counts: every admin page and admin action calls `requireAdmin()` itself.
 
+## Festival pages
+
+- `/festivals`: every festival with its sheet count. `/festivals/<festival>`: the festival hub (Christmas: "Free Christmas printables"). `/festivals/<festival>/<collection>`: the library fixed to that festival's sheets in one activity, e.g. `/festivals/christmas/tracing-worksheets`, `/festivals/christmas/coloring-pages`. All come from `src/config/festivals.ts`; unknown slugs are 404. The home page shows a festival block under the hero while a festival is on. See [[festivals]].
+
 ## Maths pages
 
 - `/make/maths`: the maths sheet maker. Takes a preset from the URL: `?op=divide&level=5&seed=42`, `?op=mixed&grade=class-3`, `?tables=6,7,8`, `?words=1`.

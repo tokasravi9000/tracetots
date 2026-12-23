@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>gingerbread-man</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M38 36 L62 36 L80 44 C87 47 85 57 78 55 L62 51 L62 63 L75 84 C79 91 70 95 66 90 L50 72 L34 90 C30 95 21 91 25 84 L38 63 L38 51 L22 55 C15 57 13 47 20 44 Z" data-color="brown"/>
+  <circle cx="50" cy="24" r="14" data-color="brown"/>
+  <circle cx="45" cy="21" r="2.2" fill="#000" stroke="none"/>
+  <circle cx="55" cy="21" r="2.2" fill="#000" stroke="none"/>
+  <path d="M44 28 Q50 33 56 28" fill="none"/>
+  <circle cx="50" cy="46" r="2.6" fill="#000" stroke="none"/>
+  <circle cx="50" cy="56" r="2.6" fill="#000" stroke="none"/>
+  <path d="M20 48 L23 52 M25 47 L28 51" fill="none"/>
+  <path d="M80 48 L77 52 M75 47 L72 51" fill="none"/>
+</g>
+</svg>

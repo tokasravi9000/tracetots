@@ -14,7 +14,7 @@ import { JobProgress } from "./job-progress";
 import type { JobSummary } from "@/lib/generation/runner";
 
 type SectionOption = { section: string; name: string; nativeName: string | null; language: string; category: string; target: number };
-const THEMES = ["animals", "fruits", "vegetables", "vehicles", "nature", "home", "school", "festivals"];
+const THEMES = ["animals", "fruits", "vegetables", "vehicles", "nature", "home", "school", "festivals", "christmas"];
 const AGES: [GenerationInput["ageGroup"], string][] = [
   ["all", "All ages"],
   ["3-4", "Nursery (3–4)"],

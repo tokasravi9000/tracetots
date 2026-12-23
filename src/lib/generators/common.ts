@@ -9,7 +9,7 @@ import { renderPdf } from "@/lib/sheets/render-pdf";
 import { ensureShaper } from "@/lib/sheets/devanagari";
 import { listsReviewed, type HindiListKey } from "@/lib/hindi/data";
 import { sheetPreviewPng } from "@/lib/sheets/preview";
-import { loadArt, type Art } from "@/lib/art/library";
+import { SEASONAL_THEMES, loadArt, type Art } from "@/lib/art/library";
 import type { AgeGroup, Difficulty, GeneratedSheet, GenerateInput, Generator, SheetSpec } from "./types";
 
 // ───────── Determinism ─────────
@@ -55,12 +55,13 @@ export const slugify = (s: string) =>
 // ───────── Art helpers ─────────
 
 export const COUNTING_THEMES = ["animals", "fruits", "vegetables", "vehicles", "nature", "home", "school", "festivals"];
+/** Everyday themes plus seasonal ones (counting, picture sums and number matching have festival sets too). */
+export const COUNTING_THEMES_WITH_SEASONAL = [...COUNTING_THEMES, ...SEASONAL_THEMES];
 
-/** Vector art for a theme (usable everywhere). Falls back to all vector art for empty themes. */
+/** Vector art for a theme (usable everywhere). Falls back to all everyday vector art for empty themes. */
 export function themeArt(theme: string): Art[] {
-  const all = loadArt().filter((a) => a.vector);
-  const own = all.filter((a) => a.theme === theme);
-  return own.length ? own : all;
+  const own = loadArt({ seasonal: true }).filter((a) => a.vector && a.theme === theme);
+  return own.length ? own : loadArt().filter((a) => a.vector);
 }
 
 export const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

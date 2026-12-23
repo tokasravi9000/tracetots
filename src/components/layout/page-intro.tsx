@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export type Crumb = { href: string; label: string };
 
 /** Page title with optional breadcrumbs and intro text. Uses the ruled heading motif. */
-export function PageIntro({ title, intro, crumbs }: { title: string; intro?: ReactNode; crumbs?: Crumb[] }) {
+export function PageIntro({ title, intro, crumbs }: { title: ReactNode; intro?: ReactNode; crumbs?: Crumb[] }) {
   return (
     <header className="pt-8 pb-6 sm:pt-12">
       {crumbs?.length ? (

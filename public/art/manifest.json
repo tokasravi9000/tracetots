@@ -1080,6 +1080,157 @@
       "license": "CC0-1.0",
       "source": "Original line art drawn for TraceTots (hand-coded SVG)",
       "added": "2026-11-18"
+    },
+    {
+      "file": "christmas/bell.svg",
+      "name": "bell",
+      "theme": "christmas",
+      "word": "bell",
+      "plural": "bells",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-12-23"
+    },
+    {
+      "file": "christmas/candy-cane.svg",
+      "name": "candy-cane",
+      "theme": "christmas",
+      "word": "candy cane",
+      "plural": "candy canes",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-12-23"
+    },
+    {
+      "file": "christmas/christmas-tree.svg",
+      "name": "christmas-tree",
+      "theme": "christmas",
+      "word": "Christmas tree",
+      "plural": "Christmas trees",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-12-23"
+    },
+    {
+      "file": "christmas/gingerbread-man.svg",
+      "name": "gingerbread-man",
+      "theme": "christmas",
+      "word": "gingerbread man",
+      "plural": "gingerbread men",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-12-23"
+    },
+    {
+      "file": "christmas/holly.svg",
+      "name": "holly",
+      "theme": "christmas",
+      "word": "holly",
+      "plural": "holly sprigs",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-12-23"
+    },
+    {
+      "file": "christmas/mitten.svg",
+      "name": "mitten",
+      "theme": "christmas",
+      "word": "mitten",
+      "plural": "mittens",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-12-23"
+    },
+    {
+      "file": "christmas/ornament.svg",
+      "name": "ornament",
+      "theme": "christmas",
+      "word": "ornament",
+      "plural": "ornaments",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-12-23"
+    },
+    {
+      "file": "christmas/reindeer.svg",
+      "name": "reindeer",
+      "theme": "christmas",
+      "word": "reindeer",
+      "plural": "reindeer",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-12-23"
+    },
+    {
+      "file": "christmas/santa.svg",
+      "name": "santa",
+      "theme": "christmas",
+      "word": "Santa",
+      "plural": "Santas",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-12-23",
+      "proper": true
+    },
+    {
+      "file": "christmas/santa-hat.svg",
+      "name": "santa-hat",
+      "theme": "christmas",
+      "word": "Santa hat",
+      "plural": "Santa hats",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-12-23"
+    },
+    {
+      "file": "christmas/sleigh.svg",
+      "name": "sleigh",
+      "theme": "christmas",
+      "word": "sleigh",
+      "plural": "sleighs",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-12-23"
+    },
+    {
+      "file": "christmas/snowflake.svg",
+      "name": "snowflake",
+      "theme": "christmas",
+      "word": "snowflake",
+      "plural": "snowflakes",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-12-23"
+    },
+    {
+      "file": "christmas/snowman.svg",
+      "name": "snowman",
+      "theme": "christmas",
+      "word": "snowman",
+      "plural": "snowmen",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-12-23"
+    },
+    {
+      "file": "christmas/stocking.svg",
+      "name": "stocking",
+      "theme": "christmas",
+      "word": "stocking",
+      "plural": "stockings",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-12-23"
+    },
+    {
+      "file": "christmas/wreath.svg",
+      "name": "wreath",
+      "theme": "christmas",
+      "word": "wreath",
+      "plural": "wreaths",
+      "license": "CC0-1.0",
+      "source": "Original line art drawn for TraceTots (hand-coded SVG)",
+      "added": "2026-12-23"
     }
   ]
 }

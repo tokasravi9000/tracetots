@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>wreath</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="50" cy="48" r="38" data-color="green"/>
+  <circle cx="50" cy="48" r="19"/>
+  <circle cx="27" cy="27" r="4.5" data-color="red"/>
+  <circle cx="73" cy="27" r="4.5" data-color="red"/>
+  <circle cx="18" cy="56" r="4.5" data-color="red"/>
+  <circle cx="82" cy="56" r="4.5" data-color="red"/>
+  <polygon points="50,82 32,72 32,94" data-color="red"/>
+  <polygon points="50,82 68,72 68,94" data-color="red"/>
+  <circle cx="50" cy="82" r="6" data-color="red"/>
+</g>
+</svg>

@@ -9,7 +9,7 @@ import { loadArt, ART_DIR } from "@/lib/art/library";
 
 const manifestPath = path.join(ART_DIR, "manifest.json");
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-const art = loadArt();
+const art = loadArt({ seasonal: true });
 const missing = art.filter((a) => !a.inManifest);
 const files = new Set(art.map((a) => `${a.theme}/${a.name}.svg`));
 const orphans = manifest.items.filter((m: { file: string }) => !files.has(m.file));

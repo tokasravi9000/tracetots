@@ -1,4 +1,5 @@
 import "server-only";
+import { THEMES } from "@/lib/art/library";
 import { db } from "@/lib/db";
 import { storage, storageKeys } from "@/lib/storage";
 import { GENERATORS, generatorFor, prepareGenerators, runGenerator } from "@/lib/generators";
@@ -27,7 +28,8 @@ export type JobOptions = {
   publish: boolean;
 };
 
-const ALL_THEMES = new Set(["animals", "fruits", "vegetables", "vehicles", "nature", "home", "school", "festivals"]);
+/** Picture themes a job can be limited to (inputs with other themes, like "letters", always pass). */
+const ALL_THEMES = new Set<string>(THEMES);
 
 /** Works out which sheets a job would make, skipping combinations that already exist. */
 export async function planJob(opts: JobOptions) {

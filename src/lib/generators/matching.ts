@@ -1,8 +1,18 @@
 import "server-only";
 import { MARGIN, contentWidth, strokeText, strokeTextWidth } from "@/lib/sheets/blocks";
 import { drawArt } from "@/lib/art/draw";
-import { loadArt } from "@/lib/art/library";
-import { COUNTING_THEMES, bottom, makeGenerate, page, range, rng, shuffle, themeArt } from "./common";
+import { loadArt, themeNoun } from "@/lib/art/library";
+import {
+  COUNTING_THEMES,
+  COUNTING_THEMES_WITH_SEASONAL,
+  bottom,
+  makeGenerate,
+  page,
+  range,
+  rng,
+  shuffle,
+  themeArt,
+} from "./common";
 import { artGroup, dot, panel } from "./layout";
 import type { Generator } from "./types";
 
@@ -17,7 +27,8 @@ export const generator: Generator = {
   target: 60,
   combos: () =>
     (["number", "letter"] as Kind[]).flatMap((kind) =>
-      COUNTING_THEMES.flatMap((theme) =>
+      // Letter matching uses everyday pictures whatever the theme, so it has no seasonal sets.
+      (kind === "number" ? COUNTING_THEMES_WITH_SEASONAL : COUNTING_THEMES).flatMap((theme) =>
         range(1, 12).map((seed) => ({
           ageGroup: kind === "number" ? ("4-5" as const) : ("5-6" as const),
           theme,
@@ -35,11 +46,11 @@ export const generator: Generator = {
       const counts = shuffle(range(1, max), rand).slice(0, rows);
       const art = shuffle(themeArt(theme), rand);
       const answers = shuffle(counts, rand);
-      const title = `Match the ${theme} to the numbers`;
+      const title = `Match the ${themeNoun(theme)} to the numbers`;
       return {
         title: `${title} (1–${max}, set ${seed})`,
         slug: `matching-numbers-${theme}-${seed}`,
-        description: `Count each group of ${theme} and draw a line to the right number (1 to ${max}).`,
+        description: `Count each group of ${themeNoun(theme)} and draw a line to the right number (1 to ${max}).`,
         tags: ["matching", "counting", theme],
         skills: ["counting", "number-recognition"],
         grades: max === 5 ? ["4-5"] : ["4-5", "5-6"],

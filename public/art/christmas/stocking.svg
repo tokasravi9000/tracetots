@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>stocking</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M34 18 L66 18 L66 58 C66 66 62 70 54 76 L38 88 C28 95 14 90 14 79 C14 71 20 67 28 62 L34 58 Z" data-color="red"/>
+  <path d="M22 66 C16 70 14 74 14 79 C14 90 28 95 38 88 L41 86 C36 78 30 71 22 66 Z" data-color="green"/>
+  <rect x="30" y="6" width="40" height="15" rx="4"/>
+</g>
+</svg>

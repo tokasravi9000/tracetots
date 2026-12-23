@@ -1,6 +1,18 @@
 import "server-only";
+import { themeNoun } from "@/lib/art/library";
 import { MARGIN, contentWidth, strokeText, strokeTextWidth } from "@/lib/sheets/blocks";
-import { COUNTING_THEMES, bottom, capitalize, makeGenerate, page, range, rng, shuffle, themeArt, INK } from "./common";
+import {
+  COUNTING_THEMES_WITH_SEASONAL,
+  bottom,
+  capitalize,
+  makeGenerate,
+  page,
+  range,
+  rng,
+  shuffle,
+  themeArt,
+  INK,
+} from "./common";
 import { answerBox, artGroup, panel } from "./layout";
 import type { Generator } from "./types";
 
@@ -16,7 +28,7 @@ export const generator: Generator = {
   combos: () =>
     (["circle", "write", "more"] as Kind[]).flatMap((kind) =>
       [10, 20].flatMap((max) =>
-        COUNTING_THEMES.flatMap((theme) =>
+        COUNTING_THEMES_WITH_SEASONAL.flatMap((theme) =>
           range(1, kind === "more" ? 6 : 12).map((seed) => ({
             ageGroup: max === 10 ? ("4-5" as const) : ("5-6" as const),
             theme,
@@ -33,10 +45,11 @@ export const generator: Generator = {
     const art = shuffle(themeArt(theme), rand);
     const rows = max === 20 ? 4 : 5;
     const counts = shuffle(range(max === 20 ? 6 : 1, max), rand).slice(0, rows);
-    const label = capitalize(theme);
+    const noun = themeNoun(theme);
+    const label = capitalize(noun);
     const titles: Record<Kind, string> = {
-      circle: `Count and circle: ${theme} 1–${max}`,
-      write: `Count and write: ${theme} 1–${max}`,
+      circle: `Count and circle: ${noun} 1–${max}`,
+      write: `Count and write: ${noun} 1–${max}`,
       more: `Which group has more? ${label} 1–${max}`,
     };
     const instruction: Record<Kind, string> = {
@@ -47,7 +60,7 @@ export const generator: Generator = {
     return {
       title: `${titles[kind]} (set ${seed})`,
       slug: `counting-${kind}-${theme}-1-${max}-set-${seed}`,
-      description: `${instruction[kind]} Pictures of ${theme}, numbers up to ${max}.`,
+      description: `${instruction[kind]} Pictures of ${noun}, numbers up to ${max}.`,
       tags: ["counting", `numbers-1-${max}`, theme, kind === "more" ? "more-or-fewer" : `count-and-${kind}`],
       skills:
         kind === "more"

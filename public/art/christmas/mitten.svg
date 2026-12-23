@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>mitten</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M30 82 L30 44 C30 24 40 12 54 12 C68 12 74 26 74 42 L74 48 C80 40 90 43 88 53 C86 62 79 68 74 72 L74 82 Z" data-color="red"/>
+  <rect x="26" y="76" width="52" height="16" rx="5"/>
+  <path d="M52 34 C48 28 40 30 42 37 C44 42 52 47 52 47 C52 47 60 42 62 37 C64 30 56 28 52 34 Z" data-color="white"/>
+</g>
+</svg>

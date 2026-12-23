@@ -21,6 +21,9 @@ import { getPublicDrawings } from "@/lib/drawings/queries";
 import { DrawingSvg } from "@/components/drawings/drawing-svg";
 import { GradeName, Sp } from "@/components/region/regional-text";
 import { getBrowseSummary, getNewToday, getSectionCounts, getTaxonomy } from "@/lib/worksheets/queries";
+import { getShowingFestivals } from "@/lib/festivals/queries";
+import { festivalBySlug } from "@/config/festivals";
+import { FestivalHomeBlock } from "@/components/festivals/festival-parts";
 
 export const metadata: Metadata = {
   title: { absolute: "TraceTots – free printable worksheets for ages 3 to 6" },
@@ -65,6 +68,11 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
       </section>
 
       <Container>
+        {/* Festival block (Christmas, …): only while a festival is on and has sheets. */}
+        <Suspense>
+          <FestivalRows />
+        </Suspense>
+
         <Suspense fallback={<div className="h-96" />}>
           <BrowseSections />
         </Suspense>
@@ -173,6 +181,14 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
       </Container>
     </>
   );
+}
+
+async function FestivalRows() {
+  const showing = await getShowingFestivals();
+  return showing.map((s) => {
+    const festival = festivalBySlug(s.slug);
+    return festival ? <FestivalHomeBlock key={s.slug} festival={festival} summary={s} /> : null;
+  });
 }
 
 async function HowToDrawRow() {

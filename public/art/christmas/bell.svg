@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>bell</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M44 16 C44 7 56 7 56 16" fill="none"/>
+  <circle cx="50" cy="80" r="7" data-color="brown"/>
+  <path d="M50 15 C34 15 28 30 28 46 C28 60 24 68 16 76 L84 76 C76 68 72 60 72 46 C72 30 66 15 50 15 Z" data-color="yellow"/>
+  <path d="M27 62 C40 66 60 66 73 62" fill="none"/>
+</g>
+</svg>

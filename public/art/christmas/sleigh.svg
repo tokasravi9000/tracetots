@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>sleigh</title>
+<g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="42" y="32" width="22" height="20" rx="2" data-color="green"/>
+  <path d="M50 32 L50 52 M42 40 L64 40" fill="none"/>
+  <path d="M10 32 L24 32 C29 32 31 37 33 44 L35 52 L72 52 C76 52 78 48 80 42 L84 28 C86 23 92 25 90 31 L86 56 C84 64 79 68 70 68 L32 68 C24 68 20 62 18 54 Z" data-color="red"/>
+  <path d="M30 68 L30 82 M70 68 L70 82" fill="none"/>
+  <path d="M8 82 L82 82 C89 82 93 78 93 72" fill="none"/>
+</g>
+</svg>
