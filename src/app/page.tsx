@@ -55,11 +55,6 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
               <GradeName slug="4-5" fallback="LKG" /> and <GradeName slug="5-6" fallback="UKG" />. Free to download, ready to
               print at home or school.
             </p>
-            <div className="mt-6">
-              <Suspense fallback={<SearchBox />}>
-                <HomeSearch />
-              </Suspense>
-            </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href="/worksheets">Browse worksheets</ButtonLink>
               <ButtonLink href="/make/counting" variant="secondary">
@@ -69,6 +64,25 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
           </div>
           <div className={andika.className}>
             <NameDemo fontFamily={andika.style.fontFamily} />
+          </div>
+        </Container>
+      </section>
+
+      {/* Search: its own band under the hero, like a search engine's front page. */}
+      <section aria-labelledby="find" className="border-edge bg-tint-tracing border-b">
+        <Container className="py-10 sm:py-14">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 id="find" className="text-[1.9rem] sm:text-[2.4rem]">
+              Find the right worksheet
+            </h2>
+            <p className="text-pencil mt-2 text-[1.1rem]">
+              Type a letter, a picture or a skill. Suggestions appear as you type.
+            </p>
+          </div>
+          <div className="mx-auto mt-6 max-w-3xl text-left">
+            <Suspense fallback={<SearchBox />}>
+              <HomeSearch />
+            </Suspense>
           </div>
         </Container>
       </section>
@@ -204,7 +218,7 @@ async function HomeSearch() {
   return (
     <>
       <SearchBox placeholder={`Search ${count.toLocaleString("en-GB")} worksheets: letter A, snowman, counting…`} />
-      <div className="mt-3 flex flex-wrap items-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
         <span className="text-pencil text-[0.95rem]">Popular:</span>
         {chips.map((c) => (
           <Link

@@ -4,6 +4,10 @@ order: 13
 ---
 Newest first. Each entry: date, what changed, why.
 
+## 2026-12-23: Home search in its own section
+- **What:** the home page search box and its Popular chips moved out of the hero into a separate full-width band under it ("Find the right worksheet", light blue, centred). The hero keeps the title, the two buttons and the name demo. See [[pages-routes]].
+- **Why:** asked to show the search in a separate hero section so it stands out.
+
 ## 2026-12-23: Library search box with suggestions, filters apply at once, no blue focus ring
 - **What:** the search box on the worksheets pages (all worksheets, activities, ages, sections, festival collections) is now the same box as on the home page: suggestions of pages and sheets while typing. Enter or "Search for …" searches with the chosen age, type, skill and sort kept. Changing a filter applies it straight away; "Show sheets" only shows without JavaScript. The search box (home, header and library) no longer gets the blue focus ring inside it when clicked; the box border darkens instead, so keyboard users still see focus. See [[pages-routes]].
 - **Why:** asked for the worksheets page search to work like the home page one, and for the blue border on click to go.
