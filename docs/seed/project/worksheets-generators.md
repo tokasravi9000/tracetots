@@ -35,6 +35,18 @@ Generated sheets wait here as PENDING_REVIEW until an admin approves them. Nothi
 - **Safety rules are the same for one or many** (`src/lib/admin/publish-guard.ts`): Hindi sheets need their word lists reviewed (Admin → Hindi), How to Draw sheets need their drawing reviewed (Admin → Drawings; reviewing a drawing publishes its sheets). Sheets that can't be published yet are skipped and listed with the reason; the rest are published.
 - Code: `bulkReviewAction` in `src/lib/admin/actions.ts`, page `src/app/admin/review`, UI `src/components/admin/review-queue.tsx`.
 
+## Generate (Admin → Generate)
+- **Sections:** **Select all** / **Unselect all** buttons with "n of N selected", plus the group boxes (All English, All skill sections, All Hindi). Each section can still be ticked on its own.
+- **Picture themes:** "All themes" by default; untick it to choose themes, with **Select all** / **Unselect all** for the theme list.
+- Hindi sheets made with "Publish immediately" still wait for review unless their word lists are reviewed (the runner checks `sheet.reviewed`).
+- Code: `src/components/admin/generate-form.tsx`.
+
+## Publish all (Admin → Worksheets)
+- **Publish all N** above the list publishes every **draft** and every sheet **waiting for review** that matches the current search, status filter and generation job, across all pages (not only the 25 shown). **Rejected** sheets are never touched. A second click (**Yes, publish all**) confirms it.
+- Same safety rules as the Review queue (`publish-guard.ts`): sheets from unreviewed Hindi lists or unreviewed drawings are skipped and listed with the reason. On the local database: 497 waiting, 315 published by it, 182 How to Draw sheets skipped.
+- A sheet that was published before keeps its first publish date.
+- Code: `publishAllAction` in `src/lib/admin/actions.ts` (filters from `adminWorksheetWhere()` in `src/lib/admin/queries.ts`), UI `src/components/admin/publish-all.tsx`.
+
 ## Languages
 
 - Content languages live in `src/config/languages.ts` (English and Hindi on; Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada listed but off). Adding one is a config change: no schema change.

@@ -7,8 +7,11 @@ import type { WorksheetStatus } from "@/generated/prisma/enums";
 
 export const ADMIN_PAGE_SIZE = 25;
 
-export async function listAdminWorksheets(opts: { q?: string; status?: WorksheetStatus; page: number; job?: string }) {
-  const where: Prisma.WorksheetWhereInput = {
+export type AdminWorksheetFilter = { q?: string; status?: WorksheetStatus; job?: string };
+
+/** The Admin → Worksheets filters (search, status, generation job) as a Prisma where. */
+export function adminWorksheetWhere(opts: AdminWorksheetFilter): Prisma.WorksheetWhereInput {
+  return {
     ...(opts.status ? { status: opts.status } : {}),
     ...(opts.job ? { generationJobId: opts.job } : {}),
     ...(opts.q
@@ -20,7 +23,14 @@ export async function listAdminWorksheets(opts: { q?: string; status?: Worksheet
         }
       : {}),
   };
-  const [items, total, counts] = await Promise.all([
+}
+
+/** Sheets "Publish all" acts on: drafts and sheets waiting for review (never rejected ones). */
+export const UNPUBLISHED: WorksheetStatus[] = ["DRAFT", "PENDING_REVIEW"];
+
+export async function listAdminWorksheets(opts: AdminWorksheetFilter & { page: number }) {
+  const where = adminWorksheetWhere(opts);
+  const [items, total, counts, unpublished] = await Promise.all([
     db.worksheet.findMany({
       where,
       orderBy: [{ updatedAt: "desc" }],
@@ -41,10 +51,12 @@ export async function listAdminWorksheets(opts: { q?: string; status?: Worksheet
     }),
     db.worksheet.count({ where }),
     db.worksheet.groupBy({ by: ["status"], _count: true }),
+    db.worksheet.count({ where: { AND: [where, { status: { in: UNPUBLISHED } }] } }),
   ]);
   return {
     items,
     total,
+    unpublished,
     pageCount: Math.max(1, Math.ceil(total / ADMIN_PAGE_SIZE)),
     statusCounts: Object.fromEntries(counts.map((c) => [c.status, c._count])) as Partial<
       Record<WorksheetStatus, number>
@@ -92,7 +104,10 @@ export const REVIEW_PAGE_SIZE = 48;
  * Also returns how many wait in each section (for the filter).
  */
 export async function getPendingWorksheets(options: { section?: string; page?: number } = {}) {
-  const where = { status: "PENDING_REVIEW" as const, ...(options.section ? { section: { slug: options.section } } : {}) };
+  const where = {
+    status: "PENDING_REVIEW" as const,
+    ...(options.section ? { section: { slug: options.section } } : {}),
+  };
   const [total, grouped] = await Promise.all([
     db.worksheet.count({ where }),
     db.worksheet.groupBy({ by: ["sectionId"], where: { status: "PENDING_REVIEW" }, _count: { _all: true } }),
@@ -119,7 +134,10 @@ export async function getPendingWorksheets(options: { section?: string; page?: n
         grades: { select: { name: true } },
       },
     }),
-    db.section.findMany({ where: { id: { in: grouped.flatMap((g) => (g.sectionId ? [g.sectionId] : [])) } }, select: { id: true, slug: true, name: true } }),
+    db.section.findMany({
+      where: { id: { in: grouped.flatMap((g) => (g.sectionId ? [g.sectionId] : [])) } },
+      select: { id: true, slug: true, name: true },
+    }),
   ]);
   const sections = grouped
     .flatMap((g) => {

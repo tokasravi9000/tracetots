@@ -4,6 +4,10 @@ order: 13
 ---
 Newest first. Each entry: date, what changed, why.
 
+## 2026-12-23: Select all / Unselect all in Generate, Publish all in Worksheets
+- **What:** Admin → Generate has **Select all** and **Unselect all** buttons (with "n of N selected") for sections and for picture themes, instead of the single "All sections" box. Admin → Worksheets has a **Publish all N** button that publishes every draft and sheet waiting for review matching the current search / status / job, across all pages, after a confirm click. Rejected sheets are left alone; sheets from unreviewed Hindi lists or drawings are skipped and listed, same as the Review queue. See [[worksheets-generators]].
+- **Why:** asked for a quick way to tick and untick all boxes when generating, and to publish everything with one button instead of one sheet at a time.
+
 ## 2026-12-23: Home search in its own section
 - **What:** the home page search box and its Popular chips moved out of the hero into a separate full-width band under it ("Find the right worksheet", soft peach background, centred). The hero keeps the title, the two buttons and the name demo. See [[pages-routes]].
 - **Why:** asked to show the search in a separate hero section so it stands out.

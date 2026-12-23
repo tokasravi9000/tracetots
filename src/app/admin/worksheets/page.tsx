@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth/dal";
 import { listAdminWorksheets } from "@/lib/admin/queries";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { RowActions } from "@/components/admin/row-actions";
+import { PublishAll } from "@/components/admin/publish-all";
 import { ButtonLink } from "@/components/ui/button";
 import type { WorksheetStatus } from "@/generated/prisma/enums";
 
@@ -77,6 +78,12 @@ async function WorksheetsTable({ searchParams }: Pick<PageProps<"/admin/workshee
         ))}
       </nav>
 
+      <PublishAll
+        key={`${q}|${status ?? ""}|${job ?? ""}`}
+        count={data.unpublished}
+        filters={{ q: q || undefined, status, job }}
+        scope={[q ? `matching “${q}”` : "", job ? "from this job" : ""].filter(Boolean).join(" ")}
+      />
       <p className="text-pencil">
         {data.total.toLocaleString("en-GB")} worksheets
         {job ? (

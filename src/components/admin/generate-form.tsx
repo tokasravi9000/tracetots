@@ -13,7 +13,14 @@ import { Alert } from "@/components/ui/alert";
 import { JobProgress } from "./job-progress";
 import type { JobSummary } from "@/lib/generation/runner";
 
-type SectionOption = { section: string; name: string; nativeName: string | null; language: string; category: string; target: number };
+type SectionOption = {
+  section: string;
+  name: string;
+  nativeName: string | null;
+  language: string;
+  category: string;
+  target: number;
+};
 const THEMES = ["animals", "fruits", "vegetables", "vehicles", "nature", "home", "school", "festivals", "christmas"];
 const AGES: [GenerationInput["ageGroup"], string][] = [
   ["all", "All ages"],
@@ -22,6 +29,50 @@ const AGES: [GenerationInput["ageGroup"], string][] = [
   ["5-6", "UKG (5–6)"],
 ];
 const COUNTS = ["10", "25", "50", "100", "target", "custom"] as const;
+
+const smallBtn =
+  "min-h-10 rounded-lg border-2 border-edge bg-sheet px-3 font-semibold hover:border-crayon hover:text-crayon disabled:opacity-50 disabled:hover:border-edge disabled:hover:text-current";
+
+/** "Select all" / "Unselect all" buttons for a list of checkboxes. */
+function AllButtons({
+  what,
+  chosen,
+  total,
+  onAll,
+  onNone,
+}: {
+  what: string;
+  chosen: number;
+  total: number;
+  onAll: () => void;
+  onNone: () => void;
+}) {
+  return (
+    <span className="flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        className={smallBtn}
+        disabled={chosen === total}
+        onClick={onAll}
+        aria-label={`Select all ${what}`}
+      >
+        Select all
+      </button>
+      <button
+        type="button"
+        className={smallBtn}
+        disabled={chosen === 0}
+        onClick={onNone}
+        aria-label={`Unselect all ${what}`}
+      >
+        Unselect all
+      </button>
+      <span className="text-pencil text-[0.95rem]" aria-live="polite">
+        {chosen} of {total} selected
+      </span>
+    </span>
+  );
+}
 
 const chip =
   "flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border-2 border-edge bg-sheet px-3 py-1.5 has-[:checked]:border-crayon has-[:checked]:bg-tint-tracing has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-crayon";
@@ -75,11 +126,11 @@ export function GenerateForm({ sections }: { sections: SectionOption[] }) {
   if (job) return <JobProgress initial={job} />;
 
   const toggle = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
-  const all = chosen.length === sections.length;
   const skills = sections.filter((s) => s.category === "skills").map((s) => s.section);
   const of = (lang: string) => sections.filter((s) => s.language === lang).map((s) => s.section);
   const hasAll = (list: string[]) => list.length > 0 && list.every((s) => chosen.includes(s));
-  const toggleGroup = (list: string[]) => setChosen(hasAll(list) ? chosen.filter((s) => !list.includes(s)) : [...new Set([...chosen, ...list])]);
+  const toggleGroup = (list: string[]) =>
+    setChosen(hasAll(list) ? chosen.filter((s) => !list.includes(s)) : [...new Set([...chosen, ...list])]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -89,27 +140,40 @@ export function GenerateForm({ sections }: { sections: SectionOption[] }) {
         <legend className="sr-only">Sections</legend>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-[1.25rem]">Sections</h2>
-          <label className={chip}>
-            <input
-              type="checkbox"
-              checked={all}
-              onChange={() => setChosen(all ? [] : sections.map((s) => s.section))}
-              className="accent-crayon size-5"
-            />
-            <span className="font-semibold">All sections</span>
-          </label>
+          <AllButtons
+            what="sections"
+            chosen={chosen.length}
+            total={sections.length}
+            onAll={() => setChosen(sections.map((s) => s.section))}
+            onNone={() => setChosen([])}
+          />
           {of("hi").length ? (
             <span className="flex flex-wrap gap-2">
               <label className={chip}>
-                <input type="checkbox" checked={hasAll(of("en"))} onChange={() => toggleGroup(of("en"))} className="accent-crayon size-5" />
+                <input
+                  type="checkbox"
+                  checked={hasAll(of("en"))}
+                  onChange={() => toggleGroup(of("en"))}
+                  className="accent-crayon size-5"
+                />
                 <span className="font-semibold">All English sections</span>
               </label>
               <label className={chip}>
-                <input type="checkbox" checked={hasAll(skills)} onChange={() => toggleGroup(skills)} className="accent-crayon size-5" />
+                <input
+                  type="checkbox"
+                  checked={hasAll(skills)}
+                  onChange={() => toggleGroup(skills)}
+                  className="accent-crayon size-5"
+                />
                 <span className="font-semibold">All skill sections (fine motor)</span>
               </label>
               <label className={chip}>
-                <input type="checkbox" checked={hasAll(of("hi"))} onChange={() => toggleGroup(of("hi"))} className="accent-crayon size-5" />
+                <input
+                  type="checkbox"
+                  checked={hasAll(of("hi"))}
+                  onChange={() => toggleGroup(of("hi"))}
+                  className="accent-crayon size-5"
+                />
                 <span className="font-semibold">
                   All Hindi sections <span lang="hi">(हिंदी)</span>
                 </span>
@@ -208,6 +272,17 @@ export function GenerateForm({ sections }: { sections: SectionOption[] }) {
             />
             All themes
           </label>
+          {!allThemes ? (
+            <div className="mb-2">
+              <AllButtons
+                what="themes"
+                chosen={themes.length}
+                total={THEMES.length}
+                onAll={() => setThemes([...THEMES])}
+                onNone={() => setThemes([])}
+              />
+            </div>
+          ) : null}
           {!allThemes ? (
             <div className="flex flex-wrap gap-2">
               {THEMES.map((t) => (

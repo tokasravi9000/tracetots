@@ -5,6 +5,7 @@ import { blockText, publishGuard, summariseBlocks, type Block } from "./publish-
 import { z } from "zod";
 import { PDFDocument } from "pdf-lib";
 import { db } from "@/lib/db";
+import { adminWorksheetWhere, UNPUBLISHED } from "./queries";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { storage, storageKeys } from "@/lib/storage";
 import { clearWorksheetImages } from "@/lib/worksheets/image";
@@ -80,8 +81,12 @@ export async function bulkReviewAction(input: unknown): Promise<BulkReviewResult
     ...(ids?.length ? { id: { in: ids } } : {}),
     ...(all?.section ? { section: { slug: all.section } } : {}),
   };
-  const sheets = await db.worksheet.findMany({ where, select: { id: true, generationParams: true, section: { select: { slug: true } } } });
-  if (!sheets.length) return { ok: true, done: 0, message: "Nothing to do: those sheets are no longer waiting for review." };
+  const sheets = await db.worksheet.findMany({
+    where,
+    select: { id: true, generationParams: true, section: { select: { slug: true } } },
+  });
+  if (!sheets.length)
+    return { ok: true, done: 0, message: "Nothing to do: those sheets are no longer waiting for review." };
 
   let allowed = sheets.map((s) => s.id);
   const blocks: Block[] = [];
@@ -99,7 +104,10 @@ export async function bulkReviewAction(input: unknown): Promise<BulkReviewResult
     const chunk = allowed.slice(i, i + 1000);
     await db.$transaction([
       // Keep an earlier publish date if a sheet had one; otherwise "now".
-      db.worksheet.updateMany({ where: { id: { in: chunk }, status: "PENDING_REVIEW", publishedAt: null }, data: { status, ...(status === "PUBLISHED" ? { publishedAt: now } : {}) } }),
+      db.worksheet.updateMany({
+        where: { id: { in: chunk }, status: "PENDING_REVIEW", publishedAt: null },
+        data: { status, ...(status === "PUBLISHED" ? { publishedAt: now } : {}) },
+      }),
       db.worksheet.updateMany({ where: { id: { in: chunk }, status: "PENDING_REVIEW" }, data: { status } }),
     ]);
   }
@@ -114,6 +122,66 @@ export async function bulkReviewAction(input: unknown): Promise<BulkReviewResult
     message: allowed.length
       ? `${verb} ${allowed.length} sheet${allowed.length === 1 ? "" : "s"}.${skippedTotal ? ` ${skippedTotal} skipped (see below).` : ""}`
       : `Nothing approved: ${skippedTotal} sheet${skippedTotal === 1 ? "" : "s"} can't be published yet.`,
+  };
+}
+
+const publishAllSchema = z.object({
+  q: z.string().max(80).optional(),
+  status: z.enum(["DRAFT", "PENDING_REVIEW", "PUBLISHED", "REJECTED"]).optional(),
+  job: z
+    .string()
+    .regex(/^[a-z0-9]{10,40}$/)
+    .optional(),
+});
+
+/**
+ * Admin → Worksheets "Publish all": publishes every draft and every sheet waiting for review that
+ * matches the list's current filters (search, status, job), across all pages. Rejected sheets are
+ * left alone. Runs the same checks as one-by-one publishing: sheets from unreviewed Hindi lists
+ * or unreviewed drawings are skipped and reported.
+ */
+export async function publishAllAction(input: unknown): Promise<BulkReviewResult> {
+  if (!(await adminOrNull())) return FORBIDDEN;
+  const p = publishAllSchema.safeParse(input);
+  if (!p.success) return { ok: false, message: "Something went wrong." };
+  const where = { AND: [adminWorksheetWhere(p.data), { status: { in: UNPUBLISHED } }] };
+  const sheets = await db.worksheet.findMany({
+    where,
+    select: { id: true, generationParams: true, section: { select: { slug: true } } },
+  });
+  if (!sheets.length)
+    return { ok: true, done: 0, message: "Nothing to publish: every sheet here is already published." };
+
+  const blockedBy = await publishGuard();
+  const allowed: string[] = [];
+  const blocks: Block[] = [];
+  for (const s of sheets) {
+    const b = blockedBy(s);
+    if (b) blocks.push(b);
+    else allowed.push(s.id);
+  }
+  const now = new Date();
+  for (let i = 0; i < allowed.length; i += 1000) {
+    const chunk = allowed.slice(i, i + 1000);
+    const still = { id: { in: chunk }, status: { in: UNPUBLISHED } };
+    await db.$transaction([
+      // Keep an earlier publish date if a sheet had one (unpublished, then published again).
+      db.worksheet.updateMany({
+        where: { ...still, publishedAt: null },
+        data: { status: "PUBLISHED", publishedAt: now },
+      }),
+      db.worksheet.updateMany({ where: still, data: { status: "PUBLISHED" } }),
+    ]);
+  }
+  refresh();
+  const skipped = blocks.length;
+  return {
+    ok: true,
+    done: allowed.length,
+    skipped: summariseBlocks(blocks),
+    message: allowed.length
+      ? `Published ${allowed.length.toLocaleString("en-GB")} sheet${allowed.length === 1 ? "" : "s"}.${skipped ? ` ${skipped} skipped (see below).` : ""}`
+      : `Nothing published: ${skipped} sheet${skipped === 1 ? "" : "s"} can't be published yet.`,
   };
 }
 
@@ -167,7 +235,14 @@ export async function saveWorksheetAction(form: FormData): Promise<ActionResult 
     typeof id === "string" && id
       ? await db.worksheet.findUnique({
           where: { id },
-          select: { id: true, slug: true, previewImageKey: true, publishedAt: true, generationParams: true, section: { select: { slug: true } } },
+          select: {
+            id: true,
+            slug: true,
+            previewImageKey: true,
+            publishedAt: true,
+            generationParams: true,
+            section: { select: { slug: true } },
+          },
         })
       : null;
   if (id && !existing) return { ok: false, message: "That sheet no longer exists." };
