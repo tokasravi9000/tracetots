@@ -28,11 +28,22 @@ export function SearchBox({
   placeholder = "Search worksheets: letter A, snowman, counting…",
   size = "large",
   autoFocus = false,
+  embedded = false,
+  defaultValue = "",
+  label,
   onClose,
 }: {
   placeholder?: string;
   size?: "large" | "compact";
   autoFocus?: boolean;
+  /**
+   * Inside another form (the library filters): no form of its own, the input is that form's `q`,
+   * so Enter and "Search" submit it together with the chosen filters.
+   */
+  embedded?: boolean;
+  defaultValue?: string;
+  /** A visible label above the box; without it the label is for screen readers only. */
+  label?: string;
   /** Called after choosing something, or Escape on an empty box (the header search closes). */
   onClose?: () => void;
 }) {
@@ -40,7 +51,7 @@ export function SearchBox({
   const region = useRegion();
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(defaultValue);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [result, setResult] = useState<{ q: string; data: SuggestResponse } | null>(null);
@@ -80,16 +91,23 @@ export function SearchBox({
           thumb: `/api/previews/${s.id}`,
           group: "Worksheets" as const,
         })),
-        { key: "all", href: searchHref(query), label: `Search all worksheets for “${query}”`, group: "" as const },
+        {
+          key: "all",
+          href: searchHref(query),
+          label: embedded ? `Search for “${query}”` : `Search all worksheets for “${query}”`,
+          group: "" as const,
+        },
       ]
     : [];
   const showList = open && options.length > 0;
   const optionId = (i: number) => `${id}-opt-${i}`;
 
-  function go(href: string) {
+  function go(href: string, key?: string) {
     setOpen(false);
     setActive(-1);
-    router.push(href);
+    // In the library, "Search for …" keeps the chosen filters: submit the surrounding form.
+    if (embedded && key === "all" && input.current?.form) input.current.form.requestSubmit();
+    else router.push(href);
     onClose?.();
   }
 
@@ -108,11 +126,12 @@ export function SearchBox({
       else onClose?.();
     } else if (e.key === "Enter" && showList && active >= 0) {
       e.preventDefault();
-      go(options[active]!.href);
+      go(options[active]!.href, options[active]!.key);
     }
   }
 
   const large = size === "large";
+  const Box = embedded ? "div" : "form";
   return (
     <div
       className="relative"
@@ -120,14 +139,23 @@ export function SearchBox({
         if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
       }}
     >
-      <form
-        role="search"
-        action="/worksheets"
-        onSubmit={(e) => {
-          e.preventDefault();
-          go(searchHref(q));
-        }}
-        className={`border-edge bg-sheet focus-within:border-crayon flex items-center gap-2 rounded-xl border-2 shadow-[3px_3px_0_0_var(--color-edge)] ${large ? "p-1.5 pl-4" : "p-1 pl-3"}`}
+      {label ? (
+        <label htmlFor={`${id}-q`} className="mb-1.5 block font-semibold">
+          {label}
+        </label>
+      ) : null}
+      <Box
+        {...(embedded
+          ? {}
+          : {
+              role: "search",
+              action: "/worksheets",
+              onSubmit: (e: React.FormEvent) => {
+                e.preventDefault();
+                go(searchHref(q));
+              },
+            })}
+        className={`border-edge bg-sheet focus-within:border-ink flex items-center gap-2 rounded-xl border-2 shadow-[3px_3px_0_0_var(--color-edge)] ${large ? "p-1.5 pl-4" : "p-1 pl-3"}`}
       >
         <svg
           viewBox="0 0 24 24"
@@ -141,9 +169,11 @@ export function SearchBox({
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />
         </svg>
-        <label htmlFor={`${id}-q`} className="sr-only">
-          Search worksheets
-        </label>
+        {label ? null : (
+          <label htmlFor={`${id}-q`} className="sr-only">
+            Search worksheets
+          </label>
+        )}
         <input
           ref={input}
           id={`${id}-q`}
@@ -167,6 +197,8 @@ export function SearchBox({
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
+          // The whole box shows focus (its border darkens), so no blue ring on the text itself.
+          style={{ outline: "none" }}
           className={`placeholder:text-pencil/75 min-w-0 flex-1 bg-transparent outline-none [&::-webkit-search-cancel-button]:hidden ${large ? "min-h-12 text-[1.15rem]" : "min-h-10 text-[1rem]"}`}
         />
         <button
@@ -175,7 +207,7 @@ export function SearchBox({
         >
           Search
         </button>
-      </form>
+      </Box>
 
       <p className="sr-only" aria-live="polite">
         {showList ? `${options.length - 1} suggestions. Use the up and down arrows to choose.` : ""}
@@ -201,7 +233,12 @@ export function SearchBox({
               aria-selected={i === active}
               tabIndex={-1}
               href={o.href}
-              onClick={() => {
+              onClick={(e) => {
+                if (embedded && o.key === "all") {
+                  e.preventDefault();
+                  go(o.href, o.key);
+                  return;
+                }
                 setOpen(false);
                 onClose?.();
               }}

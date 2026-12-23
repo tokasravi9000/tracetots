@@ -4,6 +4,10 @@ order: 13
 ---
 Newest first. Each entry: date, what changed, why.
 
+## 2026-12-23: Library search box with suggestions, filters apply at once, no blue focus ring
+- **What:** the search box on the worksheets pages (all worksheets, activities, ages, sections, festival collections) is now the same box as on the home page: suggestions of pages and sheets while typing. Enter or "Search for …" searches with the chosen age, type, skill and sort kept. Changing a filter applies it straight away; "Show sheets" only shows without JavaScript. The search box (home, header and library) no longer gets the blue focus ring inside it when clicked; the box border darkens instead, so keyboard users still see focus. See [[pages-routes]].
+- **Why:** asked for the worksheets page search to work like the home page one, and for the blue border on click to go.
+
 ## 2026-12-23: Search box on the home page and in the header
 - **What:** a big search box in the home page hero with suggestions while typing (pages such as "Christmas printables" or "Colouring pages", plus up to 5 sheets with thumbnails, plus "Search all worksheets for …"), keyboard and screen-reader support, and Popular chips under it (the festival on now first). A magnifier button in the header opens the same box on every page. New route `GET /api/search/suggest` (rate-limited, the search text is never logged or stored). The library search now matches every word in any order instead of the exact phrase, ignores filler words (free, worksheets, kids…), matches US "color" to "colour" and drops a final "s": "christmas colouring" went from 0 to 30 sheets; single-letter searches are unchanged. To fit the search button, Parent Corner moved into the Worksheets menu below 1280 px and while a festival link is in the bar. Tests: `src/lib/search/pages.test.ts`, `terms.test.ts`. See [[pages-routes]], [[festivals]].
 - **Why:** asked for a Google-style search on the home page so parents find sheets quickly. Multi-word and US-spelling searches used to find nothing.

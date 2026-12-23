@@ -1,4 +1,5 @@
-import Form from "next/form";
+import { SearchBox } from "@/components/search/search-box";
+import { LibraryForm } from "./library-form";
 import { Suspense } from "react";
 import { SearchFestivalCallout } from "@/components/festivals/festival-parts";
 import Link from "next/link";
@@ -62,21 +63,18 @@ export async function Library({ basePath, searchParams, fixed = {} }: Props) {
 
   return (
     <div className="flex flex-col gap-8">
-      <Form
+      <LibraryForm
         action={basePath}
         className="paper grid gap-4 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end"
       >
-        <div className="flex flex-col gap-1.5 sm:col-span-2">
-          <label htmlFor="q" className="font-semibold">
-            Search
-          </label>
-          <input
-            id="q"
-            name="q"
-            type="search"
-            defaultValue={filters.q}
+        <div className="sm:col-span-2">
+          <SearchBox
+            key={filters.q ?? ""}
+            embedded
+            size="compact"
+            label="Search"
+            defaultValue={filters.q ?? ""}
             placeholder="e.g. letter B, maze, apples"
-            className={`${selectClass} placeholder:text-pencil/70`}
           />
         </div>
         <FiltersToggle startOpen={activeFilters > 0} activeCount={activeFilters}>
@@ -138,11 +136,11 @@ export async function Library({ basePath, searchParams, fixed = {} }: Props) {
         </FiltersToggle>
         <button
           type="submit"
-          className="bg-crayon font-display hover:bg-crayon-dark min-h-12 rounded-lg px-5 font-semibold whitespace-nowrap text-white sm:col-span-2 lg:col-span-1"
+          className="bg-crayon font-display hover:bg-crayon-dark min-h-12 rounded-lg px-5 font-semibold whitespace-nowrap text-white group-data-[js]:hidden sm:col-span-2 lg:col-span-1"
         >
           Show sheets
         </button>
-      </Form>
+      </LibraryForm>
 
       {/* "santa", "christmas colouring"…: a box to the festival's printables (not on festival pages). */}
       {filters.q && !fixed.tags ? (
