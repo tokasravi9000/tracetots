@@ -5,6 +5,7 @@ import { MobileAccountLinks, UserNav } from "./user-nav";
 import { RegionSwitcher } from "@/components/region/region-switcher";
 import { getFestivalLinks } from "@/lib/festivals/queries";
 import { FestivalBanner } from "./festival-banner";
+import { HeaderSearch } from "@/components/search/header-search";
 
 export function SiteHeader() {
   return (
@@ -15,6 +16,9 @@ export function SiteHeader() {
           <MainNavWithFestivals />
         </Suspense>
         <div className="flex items-center gap-1.5 sm:gap-2">
+          <Suspense fallback={<div className="size-11" aria-hidden="true" />}>
+            <HeaderSearch />
+          </Suspense>
           {/* On phones the region switcher lives in the menu (no room in the bar). */}
           <div className="hidden sm:block">
             <RegionSwitcher />

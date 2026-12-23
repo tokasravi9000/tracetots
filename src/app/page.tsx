@@ -20,8 +20,9 @@ import { getSkillSections, getWorkbooks } from "@/lib/skills/queries";
 import { getPublicDrawings } from "@/lib/drawings/queries";
 import { DrawingSvg } from "@/components/drawings/drawing-svg";
 import { GradeName, Sp } from "@/components/region/regional-text";
-import { getBrowseSummary, getNewToday, getSectionCounts, getTaxonomy } from "@/lib/worksheets/queries";
-import { getShowingFestivals } from "@/lib/festivals/queries";
+import { getBrowseSummary, getNewToday, getPublishedCount, getSectionCounts, getTaxonomy } from "@/lib/worksheets/queries";
+import { getFestivalLinks, getShowingFestivals } from "@/lib/festivals/queries";
+import { SearchBox } from "@/components/search/search-box";
 import { festivalBySlug } from "@/config/festivals";
 import { FestivalHomeBlock } from "@/components/festivals/festival-parts";
 
@@ -54,6 +55,11 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
               <GradeName slug="4-5" fallback="LKG" /> and <GradeName slug="5-6" fallback="UKG" />. Free to download, ready to
               print at home or school.
             </p>
+            <div className="mt-6">
+              <Suspense fallback={<SearchBox />}>
+                <HomeSearch />
+              </Suspense>
+            </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href="/worksheets">Browse worksheets</ButtonLink>
               <ButtonLink href="/make/counting" variant="secondary">
@@ -179,6 +185,37 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
           <FaqList limit={4} />
         </section>
       </Container>
+    </>
+  );
+}
+
+/** Popular searches under the home search box: the festival on now first. */
+const POPULAR = [
+  { label: "Letter A", href: "/worksheets?q=letter+a" },
+  { label: "Counting 1–10", href: "/worksheets/counting/counting" },
+  { label: "Colouring pages", href: "/worksheets/drawing/colouring-pages" },
+  { label: "Dot-to-dot", href: "/worksheets/puzzles/dot-to-dot" },
+  { label: "Name tracing", href: "/make/name-tracing" },
+];
+
+async function HomeSearch() {
+  const [count, festivals] = await Promise.all([getPublishedCount(["en"]), getFestivalLinks()]);
+  const chips = [...festivals.map((f) => ({ label: f.label, href: f.href })), ...POPULAR];
+  return (
+    <>
+      <SearchBox placeholder={`Search ${count.toLocaleString("en-GB")} worksheets: letter A, snowman, counting…`} />
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <span className="text-pencil text-[0.95rem]">Popular:</span>
+        {chips.map((c) => (
+          <Link
+            key={c.href}
+            href={c.href}
+            className="border-edge bg-sheet hover:border-crayon hover:text-crayon inline-flex min-h-9 items-center rounded-full border px-3 text-[0.95rem] font-semibold"
+          >
+            <Sp>{c.label}</Sp>
+          </Link>
+        ))}
+      </div>
     </>
   );
 }

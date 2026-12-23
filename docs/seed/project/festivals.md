@@ -18,7 +18,8 @@ While a festival is on (its `show` dates) and has published sheets, everything b
 
 | Where | What | Code |
 |---|---|---|
-| Top menu bar | Icon + highlighted "Christmas" link after Worksheets. **From 1280 px only**: below that the bar has no room (it pushed "Create free account" off a 1024 px screen) | `main-nav.tsx` |
+| Top menu bar | Icon + highlighted "Christmas" link after Worksheets. **From 1280 px only**: below that the bar has no room (it pushed "Create free account" off a 1024 px screen). While it shows, Parent Corner moves into the Worksheets menu to make room | `main-nav.tsx` |
+| Home search box | The festival is the first **Popular** chip, and festival words suggest its pages | `src/app/page.tsx`, `src/lib/search/pages.ts` |
 | Worksheets dropdown | "Christmas printables · 233 free sheets" first in the Browse column | `main-nav.tsx` |
 | Phone menu | "On now" group at the top | `main-nav.tsx` |
 | Every page | Slim yellow banner under the header: "Christmas printables are here: 233 free sheets →", with a close button. Closing is remembered on the device per festival and year (`tt-festival-banner:<slug>:<year>` in local storage), so it comes back next year. Not shown in the admin or on the festival's own pages | `festival-banner.tsx`, `FestivalBanners` in `site-header.tsx`, root layout |

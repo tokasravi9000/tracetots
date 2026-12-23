@@ -31,7 +31,7 @@ export function MainNavLinks({ pathname = "", festivals = [] }: { pathname?: str
   const here = (href: string) => (isActive(pathname, href) ? ("page" as const) : undefined);
   const browse = useVisible(BROWSE_NAV);
   const inWorksheets = [...BROWSE_NAV, ...AGE_NAV, ...ACTIVITY_NAV].some(
-    (i) => i.href !== "/workbooks" && isActive(pathname, i.href),
+    (i) => i.href !== "/workbooks" && i.href !== "/parents" && isActive(pathname, i.href),
   );
   return (
     <nav aria-label="Main" className="hidden lg:block">
@@ -116,7 +116,8 @@ export function MainNavLinks({ pathname = "", festivals = [] }: { pathname?: str
             ))}
           </NavDropdown>
         </li>
-        <li>
+        {/* No room below 1280 px (search button), or beside a festival link: then it is in the Worksheets menu. */}
+        <li className={festivals.length ? "hidden" : "hidden xl:block"}>
           <Link href="/parents" aria-current={here("/parents")} className={PRIMARY}>
             Parent Corner
           </Link>

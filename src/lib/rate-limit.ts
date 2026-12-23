@@ -35,6 +35,8 @@ export const LIMITS = {
   download: { limit: 60, window: 60 * 60 },
   view: { limit: 300, window: 60 * 60 },
   blankPaper: { limit: 60, window: 60 * 60 },
+  /** Search box suggestions: one request per pause in typing. */
+  suggest: { limit: 600, window: 60 * 60 },
   contact: { limit: 5, window: 60 * 60 },
   accountChange: { limit: 10, window: 60 * 60 },
 } as const;

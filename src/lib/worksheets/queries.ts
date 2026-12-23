@@ -3,6 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/lib/db";
 import type { Prisma } from "@/generated/prisma/client";
 import { canDownloadImage } from "./image-rules";
+import { searchTerms } from "@/lib/search/terms";
 
 /**
  * Public, cacheable worksheet queries. Everything here only returns PUBLISHED
@@ -186,6 +187,48 @@ async function letterSheetIds(letter: string): Promise<string[]> {
   return rows.map((r) => r.id);
 }
 
+/**
+ * The text-search part of a sheet query (library search and search suggestions share it).
+ * Every word must match somewhere (title, subtitle, description, tags or skills), in any order:
+ * "christmas colouring" finds "Colour the snowman" (tag christmas). US "color" finds "colour".
+ */
+async function searchWhere(q: string): Promise<Prisma.WorksheetWhereInput> {
+  const letter = LETTER_SEARCH.exec(q)?.[1];
+  if (letter) return { id: { in: await letterSheetIds(letter) } };
+  const field = (t: string): Prisma.WorksheetWhereInput => ({
+    OR: [
+      { title: { contains: t, mode: "insensitive" } },
+      { subtitle: { contains: t, mode: "insensitive" } },
+      { description: { contains: t, mode: "insensitive" } },
+      { tags: { some: { name: { contains: t, mode: "insensitive" } } } },
+      { skills: { some: { name: { contains: t, mode: "insensitive" } } } },
+    ],
+  });
+  return { AND: searchTerms(q).map(field) };
+}
+
+/** A few sheets for the search box while someone types: the most downloaded matches. */
+export async function suggestWorksheets(q: string, languages: string[], limit = 5) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("worksheets");
+  const rows = await db.worksheet.findMany({
+    where: { status: "PUBLISHED", language: { in: languages }, ...(await searchWhere(q)) },
+    orderBy: [{ downloadCount: "desc" }, { publishedAt: "desc" }, { slug: "asc" }],
+    take: limit,
+    select: cardSelect,
+  });
+  return rows.map(toCard);
+}
+
+/** Published sheets in these languages (the "Search 2,454 worksheets" placeholder). */
+export async function getPublishedCount(languages: string[]) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("worksheets");
+  return db.worksheet.count({ where: { status: "PUBLISHED", language: { in: languages } } });
+}
+
 export async function listWorksheets(filters: LibraryFilters) {
   "use cache";
   cacheLife("minutes");
@@ -193,7 +236,6 @@ export async function listWorksheets(filters: LibraryFilters) {
 
   const page = Math.max(1, filters.page ?? 1);
   const q = filters.q?.trim().slice(0, 80);
-  const letter = q ? LETTER_SEARCH.exec(q)?.[1] : undefined;
   const where: Prisma.WorksheetWhereInput = {
     status: "PUBLISHED",
     ...(filters.category ? { category: { slug: filters.category } } : {}),
@@ -203,19 +245,7 @@ export async function listWorksheets(filters: LibraryFilters) {
     ...(filters.language ? { language: filters.language } : {}),
     ...(filters.languages ? { language: { in: filters.languages } } : {}),
     ...(filters.tags?.length ? { tags: { some: { slug: { in: filters.tags } } } } : {}),
-    ...(letter
-      ? { id: { in: await letterSheetIds(letter) } }
-      : q
-      ? {
-          OR: [
-            { title: { contains: q, mode: "insensitive" } },
-            { subtitle: { contains: q, mode: "insensitive" } },
-            { description: { contains: q, mode: "insensitive" } },
-            { tags: { some: { name: { contains: q, mode: "insensitive" } } } },
-            { skills: { some: { name: { contains: q, mode: "insensitive" } } } },
-          ],
-        }
-      : {}),
+    ...(q ? await searchWhere(q) : {}),
   };
   const orderBy: Prisma.WorksheetOrderByWithRelationInput[] =
     filters.sort === "popular"

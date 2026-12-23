@@ -19,6 +19,8 @@ export const BROWSE_NAV = [
   { href: "/new", label: "New sheets", sub: "The latest sheets" },
   { href: "/hindi", label: "Hindi worksheets", sub: "हिंदी letters, matras and words", indiaOnly: true },
   { href: "/workbooks", label: "Workbooks", sub: "Ready-made printable books" },
+  // Also in the bar from 1280 px when no festival is on; below that, and during festivals, only here.
+  { href: "/parents", label: "Parent Corner", sub: "Ideas for learning at home" },
 ] as const;
 
 /** Desktop "Make a sheet" menu. */
@@ -47,7 +49,14 @@ export const ACTIVITY_NAV = [
 export const FOOTER_NAV = [
   {
     title: "Worksheets",
-    links: [{ href: "/worksheets", label: "All worksheets" }, ...ACTIVITY_NAV, { href: "/festivals", label: "Festival worksheets" }, { href: "/hindi", label: "Hindi worksheets", indiaOnly: true }, { href: "/workbooks", label: "Workbooks" }, { href: "/new", label: "New sheets" }],
+    links: [
+      { href: "/worksheets", label: "All worksheets" },
+      ...ACTIVITY_NAV,
+      { href: "/festivals", label: "Festival worksheets" },
+      { href: "/hindi", label: "Hindi worksheets", indiaOnly: true },
+      { href: "/workbooks", label: "Workbooks" },
+      { href: "/new", label: "New sheets" },
+    ],
   },
   { title: "By age", links: AGE_NAV.map(({ href, label }) => ({ href, label })) },
   {
