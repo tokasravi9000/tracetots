@@ -63,3 +63,29 @@ test("festival pictures exist", async () => {
   for (const f of FESTIVALS)
     for (const p of f.pictures) assert.ok(existsSync(`public/art/${p}.svg`), `${f.slug}: public/art/${p}.svg`);
 });
+
+test("searches find their festival", async () => {
+  const { festivalForQuery, festivalForTags } = await import("./festivals");
+  for (const q of [
+    "christmas",
+    "Santa",
+    "xmas tree",
+    "snowmen colouring",
+    "candy canes",
+    "Merry Christmas!",
+    "reindeer dot to dot",
+  ])
+    assert.equal(festivalForQuery(q)?.slug, "christmas", q);
+  for (const q of ["", "a", "letter s", "apple", "santana", "mittens"].slice(0, 5))
+    assert.equal(festivalForQuery(q), undefined, q);
+  assert.equal(festivalForQuery("mittens")?.slug, "christmas");
+  assert.equal(festivalForTags(["colouring-page", "christmas", "snowman"])?.slug, "christmas");
+  assert.equal(festivalForTags(["colouring-page", "animals"]), undefined);
+});
+
+test("festival keywords are lower case words", () => {
+  for (const f of FESTIVALS) {
+    assert.ok(f.keywords.length, `${f.slug}: no keywords`);
+    for (const k of f.keywords) assert.match(k, /^[a-z0-9]+( [a-z0-9]+)*$/, `${f.slug}: "${k}"`);
+  }
+});

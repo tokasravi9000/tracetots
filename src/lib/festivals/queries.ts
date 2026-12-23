@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { FESTIVALS, showingFestivals, type Festival } from "@/config/festivals";
+import { FESTIVALS, festivalBySlug, showingFestivals, type Festival, type FestivalLink } from "@/config/festivals";
 import { getTaggedCounts, getTaggedSheets, type WorksheetCard } from "@/lib/worksheets/queries";
 
 export type FestivalSummary = {
@@ -37,4 +37,24 @@ export async function getShowingFestivals(): Promise<FestivalSummary[]> {
 export async function getFestivalCounts() {
   const counts = await Promise.all(FESTIVALS.map((f) => getTaggedCounts(f.tags)));
   return Object.fromEntries(FESTIVALS.map((f, i) => [f.slug, counts[i]!])) as Record<string, FestivalSummary["counts"]>;
+}
+
+/** Festivals on now, as plain data for the header, menus and banner. */
+export async function getFestivalLinks(): Promise<FestivalLink[]> {
+  const showing = await getShowingFestivals();
+  return showing.flatMap((s) => {
+    const f = festivalBySlug(s.slug);
+    return f
+      ? [
+          {
+            slug: f.slug,
+            label: f.navLabel,
+            href: `/festivals/${f.slug}`,
+            banner: f.banner,
+            icon: `/art/${f.pictures[0]}.svg`,
+            total: s.counts.total,
+          },
+        ]
+      : [];
+  });
 }

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Container, PageIntro } from "@/components/layout/page-intro";
+import { CategoryFestivalCallouts } from "@/components/festivals/festival-parts";
+import { FESTIVALS } from "@/config/festivals";
 import { Library, SectionChips } from "@/components/sheets/library";
 import { SheetGridSkeleton } from "@/components/sheets/sheet-thumb";
 import { getTaxonomy } from "@/lib/worksheets/queries";
@@ -58,6 +60,12 @@ async function SectionContent({ params, searchParams }: PageProps<"/worksheets/[
       <div className="mb-6">
         <SectionChips category={category} current={section} />
       </div>
+      {/* Not on a festival's own section (Christmas tracing): it is already that. */}
+      {!FESTIVALS.some((f) => section.startsWith(`${f.slug}-`)) ? (
+        <Suspense>
+          <CategoryFestivalCallouts category={category} />
+        </Suspense>
+      ) : null}
       <Library
         basePath={`/worksheets/${category}/${section}`}
         searchParams={searchParams}

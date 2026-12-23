@@ -3,6 +3,8 @@ import { Logo } from "@/components/brand/logo";
 import { MainNav, MainNavLinks, MobileMenu } from "./main-nav";
 import { MobileAccountLinks, UserNav } from "./user-nav";
 import { RegionSwitcher } from "@/components/region/region-switcher";
+import { getFestivalLinks } from "@/lib/festivals/queries";
+import { FestivalBanner } from "./festival-banner";
 
 export function SiteHeader() {
   return (
@@ -10,7 +12,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Logo />
         <Suspense fallback={<MainNavLinks />}>
-          <MainNav />
+          <MainNavWithFestivals />
         </Suspense>
         <div className="flex items-center gap-1.5 sm:gap-2">
           {/* On phones the region switcher lives in the menu (no room in the bar). */}
@@ -22,14 +24,28 @@ export function SiteHeader() {
             <UserNav />
           </Suspense>
           <Suspense>
-            <MobileMenu>
+            <MobileMenuWithFestivals>
               <Suspense>
                 <MobileAccountLinks />
               </Suspense>
-            </MobileMenu>
+            </MobileMenuWithFestivals>
           </Suspense>
         </div>
       </div>
     </header>
   );
+}
+
+/** The menus with the festival that is on now (Christmas…), read on the server (cached). */
+async function MainNavWithFestivals() {
+  return <MainNav festivals={await getFestivalLinks()} />;
+}
+
+async function MobileMenuWithFestivals({ children }: { children: React.ReactNode }) {
+  return <MobileMenu festivals={await getFestivalLinks()}>{children}</MobileMenu>;
+}
+
+/** Banner under the header for each festival that is on now (none outside festival dates). */
+export async function FestivalBanners() {
+  return (await getFestivalLinks()).map((f) => <FestivalBanner key={f.slug} festival={f} />);
 }

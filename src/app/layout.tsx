@@ -1,13 +1,18 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Baloo_2, Noto_Sans_Devanagari } from "next/font/google";
-import { SiteHeader } from "@/components/layout/site-header";
+import { FestivalBanners, SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { CookieNotice } from "@/components/layout/cookie-notice";
 import { CONSENT_BOOT } from "@/lib/analytics/consent";
 import "./globals.css";
 
 // Baloo 2 also covers Devanagari, so Hindi headings match the English ones.
-const baloo = Baloo_2({ variable: "--font-baloo", subsets: ["latin", "latin-ext", "devanagari"], weight: ["500", "600", "700"] });
+const baloo = Baloo_2({
+  variable: "--font-baloo",
+  subsets: ["latin", "latin-ext", "devanagari"],
+  weight: ["500", "600", "700"],
+});
 /** Body-text fallback for Hindi (Atkinson has no Devanagari). Only downloaded when Hindi text is on the page. */
 const devanagari = Noto_Sans_Devanagari({ variable: "--font-deva", subsets: ["devanagari"], weight: ["400", "700"] });
 const atkinson = Atkinson_Hyperlegible({
@@ -50,6 +55,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SiteHeader />
+        <Suspense>
+          <FestivalBanners />
+        </Suspense>
         <main id="main" className="flex-1">
           {children}
         </main>

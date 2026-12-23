@@ -1,4 +1,6 @@
 import Form from "next/form";
+import { Suspense } from "react";
+import { SearchFestivalCallout } from "@/components/festivals/festival-parts";
 import Link from "next/link";
 import { getSectionCounts, getTaxonomy, listWorksheets, type LibraryFilters } from "@/lib/worksheets/queries";
 import { libraryHref, parseLibraryParams } from "@/lib/worksheets/params";
@@ -79,14 +81,10 @@ export async function Library({ basePath, searchParams, fixed = {} }: Props) {
         </div>
         <FiltersToggle startOpen={activeFilters > 0} activeCount={activeFilters}>
           {!fixed.age ? (
-            <Select
-              id="age"
-              label="Age"
-              value={filters.age}
-              options={[]}
-              all="All ages"
-            >
-              <GradeOptions grades={grades.map((g) => ({ slug: g.slug, name: g.name, fallback: g.localNames.split(" · ")[0]! }))} />
+            <Select id="age" label="Age" value={filters.age} options={[]} all="All ages">
+              <GradeOptions
+                grades={grades.map((g) => ({ slug: g.slug, name: g.name, fallback: g.localNames.split(" · ")[0]! }))}
+              />
             </Select>
           ) : null}
           {!fixed.language && hindi ? (
@@ -146,6 +144,13 @@ export async function Library({ basePath, searchParams, fixed = {} }: Props) {
         </button>
       </Form>
 
+      {/* "santa", "christmas colouring"…: a box to the festival's printables (not on festival pages). */}
+      {filters.q && !fixed.tags ? (
+        <Suspense>
+          <SearchFestivalCallout q={filters.q} />
+        </Suspense>
+      ) : null}
+
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <p className="text-pencil" role="status">
           {result.total.toLocaleString("en-GB")} {result.total === 1 ? "sheet" : "sheets"}
@@ -189,8 +194,12 @@ export async function SectionChips({ category, current }: { category: string; cu
   const [{ sections }, counts, region] = await Promise.all([getTaxonomy(), getSectionCounts(), getRegion()]);
   const hindi = showsHindi(region.code);
   // Outside India Hindi sections are left out (unless you are on one of them).
-  const list = sections.filter((s) => s.categorySlug === category && (hindi || s.language === "en" || s.slug === current));
-  const allCount = hindi ? (counts.categories[category] ?? 0) : list.filter((s) => s.language === "en").reduce((n, s) => n + (counts.sections[s.slug] ?? 0), 0);
+  const list = sections.filter(
+    (s) => s.categorySlug === category && (hindi || s.language === "en" || s.slug === current),
+  );
+  const allCount = hindi
+    ? (counts.categories[category] ?? 0)
+    : list.filter((s) => s.language === "en").reduce((n, s) => n + (counts.sections[s.slug] ?? 0), 0);
   return (
     <nav aria-label="Types of sheet" className="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
       <ul className="flex flex-wrap gap-2">

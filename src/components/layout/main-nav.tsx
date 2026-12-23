@@ -9,6 +9,7 @@ import { GradeName, Sp } from "@/components/region/regional-text";
 import { RegionSwitcher } from "@/components/region/region-switcher";
 import { useRegion } from "@/components/region/use-region";
 import { showsHindi } from "@/lib/region";
+import type { FestivalLink } from "@/config/festivals";
 
 /** Drops India-only items (Hindi) for visitors outside India. */
 function useVisible<T extends object>(items: readonly T[]) {
@@ -18,25 +19,49 @@ function useVisible<T extends object>(items: readonly T[]) {
 
 const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-const PRIMARY = "text-ink hover:text-crayon aria-[current=page]:text-crayon flex min-h-11 items-center rounded-md px-1.5 text-[0.9rem] font-semibold whitespace-nowrap xl:px-2.5 aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8";
+const PRIMARY =
+  "text-ink hover:text-crayon aria-[current=page]:text-crayon flex min-h-11 items-center rounded-md px-1.5 text-[0.9rem] font-semibold whitespace-nowrap xl:px-2.5 aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8";
 
 /**
  * Desktop bar: two menus and two links, so it fits from 1024 px.
  * Everything else lives in the menus, the mobile menu and the footer.
  * `pathname` is optional so a static version can render while the URL is unknown.
  */
-export function MainNavLinks({ pathname = "" }: { pathname?: string }) {
+export function MainNavLinks({ pathname = "", festivals = [] }: { pathname?: string; festivals?: FestivalLink[] }) {
   const here = (href: string) => (isActive(pathname, href) ? ("page" as const) : undefined);
   const browse = useVisible(BROWSE_NAV);
-  const inWorksheets = [...BROWSE_NAV, ...AGE_NAV, ...ACTIVITY_NAV].some((i) => i.href !== "/workbooks" && isActive(pathname, i.href));
+  const inWorksheets = [...BROWSE_NAV, ...AGE_NAV, ...ACTIVITY_NAV].some(
+    (i) => i.href !== "/workbooks" && isActive(pathname, i.href),
+  );
   return (
     <nav aria-label="Main" className="hidden lg:block">
       <ul className="flex items-center gap-0.5 xl:gap-1">
         <li>
-          <NavDropdown pathname={pathname} label="Worksheets" active={inWorksheets} panelClass="w-[min(44rem,calc(100vw-2rem))] grid grid-cols-3 gap-4 p-3">
+          <NavDropdown
+            pathname={pathname}
+            label="Worksheets"
+            active={inWorksheets}
+            panelClass="w-[min(44rem,calc(100vw-2rem))] grid grid-cols-3 gap-4 p-3"
+          >
             <Column title="Browse">
+              {festivals.map((f) => (
+                <Link key={f.slug} href={f.href} aria-current={here(f.href)} className={dropdownLink}>
+                  <span className="flex items-center gap-1.5">
+                    <FestivalIcon src={f.icon} />
+                    {f.label} printables
+                  </span>
+                  <span className="text-pencil text-[0.85rem] font-normal">
+                    {f.total.toLocaleString("en-GB")} free sheets
+                  </span>
+                </Link>
+              ))}
               {browse.map((i) => (
-                <Link key={i.href} href={i.href} aria-current={pathname === i.href ? "page" : undefined} className={dropdownLink}>
+                <Link
+                  key={i.href}
+                  href={i.href}
+                  aria-current={pathname === i.href ? "page" : undefined}
+                  className={dropdownLink}
+                >
                   {i.label}
                   <span className="text-pencil text-[0.85rem] font-normal">{i.sub}</span>
                 </Link>
@@ -61,13 +86,28 @@ export function MainNavLinks({ pathname = "" }: { pathname?: string }) {
             </Column>
           </NavDropdown>
         </li>
+        {/* Festival on now (Christmas…): only while its dates are on. From 1280 px: below that the bar
+            is full, and the banner and the Worksheets menu show it. */}
+        {festivals.map((f) => (
+          <li key={f.slug} className="hidden xl:block">
+            <Link href={f.href} aria-current={here(f.href)} className={`${PRIMARY} gap-1.5`}>
+              <FestivalIcon src={f.icon} />
+              <span className="bg-highlight/70 rounded px-1">{f.label}</span>
+            </Link>
+          </li>
+        ))}
         <li>
           <Link href="/workbooks" aria-current={here("/workbooks")} className={PRIMARY}>
             Workbooks
           </Link>
         </li>
         <li>
-          <NavDropdown pathname={pathname} label="Make a sheet" active={MAKE_NAV.some((i) => isActive(pathname, i.href))} panelClass="w-72">
+          <NavDropdown
+            pathname={pathname}
+            label="Make a sheet"
+            active={MAKE_NAV.some((i) => isActive(pathname, i.href))}
+            panelClass="w-72"
+          >
             {MAKE_NAV.map((i) => (
               <Link key={i.href} href={i.href} aria-current={here(i.href)} className={dropdownLink}>
                 {i.label}
@@ -91,6 +131,12 @@ export function MainNavLinks({ pathname = "" }: { pathname?: string }) {
   );
 }
 
+/** The festival's first picture, as a small menu icon (decoration). */
+function FestivalIcon({ src }: { src: string }) {
+  // eslint-disable-next-line @next/next/no-img-element -- tiny static line-art SVG
+  return <img src={src} alt="" width={20} height={20} className="size-5 shrink-0" />;
+}
+
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="min-w-0">
@@ -100,12 +146,12 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
   );
 }
 
-export function MainNav() {
-  return <MainNavLinks pathname={usePathname()} />;
+export function MainNav({ festivals }: { festivals?: FestivalLink[] }) {
+  return <MainNavLinks pathname={usePathname()} festivals={festivals} />;
 }
 
 /** Mobile menu: a full-width panel under the header. Closes on navigation and Escape. */
-export function MobileMenu({ children }: { children?: React.ReactNode }) {
+export function MobileMenu({ children, festivals = [] }: { children?: React.ReactNode; festivals?: FestivalLink[] }) {
   const pathname = usePathname();
   const main = useVisible(MAIN_NAV);
   const [open, setOpen] = useState(false);
@@ -162,6 +208,22 @@ export function MobileMenu({ children }: { children?: React.ReactNode }) {
         className="border-edge bg-sheet absolute inset-x-0 top-16 z-30 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b px-4 pb-6 shadow-[0_6px_0_0_var(--color-edge)]"
       >
         <nav aria-label="Menu" className="grid gap-6 pt-4 sm:grid-cols-2">
+          {festivals.length ? (
+            <MenuGroup title="On now">
+              {festivals.map((f) => (
+                <Link
+                  key={f.slug}
+                  href={f.href}
+                  aria-current={isActive(pathname, f.href) ? "page" : undefined}
+                  className={`${link} gap-2`}
+                >
+                  <FestivalIcon src={f.icon} />
+                  {f.label} printables
+                  <span className="text-pencil font-normal">· {f.total.toLocaleString("en-GB")}</span>
+                </Link>
+              ))}
+            </MenuGroup>
+          ) : null}
           <MenuGroup title="Browse">
             {main.map((item) => (
               <Link

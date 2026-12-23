@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container, PageIntro } from "@/components/layout/page-intro";
+import { CategoryFestivalCallouts } from "@/components/festivals/festival-parts";
 import { Library, SectionChips } from "@/components/sheets/library";
 import { SheetGridSkeleton } from "@/components/sheets/sheet-thumb";
 import { getTaxonomy } from "@/lib/worksheets/queries";
@@ -50,6 +51,9 @@ async function CategoryContent({ params, searchParams }: PageProps<"/worksheets/
       <div className="mb-6">
         <SectionChips category={c.slug} />
       </div>
+      <Suspense>
+        <CategoryFestivalCallouts category={c.slug} />
+      </Suspense>
       {c.slug === "counting" ? (
         <p className="mb-6">
           Adding, taking away, times tables or division? See{" "}

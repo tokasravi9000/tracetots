@@ -12,6 +12,7 @@ import { getCurrentUser } from "@/lib/auth/dal";
 import { isSaved } from "@/lib/worksheets/user-queries";
 import { SuppliesBlock } from "@/components/billing/supplies";
 import { HINDI_PAGES } from "@/config/hindi-seo";
+import { MoreFestivalSheets } from "@/components/festivals/festival-parts";
 import { getEntitlements } from "@/lib/billing/entitlements";
 import {
   getPublishedSlugs,
@@ -154,6 +155,10 @@ async function WorksheetContent({ params }: Pick<PageProps<"/worksheet/[slug]">,
 
       <Suspense>
         <Supplies category={sheet.categorySlug} />
+      </Suspense>
+
+      <Suspense>
+        <MoreFestivalSheets tags={sheet.tags.map((t) => t.slug)} excludeId={sheet.id} />
       </Suspense>
 
       {related.length ? (

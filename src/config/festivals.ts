@@ -42,8 +42,14 @@ export type Festival = {
   about: string[];
   /** Home page heading and one line under it. */
   home: { heading: string; text: string };
-  /** Pictures from public/art shown beside the heading ("christmas/snowman"). */
+  /** Pictures from public/art shown beside the heading ("christmas/snowman"). The first is the menu icon. */
   pictures: string[];
+  /** Top menu link while the festival is on ("Christmas"). */
+  navLabel: string;
+  /** Slim banner on every page while the festival is on (the sheet count and a link follow it). */
+  banner: string;
+  /** Search words that show a "See all … printables" box above the results (lower case, whole words). */
+  keywords: string[];
   collections: FestivalCollection[];
 };
 
@@ -69,6 +75,28 @@ export const FESTIVALS: Festival[] = [
       text: "Christmas tracing, colouring pages, counting and dot-to-dot for ages 3–6.",
     },
     pictures: ["christmas/christmas-tree", "christmas/snowman", "christmas/reindeer"],
+    navLabel: "Christmas",
+    banner: "Christmas printables are here:",
+    keywords: [
+      "christmas",
+      "xmas",
+      "santa",
+      "snowman",
+      "snowmen",
+      "reindeer",
+      "gingerbread",
+      "candy cane",
+      "stocking",
+      "sleigh",
+      "wreath",
+      "holly",
+      "ornament",
+      "bauble",
+      "snowflake",
+      "mitten",
+      "merry christmas",
+      "festive",
+    ],
     collections: [
       {
         slug: "tracing-worksheets",
@@ -138,3 +166,19 @@ export function isShowing(festival: Pick<Festival, "show">, date: Date): boolean
 
 /** Festivals the home page shows on `date`. */
 export const showingFestivals = (date: Date) => FESTIVALS.filter((f) => isShowing(f, date));
+
+/** What the header, menus and banner need about a festival that is on now (plain data for client components). */
+export type FestivalLink = { slug: string; label: string; href: string; banner: string; icon: string; total: number };
+
+/** The festival a search is about: "santa", "Christmas colouring", "xmas tree". */
+export function festivalForQuery(q: string | undefined): Festival | undefined {
+  const text = ` ${(q ?? "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()} `;
+  if (text.trim().length < 3) return undefined;
+  return FESTIVALS.find((f) => f.keywords.some((k) => text.includes(` ${k} `) || text.includes(` ${k}s `)));
+}
+
+/** The festival a sheet belongs to, from its tags. */
+export const festivalForTags = (tags: string[]) => FESTIVALS.find((f) => f.tags.some((t) => tags.includes(t)));
