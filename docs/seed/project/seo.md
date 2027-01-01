@@ -4,6 +4,7 @@ order: 10
 ---
 - `src/app/sitemap.ts`: all published sheets, sections, ages and static pages.
 - `src/app/robots.ts`: blocks `/account`, `/admin`, `/api/` (except previews) and auth pages.
+- `public/ads.txt`: the Google AdSense seller line (`google.com, pub-3333128689098285, DIRECT, f08c47fec0942fa0`), served at `/ads.txt` as plain text. It is left out of the proxy (`src/proxy.ts` matcher), so crawlers get it without redirects or cookies. To add another ad network, add its line to this file.
 - Worksheet pages have `LearningResource` JSON-LD and canonical URLs.
 - Open Graph image: `src/app/opengraph-image.tsx`.
 - Site verification tags go in `verification` in the root `metadata` (`src/app/layout.tsx`). Pinterest: `p:domain_verify` under `verification.other`.

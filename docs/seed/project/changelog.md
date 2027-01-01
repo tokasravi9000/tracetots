@@ -4,6 +4,10 @@ order: 13
 ---
 Newest first. Each entry: date, what changed, why.
 
+## 2027-01-01: ads.txt for Google AdSense
+- **What:** new `public/ads.txt` with the AdSense publisher line for pub-3333128689098285, served at `/ads.txt` (plain text, no cookies: excluded from the proxy). See [[seo]].
+- **Why:** AdSense reported that the site had no ads.txt file; without it ad earnings can be limited.
+
 ## 2026-12-23: Select all / Unselect all in Generate, Publish all in Worksheets
 - **What:** Admin → Generate has **Select all** and **Unselect all** buttons (with "n of N selected") for sections and for picture themes, instead of the single "All sections" box. Admin → Worksheets has a **Publish all N** button that publishes every draft and sheet waiting for review matching the current search / status / job, across all pages, after a confirm click. Rejected sheets are left alone; sheets from unreviewed Hindi lists or drawings are skipped and listed, same as the Review queue. See [[worksheets-generators]].
 - **Why:** asked for a quick way to tick and untick all boxes when generating, and to publish everything with one button instead of one sheet at a time.
